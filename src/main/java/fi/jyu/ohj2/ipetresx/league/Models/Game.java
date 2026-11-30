@@ -13,8 +13,7 @@ public class Game {
     private final IntegerProperty assists = new SimpleIntegerProperty();
 
     private final ObjectProperty<Role> role = new SimpleObjectProperty<>();
-    private final ObjectProperty<ItemCollection> items = new SimpleObjectProperty<>();
-
+    private final ObjectProperty<ItemCollection> items = new SimpleObjectProperty<>(new ItemCollection());
     private final BooleanProperty won = new SimpleBooleanProperty();
     private DoubleProperty score = new SimpleDoubleProperty();
 

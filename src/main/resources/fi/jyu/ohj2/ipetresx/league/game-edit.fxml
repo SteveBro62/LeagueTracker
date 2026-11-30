@@ -127,7 +127,7 @@
                   <Insets right="50.0" />
                </HBox.margin>
             </Text>
-            <RadioButton mnemonicParsing="false" text="Win">
+            <RadioButton fx:id="winRadioButton" mnemonicParsing="false"text= "Win">
                <font>
                   <Font size="14.0" />
                </font>
@@ -138,7 +138,7 @@
                   <ToggleGroup fx:id="choiceGroup" />
                </toggleGroup>
             </RadioButton>
-            <RadioButton mnemonicParsing="false" text="Loss" toggleGroup="$choiceGroup">
+            <RadioButton fx:id "lossRadioButton" mnemonicParsing="false" text="Loss" toggleGroup="$choiceGroup">
                <font>
                   <Font size="14.0" />
                </font>
