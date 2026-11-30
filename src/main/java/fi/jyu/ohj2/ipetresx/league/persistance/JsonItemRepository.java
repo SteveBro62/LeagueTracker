@@ -15,10 +15,14 @@ public class JsonItemRepository implements ItemRepository{
     }
 
     @Override
-    public List<Item> load() throws RepositoryException{
+    public void load(List<Item> items) throws RepositoryException{
         try{
             ObjectMapper mapper = new ObjectMapper();
-            return mapper.readValue(path, new TypeReference<>() {});
+            List<Item> copy = mapper.readValue(path, new TypeReference<>() {});
+            if(copy != null && !copy.isEmpty()){
+                items.clear();
+                items.addAll(copy);
+            }
         }
         catch (JacksonException e){
             throw new RepositoryException(e.getMessage());

@@ -4,5 +4,5 @@ import fi.jyu.ohj2.ipetresx.league.Models.Item;
 import java.util.*;
 
 public interface ItemRepository {
-    List<Item> load() throws RepositoryException;
+    void load(List<Item> items) throws RepositoryException;
 }

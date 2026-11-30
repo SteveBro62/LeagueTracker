@@ -1,6 +1,8 @@
 package fi.jyu.ohj2.ipetresx.league.Models;
 
 import javafx.beans.property.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import java.util.List;
 
@@ -13,7 +15,7 @@ public class Game {
     private final IntegerProperty assists = new SimpleIntegerProperty();
 
     private final ObjectProperty<Role> role = new SimpleObjectProperty<>();
-    private final ObjectProperty<ItemCollection> items = new SimpleObjectProperty<>(new ItemCollection());
+    private final ObservableList<Item> items = FXCollections.observableArrayList();
     private final BooleanProperty won = new SimpleBooleanProperty();
     private final DoubleProperty score = new SimpleDoubleProperty();
 
@@ -33,7 +35,6 @@ public class Game {
 
     public Game(){
         score.setValue(Integer.MAX_VALUE);
-        items.setValue(new ItemCollection());
     }
 
     // Getters
@@ -61,8 +62,8 @@ public class Game {
         return role.get();
     }
 
-    public ItemCollection getItems() {
-        return items.get();
+    public ObservableList<Item> getItems() {
+        return items;
     }
 
     public boolean getWon() {
@@ -99,7 +100,10 @@ public class Game {
     }
 
     public void setItems(List<Item> items) {
-        this.items.getValue().setItems(items);
+        if(items != null && !items.isEmpty()){
+            this.items.clear();
+            this.items.addAll(items);
+        }
     }
 
     public void setWon(boolean won) {
@@ -132,10 +136,6 @@ public class Game {
 
     public  BooleanProperty wonProperty(){
         return won;
-    }
-
-    public  ObjectProperty<ItemCollection> itemsProperty(){
-        return items;
     }
 
     public  ObjectProperty<Role> roleProperty(){

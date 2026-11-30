@@ -1,15 +1,16 @@
 package fi.jyu.ohj2.ipetresx.league.controllers;
 
 import fi.jyu.ohj2.ipetresx.league.Models.Item;
-import fi.jyu.ohj2.ipetresx.league.Models.ItemCollection;
 import fi.jyu.ohj2.ipetresx.league.Models.Role;
 import fi.jyu.ohj2.ipetresx.league.Models.Game;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import fi.jyu.ohj2.ipetresx.league.Models.Champion;
-import fi.jyu.ohj2.ipetresx.league.Models.ChampionCollection;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonChampionRepository;
 import fi.jyu.ohj2.ipetresx.league.Models.GameCollection;
 
+import fi.jyu.ohj2.ipetresx.league.persistance.RepositoryException;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.*;
@@ -24,10 +25,10 @@ public class GameEditController implements Initializable {
     @FXML
     private ListView<Item> itemListView;
 
-    private ItemCollection itemCollection = new ItemCollection();
+    private final ObservableList<Item> itemCollection = FXCollections.observableArrayList();
     private Item selectedItem;
 
-    private ChampionCollection championCollection = new ChampionCollection();
+    private final ObservableList<Champion> championCollection = FXCollections.observableArrayList();
     private Champion selectedChampion;
 
     private Role selectedRole;
@@ -47,19 +48,10 @@ public class GameEditController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        JsonItemRepository repository = new JsonItemRepository(Path.of(
-                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/items.json"
-        ));
+        loadItems();
+        loadChampions();
 
-        JsonChampionRepository championRepository = new JsonChampionRepository(Path.of(
-                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/champions.json"
-        ));
-
-        championCollection.load(championRepository);
-
-        itemCollection.load(repository);
-
-        for (Item item : itemCollection.getItems()) {
+        for (Item item : itemCollection) {
             MenuItem menuItem = new MenuItem(item.getName());
 
             menuItem.setOnAction(event -> {
@@ -80,7 +72,7 @@ public class GameEditController implements Initializable {
             roleMenuButton.getItems().add(menuItem);
         }
 
-        for (Champion champion : championCollection.getChampions()) {
+        for (Champion champion : championCollection) {
             MenuItem menuItem = new MenuItem(champion.getName());
 
             menuItem.setOnAction(event -> {
@@ -91,7 +83,7 @@ public class GameEditController implements Initializable {
             championMenuButton.getItems().add(menuItem);
         }
 
-        for (Champion champion : championCollection.getChampions()) {
+        for (Champion champion : championCollection) {
             MenuItem menuItem = new MenuItem(champion.getName());
 
             menuItem.setOnAction(event -> {
@@ -105,6 +97,30 @@ public class GameEditController implements Initializable {
         addItemButton.setOnAction(event -> addItem());
         removeItemButton.setOnAction(event -> removeItem());
         confirmButton.setOnAction(event -> confirmGame());
+    }
+
+    public void loadItems(){
+        JsonItemRepository itemRepository = new JsonItemRepository(Path.of(
+                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/items.json"
+        ));
+
+        try {
+            itemRepository.load(itemCollection);
+        } catch (RepositoryException e) {
+            IO.println(e.getMessage());
+        }
+    }
+
+    public void loadChampions(){
+        JsonChampionRepository championRepository = new JsonChampionRepository(Path.of(
+                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/champions.json"
+        ));
+
+        try {
+            championRepository.load(championCollection);
+        } catch (RepositoryException e) {
+            IO.println(e.getMessage());
+        };
     }
 
     public void setGameCollection(GameCollection gameCollection) {

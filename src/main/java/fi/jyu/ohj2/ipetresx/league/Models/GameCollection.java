@@ -10,7 +10,7 @@ import javafx.collections.ObservableList;
 public class GameCollection {
     // add extractor to Game List !!!
     private final ObservableList<Game> games = FXCollections.observableArrayList(game -> new Observable[]{
-            game.itemsProperty(),
+            game.getItems(),
             game.roleProperty(),
             game.assistsProperty(),
             game.championProperty(),

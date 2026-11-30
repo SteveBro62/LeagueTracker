@@ -4,6 +4,8 @@ import fi.jyu.ohj2.ipetresx.league.Models.Champion;
 
 import java.util.*;
 import java.nio.file.Path;
+
+import fi.jyu.ohj2.ipetresx.league.Models.Item;
 import tools.jackson.core.*;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.ObjectMapper;
@@ -16,10 +18,14 @@ public class JsonChampionRepository implements ChampionRepository{
     }
 
     @Override
-    public List<Champion> load() throws RepositoryException{
+    public void load(List<Champion> champions) throws RepositoryException{
         try{
             ObjectMapper mapper = new ObjectMapper();
-            return mapper.readValue(path, new TypeReference<>() {});
+            List<Champion> copy = mapper.readValue(path, new TypeReference<>() {});
+            if(copy != null && !copy.isEmpty()){
+                champions.clear();
+                champions.addAll(copy);
+            }
         }
         catch (JacksonException e){
             throw new RepositoryException(e.getMessage());
