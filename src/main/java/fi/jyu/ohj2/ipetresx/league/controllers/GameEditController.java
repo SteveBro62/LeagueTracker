@@ -35,7 +35,7 @@ public class GameEditController implements Initializable {
 
     private Champion selectedMatchup;
 
-    private GameCollection gameCollection;
+    private Game game;
 
     @FXML
     private TextField killsField, deathsField, assistsField;
@@ -81,16 +81,6 @@ public class GameEditController implements Initializable {
             });
 
             championMenuButton.getItems().add(menuItem);
-        }
-
-        for (Champion champion : championCollection) {
-            MenuItem menuItem = new MenuItem(champion.getName());
-
-            menuItem.setOnAction(event -> {
-                selectedMatchup = champion;
-                matchupMenuButton.setText(champion.getName());
-            });
-
             matchupMenuButton.getItems().add(menuItem);
         }
 
@@ -123,8 +113,8 @@ public class GameEditController implements Initializable {
         };
     }
 
-    public void setGameCollection(GameCollection gameCollection) {
-        this.gameCollection = gameCollection;
+    public void setGame(Game game) {
+        this.game = game;
     }
 
     private void addItem() {
@@ -152,18 +142,14 @@ public class GameEditController implements Initializable {
             int assists = Integer.parseInt(assistsField.getText());
 
             boolean won = winRadioButton.isSelected();
-
-            Game game = new Game(
-                    selectedChampion,
-                    selectedMatchup,
-                    kills,
-                    deaths,
-                    assists,
-                    selectedRole,
-                    itemListView.getItems(),
-                    won
-            );
-            gameCollection.addGame(game);
+            game.setChampion(selectedChampion);
+            game.setMatchup(selectedMatchup);
+            game.setKills(kills);
+            game.setDeaths(deaths);
+            game.setAssists(assists);
+            game.setRole(selectedRole);
+            game.setItems(itemListView.getItems());
+            game.setWon(won);
         } catch (NumberFormatException e) {
             System.out.println("KDA must contain numbers.");
         }

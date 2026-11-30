@@ -7,6 +7,9 @@ import fi.jyu.ohj2.ipetresx.league.Models.Game;
 import fi.jyu.ohj2.ipetresx.league.Models.GameCollection;
 import fi.jyu.ohj2.ipetresx.league.persistance.GameRepository;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonGameRepository;
+import javafx.beans.binding.Bindings;
+import javafx.beans.value.ChangeListener;
+import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -40,23 +43,25 @@ public class GameViewController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         initializeTable();
 
+        addButton.requestFocus();
+
         Game game = new Game();
         game.setWon(true);
         game.setChampion(new Champion("Aatrox", List.of(), Difficulty.Hard));
         gameCollection.addGame(game);
 
-        deleteButton.setDisable(true);
+        deleteButton.disableProperty().bind(Bindings.isEmpty(gameTable.getSelectionModel().getSelectedItems()));
         deleteButton.setOnAction(event -> {
             gameCollection.deleteGame(gameTable.getSelectionModel().getSelectedItem());
         });
 
         addButton.setOnAction(event -> {
-            addGameView();
+            addGame();
         });
 
-        editButton.setDisable(true);
+        editButton.disableProperty().bind(Bindings.isEmpty(gameTable.getSelectionModel().getSelectedItems()));
         editButton.setOnAction(event -> {
-            editGameView(gameTable.getSelectionModel().getSelectedItem());
+            openEditView(gameTable.getSelectionModel().getSelectedItem());
         });
     }
 
@@ -77,6 +82,7 @@ public class GameViewController implements Initializable {
         gameTable.getColumns().add(score);
 
         TableColumn<Game, Image> champion = new TableColumn<>();
+        champion.setText("champion");
         champion.setCellValueFactory(cell -> cell.getValue().championProperty().map(champ ->
                 getChampionIcon(champ.getName())));
         gameTable.getColumns().add(champion);
@@ -86,45 +92,37 @@ public class GameViewController implements Initializable {
             TableRow<Game> row = new TableRow<>();
             row.setOnMouseClicked(event ->{
                 if(event.getClickCount() == 2){
-                    editGameView(row.getItem());
+                    openEditView(row.getItem());
                 }
             });
             return row;
         });
     }
 
-    private void editGameView(Game game){
-        Stage stage = openEditView();
-        stage.setTitle("Edit game");
-        //stage.setGame(game);
-        stage.showAndWait();
-    }
-
-    private void addGameView(){
-        Stage stage = openEditView();
-        stage.setTitle("Add a new game");
+    private void addGame(){
         Game game = new Game();
-        //stage.setGame(game);
-        stage.showAndWait();
+        openEditView(game);
         if(game.getScore() != Integer.MIN_VALUE)
             gameCollection.addGame(game);
     }
 
-    private Stage openEditView(){
+    private void openEditView(Game game){
         FXMLLoader loader = new FXMLLoader(App.class.getResource("game-edit.fxml"));
         try {
             Scene scene = new Scene(loader.load());
+            GameEditController controller = loader.getController();
+            controller.setGame(game);
             Stage stage = new Stage();
+            stage.setTitle("Edit game details");
             stage.setScene(scene);
             Image icon = new Image(Objects.requireNonNull(App.class.getResourceAsStream("luca.png")));
             stage.getIcons().add(icon);
             stage.initModality(Modality.APPLICATION_MODAL);
-            return stage;
+            stage.showAndWait();
         }
         catch (IOException e){
             IO.println(e.getMessage());
         }
-        return null;
     }
 
     private Image getChampionIcon(String name){

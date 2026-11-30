@@ -4,17 +4,13 @@
 <?import javafx.scene.control.TabPane?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" tabClosingPolicy="UNAVAILABLE" tabMinWidth="200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.MainController">
-  <tabs>
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+         prefWidth="800.0" tabClosingPolicy="UNAVAILABLE" tabMinWidth="200.0" xmlns="http://javafx.com/javafx/26"
+         xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.MainController">
     <Tab fx:id="gamesTab" closable="false" text="Games">
-      <content>
-        <AnchorPane />
-      </content>
+        <AnchorPane/>
     </Tab>
     <Tab fx:id="statsTab" closable="false" text="Stats">
-      <content>
-        <AnchorPane />
-      </content>
+        <AnchorPane/>
     </Tab>
-  </tabs>
 </TabPane>
