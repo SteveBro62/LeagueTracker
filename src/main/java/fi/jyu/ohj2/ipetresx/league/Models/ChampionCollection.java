@@ -27,7 +27,7 @@ public class ChampionCollection {
 
     public void setChampions(List<Champion> champions){
         this.champions.clear();
-        if(!champions.isEmpty())
+        if(champions != null && !champions.isEmpty())
             this.champions.addAll(champions);
     }
 }

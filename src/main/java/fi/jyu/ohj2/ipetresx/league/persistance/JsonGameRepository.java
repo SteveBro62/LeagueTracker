@@ -31,7 +31,7 @@ public class JsonGameRepository implements GameRepository{
     public void save(List<Game> games) throws RepositoryException {
         try{
             ObjectMapper mapper = new ObjectMapper();
-            mapper.writeValue(path, new TypeReference<>() {});
+            mapper.writeValue(path, games);
         }
         catch (JacksonException e){
             throw new RepositoryException(e.getMessage());

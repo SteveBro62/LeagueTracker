@@ -1,12 +1,1 @@
-[
-  {
-    "name" : "Aatrox",
-    "difficulty" : "Hard",
-    "classes" : ["Fighter"]
-  },
-  {
-    "name" : "Yuumi",
-    "difficulty" : "Easy",
-    "classes" : ["Support", "Mage"]
-  }
-]
+[{"assists":0,"champion":{"classes":[],"difficulty":"Hard","name":"Aatrox"},"deaths":0,"items":{"items":[]},"kills":0,"matchup":null,"role":null,"score":2.147483647E9,"won":true}]

@@ -9,7 +9,6 @@ import java.util.*;
 
 public class ItemCollection {
     private final ObservableList<Item> items = FXCollections.observableArrayList();
-    private ItemRepository repo;
 
     public void load(ItemRepository repo){
         try {
@@ -34,7 +33,8 @@ public class ItemCollection {
 
     public void setItems(List<Item> items){
         this.items.clear();
-        if(!items.isEmpty())
+        if(items != null && !items.isEmpty())
             this.items.addAll(items);
     }
+
 }

@@ -16,10 +16,11 @@ public class Game {
     private final ObjectProperty<ItemCollection> items = new SimpleObjectProperty<>();
 
     private final BooleanProperty won = new SimpleBooleanProperty();
-    private DoubleProperty score = new SimpleDoubleProperty();
+    private final DoubleProperty score = new SimpleDoubleProperty();
 
     // Constructor
     public Game(Champion champion, Champion matchup, int kills, int deaths, int assists, Role role, List<Item> items, boolean won) {
+        this();
         setChampion(champion);
         setMatchup(matchup);
         setKills(kills);
@@ -31,7 +32,10 @@ public class Game {
         calculateScore();
     }
 
-    public Game(){};
+    public Game(){
+        score.setValue(Integer.MAX_VALUE);
+        items.setValue(new ItemCollection());
+    }
 
     // Getters
     public Champion getChampion() {
@@ -62,7 +66,7 @@ public class Game {
         return items.get();
     }
 
-    public boolean isWon() {
+    public boolean getWon() {
         return won.get();
     }
 
@@ -107,43 +111,43 @@ public class Game {
         this.score.setValue(score);
     }
 
-    public  ObjectProperty<Champion> getChampionProperty(){
+    public  ObjectProperty<Champion> championProperty(){
         return champion;
     }
 
-    public  ObjectProperty<Champion> getMatchupProperty(){
+    public  ObjectProperty<Champion> matchupProperty(){
         return matchup;
     }
 
-    public  IntegerProperty getKillsProperty(){
+    public  IntegerProperty killsProperty(){
         return kills;
     }
 
-    public  IntegerProperty getDeathsProperty(){
+    public  IntegerProperty deathsProperty(){
         return deaths;
     }
 
-    public  IntegerProperty getAssistsProperty(){
+    public  IntegerProperty assistsProperty(){
         return assists;
     }
 
-    public  BooleanProperty getWonProperty(){
+    public  BooleanProperty wonProperty(){
         return won;
     }
 
-    public  ObjectProperty<ItemCollection> getItemsProperty(){
+    public  ObjectProperty<ItemCollection> itemsProperty(){
         return items;
     }
 
-    public  ObjectProperty<Role> getRoleProperty(){
+    public  ObjectProperty<Role> roleProperty(){
         return role;
     }
 
-    public DoubleProperty getScoreProperty(){
+    public DoubleProperty scoreProperty(){
         return score;
     }
 
     public void calculateScore(){
-        score.setValue(champion.getValue().getDifficultyCoefficient() * (1 + (won.get() ? 1 : 0)));
+        score.setValue(champion.getValue().difficultyCoefficient() * (1 + (won.get() ? 1 : 0)));
     }
 }

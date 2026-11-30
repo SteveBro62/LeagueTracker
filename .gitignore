@@ -3,6 +3,8 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
+src/main/java/fi/jyu/ohj2/ipetresx/league/Data/games.json
+src/main/resources/fi/jyu/ohj2/ipetresx/league/thor.mp4
 
 ### IntelliJ IDEA ###
 .idea/modules.xml

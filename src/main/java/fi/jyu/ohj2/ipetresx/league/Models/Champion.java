@@ -5,9 +5,9 @@ import java.util.*;
 import java.util.List;
 
 public class Champion {
-    private final String name;
+    private  String name;
     private final List<String> classes = new ArrayList<>();
-    private final Difficulty difficulty;
+    private  Difficulty difficulty;
 
     // Constructor
     public Champion(String name, List<String> classes, Difficulty difficulty) {
@@ -16,6 +16,8 @@ public class Champion {
             this.classes.addAll(classes);
         this.difficulty = difficulty;
     }
+
+    public Champion(){}
 
     // Getters
     public String getName() {
@@ -30,7 +32,20 @@ public class Champion {
         return difficulty;
     }
 
-    public int getDifficultyCoefficient(){
+    public void setName(String name){
+        this.name = name;
+    }
+
+    public void setClasses(List<String> classes){
+        if(classes != null && !classes.isEmpty())
+            this.classes.addAll(classes);
+    }
+
+    public void setDifficulty(Difficulty difficulty){
+        this.difficulty = difficulty;
+    }
+
+    public int difficultyCoefficient(){
         return difficulty.getValue();
     }
 }
