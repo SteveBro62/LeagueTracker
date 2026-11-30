@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Infinity Edge",
+    "gold": 3450,
+    "goodAgainst": ["Squishy"]
+  },
+  {
+    "name": "Kraken Slayer",
+    "gold": 3100,
+    "goodAgainst": ["Tanks"]
+  },
+  {
+    "name": "Guardian Angel",
+    "gold": 3200,
+    "goodAgainst": ["Assassins"]
+  }
+]
