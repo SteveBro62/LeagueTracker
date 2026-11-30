@@ -48,8 +48,8 @@ public class GameEditController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        loadItems();
-        loadChampions();
+        JsonItemRepository.loadItems(itemCollection);
+        JsonChampionRepository.loadChampions(championCollection);
 
         for (Item item : itemCollection) {
             MenuItem menuItem = new MenuItem(item.getName());
@@ -87,30 +87,6 @@ public class GameEditController implements Initializable {
         addItemButton.setOnAction(event -> addItem());
         removeItemButton.setOnAction(event -> removeItem());
         confirmButton.setOnAction(event -> confirmGame());
-    }
-
-    public void loadItems(){
-        JsonItemRepository itemRepository = new JsonItemRepository(Path.of(
-                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/items.json"
-        ));
-
-        try {
-            itemRepository.load(itemCollection);
-        } catch (RepositoryException e) {
-            IO.println(e.getMessage());
-        }
-    }
-
-    public void loadChampions(){
-        JsonChampionRepository championRepository = new JsonChampionRepository(Path.of(
-                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/champions.json"
-        ));
-
-        try {
-            championRepository.load(championCollection);
-        } catch (RepositoryException e) {
-            IO.println(e.getMessage());
-        };
     }
 
     public void setGame(Game game) {

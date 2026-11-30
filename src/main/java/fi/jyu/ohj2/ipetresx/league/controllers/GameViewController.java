@@ -1,10 +1,7 @@
 package fi.jyu.ohj2.ipetresx.league.controllers;
 
 import fi.jyu.ohj2.ipetresx.league.App;
-import fi.jyu.ohj2.ipetresx.league.Models.Champion;
-import fi.jyu.ohj2.ipetresx.league.Models.Difficulty;
-import fi.jyu.ohj2.ipetresx.league.Models.Game;
-import fi.jyu.ohj2.ipetresx.league.Models.GameCollection;
+import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.GameRepository;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonGameRepository;
 import javafx.beans.binding.Bindings;
@@ -13,12 +10,18 @@ import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.Background;
+import javafx.scene.layout.BackgroundFill;
+import javafx.scene.layout.CornerRadii;
+import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -48,6 +51,11 @@ public class GameViewController implements Initializable {
         Game game = new Game();
         game.setWon(true);
         game.setChampion(new Champion("Aatrox", List.of(), Difficulty.Hard));
+        game.setMatchup(new Champion("Yuumi", List.of(), Difficulty.Easy));
+        game.setDeaths(10);
+        game.setKills(0);
+        game.setAssists(4);
+        game.setRole(Role.Top);
         gameCollection.addGame(game);
 
         deleteButton.disableProperty().bind(Bindings.isEmpty(gameTable.getSelectionModel().getSelectedItems()));
@@ -75,28 +83,48 @@ public class GameViewController implements Initializable {
                 cell.getValue().wonProperty().map(won -> won ? "Victory" : "Defeat"));
         gameTable.getColumns().add(result);
 
+        TableColumn<Game, ImageView> champion = new TableColumn<>();
+        champion.setText("champion");
+        champion.setCellValueFactory(cell -> cell.getValue().championProperty().map(champ ->
+                Champion.getChampionIcon(champ.getName())));
+        gameTable.getColumns().add(champion);
+
+        TableColumn<Game, ImageView> matchup = new TableColumn<>();
+        matchup.setText("matchup");
+        matchup.setCellValueFactory(cell -> cell.getValue().matchupProperty().map(champ ->
+                Champion.getChampionIcon(champ.getName())));
+        gameTable.getColumns().add(matchup);
+
         TableColumn<Game, Number> score = new TableColumn<>();
         score.setText("score");
         score.setCellValueFactory(cell ->
                 cell.getValue().scoreProperty());
         gameTable.getColumns().add(score);
 
-        TableColumn<Game, Image> champion = new TableColumn<>();
-        champion.setText("champion");
-        champion.setCellValueFactory(cell -> cell.getValue().championProperty().map(champ ->
-                getChampionIcon(champ.getName())));
-        gameTable.getColumns().add(champion);
-
-
         gameTable.setRowFactory(table -> {
-            TableRow<Game> row = new TableRow<>();
-            row.setOnMouseClicked(event ->{
-                if(event.getClickCount() == 2){
-                    openEditView(row.getItem());
+            // To make dynamic backgrounds, we are forced to change the function that updates rows internally
+            // But we also need even handlers for double-clicking
+            // We will make a new table row, using an anonymous subclass with a changed update function,
+            // and then we add event handlers to this new row
+            TableRow<Game> row = new TableRow<>(){
+                @Override
+                protected void updateItem(Game game, boolean empty){
+                    super.updateItem(game, empty);
+                    if(empty || game == null)
+                        setBackground(null);
+                    else
+                        setBackground(game.getWon() ?
+                                new Background(new BackgroundFill(Color.valueOf("#3aafc5"), CornerRadii.EMPTY, Insets.EMPTY)) :
+                                new Background(new BackgroundFill(Color.valueOf("#c54f3a"), CornerRadii.EMPTY, Insets.EMPTY)));
                 }
-            });
+            };
+            row.setOnMouseClicked(event ->{
+                    if(event.getClickCount() == 2){
+                        openEditView(row.getItem());
+                    }
+                });
             return row;
-        });
+            });
     }
 
     private void addGame(){
@@ -123,10 +151,5 @@ public class GameViewController implements Initializable {
         catch (IOException e){
             IO.println(e.getMessage());
         }
-    }
-
-    private Image getChampionIcon(String name){
-        String path = "Icons/champions/" + name + ".png";
-        return new Image(Objects.requireNonNull(App.class.getResourceAsStream(path)));
     }
 }

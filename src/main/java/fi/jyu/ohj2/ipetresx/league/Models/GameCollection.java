@@ -47,6 +47,7 @@ public class GameCollection {
 
     // Add a game
     public void addGame(Game game) {
+        //game.calculateScore();
         games.add(game);
     }
 

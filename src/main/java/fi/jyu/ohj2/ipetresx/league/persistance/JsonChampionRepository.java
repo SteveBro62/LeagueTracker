@@ -31,4 +31,16 @@ public class JsonChampionRepository implements ChampionRepository{
             throw new RepositoryException(e.getMessage());
         }
     }
+
+    public static void loadChampions(List<Champion>champions){
+        JsonChampionRepository championRepository = new JsonChampionRepository(Path.of(
+                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/champions.json"
+        ));
+
+        try {
+            championRepository.load(champions);
+        } catch (RepositoryException e) {
+            IO.println(e.getMessage());
+        };
+    }
 }

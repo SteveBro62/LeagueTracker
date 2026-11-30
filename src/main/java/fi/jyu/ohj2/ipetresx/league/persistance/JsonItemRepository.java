@@ -28,4 +28,16 @@ public class JsonItemRepository implements ItemRepository{
             throw new RepositoryException(e.getMessage());
         }
     }
+
+    public static void loadItems(List<Item> items){
+        JsonItemRepository itemRepository = new JsonItemRepository(Path.of(
+                "src/main/java/fi/jyu/ohj2/ipetresx/league/Data/items.json"
+        ));
+
+        try {
+            itemRepository.load(items);
+        } catch (RepositoryException e) {
+            IO.println(e.getMessage());
+        }
+    }
 }

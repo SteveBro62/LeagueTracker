@@ -1,5 +1,9 @@
 package fi.jyu.ohj2.ipetresx.league.Models;
 
+import fi.jyu.ohj2.ipetresx.league.App;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
 import java.util.*;
 
 import java.util.List;
@@ -47,5 +51,13 @@ public class Champion {
 
     public int difficultyCoefficient(){
         return difficulty.getValue();
+    }
+
+    public static ImageView getChampionIcon(String name){
+        String path = "Icons/champions/" + name + ".png";
+        ImageView image = new ImageView(new Image(Objects.requireNonNull(App.class.getResourceAsStream(path))));;
+        image.setFitHeight(75);
+        image.setFitWidth(75);
+        return image;
     }
 }
