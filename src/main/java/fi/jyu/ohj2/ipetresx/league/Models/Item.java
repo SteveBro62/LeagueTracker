@@ -1,6 +1,9 @@
 package fi.jyu.ohj2.ipetresx.league.Models;
 
 import fi.jyu.ohj2.ipetresx.league.App;
+import javafx.geometry.Orientation;
+import javafx.scene.control.ListCell;
+import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
@@ -51,11 +54,33 @@ public class Item {
         }
     }
 
-    public static ImageView getItemIcon(String name){
+    public static Image getItemIcon(String name){
         String path = "Icons/items/" + name + ".png";
-        ImageView image = new ImageView(new Image(Objects.requireNonNull(App.class.getResourceAsStream(path))));;
-        image.setFitHeight(75);
-        image.setFitWidth(75);
-        return image;
+        return new Image(Objects.requireNonNull(App.class.getResourceAsStream(path)));
+    }
+
+    public static ListView<Item> displayItemList(){
+        ListView<Item> list = new ListView<>();
+        list.setEditable(false);
+        list.setCellFactory(thing -> new ListCell<>() {
+                    private final ImageView icon = new ImageView();
+                    {
+                        icon.setFitHeight(50);
+                        icon.setFitWidth(50);
+                    }
+                    @Override
+                    protected void updateItem(Item item, boolean empty) {
+                        super.updateItem(item, empty);
+                        if(item == null || empty)
+                            setGraphic(null);
+                        else {
+                            icon.setImage(Item.getItemIcon(item.getName()));
+                            setGraphic(icon);
+                        }
+                    }
+                }
+        );
+        list.setOrientation(Orientation.HORIZONTAL);
+        return list;
     }
 }

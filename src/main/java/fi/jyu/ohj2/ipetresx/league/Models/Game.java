@@ -17,7 +17,7 @@ public class Game {
     private final ObjectProperty<Role> role = new SimpleObjectProperty<>();
     private final ObservableList<Item> items = FXCollections.observableArrayList();
     private final BooleanProperty won = new SimpleBooleanProperty();
-    private final DoubleProperty score = new SimpleDoubleProperty();
+    private final DoubleProperty rating = new SimpleDoubleProperty();
 
     // Constructor
     public Game(Champion champion, Champion matchup, int kills, int deaths, int assists, Role role, List<Item> items, boolean won) {
@@ -34,7 +34,7 @@ public class Game {
     }
 
     public Game(){
-        score.setValue(Integer.MAX_VALUE);
+        rating.setValue(Integer.MAX_VALUE);
     }
 
     // Getters
@@ -70,8 +70,8 @@ public class Game {
         return won.get();
     }
 
-    public double getScore() {
-        return score.get();
+    public double getRating() {
+        return rating.get();
     }
 
     // Setters
@@ -110,8 +110,8 @@ public class Game {
         this.won.setValue(won);
     }
 
-    public void setScore(double score) {
-        this.score.setValue(score);
+    public void setRating(double rating) {
+        this.rating.setValue(rating);
     }
 
     public  ObjectProperty<Champion> championProperty(){
@@ -142,11 +142,11 @@ public class Game {
         return role;
     }
 
-    public DoubleProperty scoreProperty(){
-        return score;
+    public DoubleProperty ratingProperty(){
+        return rating;
     }
 
     public void calculateScore(){
-        score.setValue(champion.getValue().difficultyCoefficient() * (1 + (won.get() ? 1 : 0)));
+        rating.setValue(champion.getValue().difficultyCoefficient() * (1 + (won.get() ? 1 : 0)));
     }
 }

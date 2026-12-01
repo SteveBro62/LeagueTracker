@@ -2,21 +2,19 @@ package fi.jyu.ohj2.ipetresx.league.controllers;
 
 import fi.jyu.ohj2.ipetresx.league.App;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
-import fi.jyu.ohj2.ipetresx.league.persistance.GameRepository;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonGameRepository;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.ObjectProperty;
-import javafx.beans.value.ChangeListener;
-import javafx.collections.FXCollections;
-import javafx.collections.ListChangeListener;
+import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.value.ObservableIntegerValue;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
-import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -24,12 +22,11 @@ import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
-import javax.swing.*;
 import javafx.scene.input.MouseEvent;
+
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -76,6 +73,9 @@ public class GameViewController implements Initializable {
 
     private void initializeTable(){
         gameTable.setItems(gameCollection.getGames());
+        gameTable.setFixedCellSize(100);
+
+
         gameTable.sceneProperty().addListener((thing, oldscene, newscene) ->{
                 if(newscene != null){
                     newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
@@ -93,21 +93,66 @@ public class GameViewController implements Initializable {
         TableColumn<Game, String> result = new TableColumn<>("result");
         result.setCellValueFactory(cell -> cell.getValue().wonProperty().map(
                 won -> won ? "Victory" : "Defeat"));
+        result.setCellFactory(col -> new TableCell<>(){
+                    private final TextField text = new TextField();
+                    {
+                        setAlignment(Pos.CENTER);
+                        text.setAlignment(Pos.CENTER);
+                    }
+                    @Override
+                    protected void updateItem(String result, boolean empty){
+                        super.updateItem(result, empty);
+                        if(result == null || empty){
+                            setGraphic(null);
+                        }
+                        else {
+                            text.setText(result);
+                            setGraphic(text);
+                        }
+                    }
+                }
+        );
         gameTable.getColumns().add(result);
+
+        TableColumn<Game, Role> role = new TableColumn<>("role");
+        role.setCellValueFactory(cell -> cell.getValue().roleProperty());
+        role.setCellFactory(thing -> new TableCell<>(){
+            private final ImageView icon = new ImageView();
+            {
+                icon.setFitWidth(50);
+                icon.setFitHeight(50);
+                setAlignment(Pos.CENTER);
+            }
+            @Override
+            protected void updateItem(Role role, boolean empty){
+                super.updateItem(role, empty);
+                if(role == null || empty){
+                    setGraphic(null);
+                }
+                else {
+                    icon.setImage(Role.getRoleIcon(role));
+                    setGraphic(icon);
+                }
+            }
+        });
+        gameTable.getColumns().add(role);
 
         TableColumn<Game, String> champion = new TableColumn<>("champion");
         champion.setCellValueFactory(cell -> cell.getValue().championProperty()
                 .map(Champion :: getName));
         champion.setCellFactory(col -> new TableCell<>(){
             private final ImageView icon = new ImageView();
+            {
+                icon.setFitWidth(75);
+                icon.setFitHeight(75);
+                setAlignment(Pos.CENTER);
+            }
             @Override
             protected void updateItem(String name, boolean empty){
                 super.updateItem(name, empty);
                 if(name == null || empty)
                     setGraphic(null);
                 else{
-                    icon.setFitWidth(75);
-                    icon.setFitHeight(75);
                     icon.setImage(Champion.getChampionIcon(name));
                     setGraphic(icon);
                 }
@@ -115,18 +160,42 @@ public class GameViewController implements Initializable {
         });
         gameTable.getColumns().add(champion);
 
-        TableColumn<Game, Game> itemColumn = new TableColumn<>("items + k/da");
-        /*itemColumn.setCellFactory(column -> {
-            TableCell<Game, Game> cell = new TableCell<>(){
-                @Override
-                protected void updateItem(Game game, boolean empty){
-                    super.updateItem(game, empty);
-                    if(empty || game == null);
+        record Stats(ObservableIntegerValue kills, ObservableIntegerValue deaths, ObservableIntegerValue assists,
+                     ObservableList<Item> items) {}
+        TableColumn<Game, Stats> itemColumn = new TableColumn<>("score + items");
+        itemColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(
+                new Stats(cell.getValue().killsProperty(), cell.getValue().deathsProperty(),
+                        cell.getValue().assistsProperty(), cell.getValue().getItems())));
+        itemColumn.setCellFactory(col -> new TableCell<>() {
+                private final VBox vbox = new VBox();
+                private final TextField kda = new TextField();
+                private final ListView<Item> items = Item.displayItemList();
+                {
+                    setAlignment(Pos.CENTER);
+                    vbox.setAlignment(Pos.CENTER);
+                    vbox.getChildren().addAll(List.of(kda, items));
+                    kda.setEditable(false);
+                    kda.setAlignment(Pos.CENTER);
                 }
-            };
-            return cell;
-        });
-        gameTable.getColumns().add(itemColumn);*/
+                @Override
+                protected void updateItem(Stats stats, boolean empty){
+                    super.updateItem(stats, empty);
+                    if(empty || stats == null){
+                        items.setItems(null);
+                        kda.textProperty().unbind();
+                        kda.setText(null);
+                        setGraphic(null);
+                    }
+                    else {
+                        kda.textProperty().bind(Bindings
+                                .format("%d/%d/%d", stats.kills, stats.deaths, stats.assists));
+                        items.setItems(stats.items);
+                        setGraphic(vbox);
+                    }
+                }
+            }
+        );
+        gameTable.getColumns().add(itemColumn);
 
 
         TableColumn<Game, String> matchup = new TableColumn<>("matchup");
@@ -135,9 +204,28 @@ public class GameViewController implements Initializable {
                 .map(Champion::getName));
         gameTable.getColumns().add(matchup);
 
-        TableColumn<Game, Number> score = new TableColumn<>("score");
-        score.setCellValueFactory(cell -> cell.getValue().scoreProperty());
-        gameTable.getColumns().add(score);
+        TableColumn<Game, Number> rating = new TableColumn<>("rating");
+        rating.setCellValueFactory(cell -> cell.getValue().ratingProperty());
+        rating.setCellFactory(col -> new TableCell<>(){
+                private final TextField text = new TextField();
+                {
+                    setAlignment(Pos.CENTER);
+                    text.setAlignment(Pos.CENTER);
+                }
+                @Override
+                protected void updateItem(Number score, boolean empty){
+                    super.updateItem(score, empty);
+                    if(score == null || empty){
+                        setGraphic(null);
+                    }
+                    else {
+                        text.setText(score.toString());
+                        setGraphic(text);
+                    }
+                }
+            }
+        );
+        gameTable.getColumns().add(rating);
 
         gameTable.setRowFactory(table -> {
             // To make dynamic backgrounds, we are forced to change the function that updates rows internally
@@ -168,7 +256,7 @@ public class GameViewController implements Initializable {
     private void addGame(){
         Game game = new Game();
         openEditView(game);
-        if(game.getScore() != Integer.MIN_VALUE)
+        if(game.getRating() != Integer.MIN_VALUE)
             gameCollection.addGame(game);
     }
 
