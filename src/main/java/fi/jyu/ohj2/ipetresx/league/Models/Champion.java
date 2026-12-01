@@ -53,11 +53,8 @@ public class Champion {
         return difficulty.getValue();
     }
 
-    public static ImageView getChampionIcon(String name){
+    public static Image getChampionIcon(String name){
         String path = "Icons/champions/" + name + ".png";
-        ImageView image = new ImageView(new Image(Objects.requireNonNull(App.class.getResourceAsStream(path))));;
-        image.setFitHeight(75);
-        image.setFitWidth(75);
-        return image;
+        return new Image(Objects.requireNonNull(App.class.getResourceAsStream(path)));
     }
 }

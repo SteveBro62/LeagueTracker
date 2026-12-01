@@ -13,8 +13,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
@@ -23,6 +25,7 @@ import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import javax.swing.*;
+import javafx.scene.input.MouseEvent;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
@@ -56,7 +59,7 @@ public class GameViewController implements Initializable {
         game.setRole(Role.Top);
         gameCollection.addGame(game);
 
-        deleteButton.disableProperty().bind(Bindings.isEmpty(gameTable.getSelectionModel().getSelectedItems()));
+        deleteButton.disableProperty().bind(gameTable.getSelectionModel().selectedItemProperty().isNull());
         deleteButton.setOnAction(event -> {
             gameCollection.deleteGame(gameTable.getSelectionModel().getSelectedItem());
         });
@@ -65,7 +68,7 @@ public class GameViewController implements Initializable {
             addGame();
         });
 
-        editButton.disableProperty().bind(Bindings.isEmpty(gameTable.getSelectionModel().getSelectedItems()));
+        editButton.disableProperty().bind(gameTable.getSelectionModel().selectedItemProperty().isNull());
         editButton.setOnAction(event -> {
             openEditView(gameTable.getSelectionModel().getSelectedItem());
         });
@@ -73,23 +76,47 @@ public class GameViewController implements Initializable {
 
     private void initializeTable(){
         gameTable.setItems(gameCollection.getGames());
-        gameTable.setEditable(true);
+        gameTable.sceneProperty().addListener((thing, oldscene, newscene) ->{
+                if(newscene != null){
+                    newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+                        Node target = (Node) event.getTarget();
+                        while(target != null) {
+                            if (target == gameTable || target == editButton || target == deleteButton)
+                                return;
+                            target = target.getParent();
+                        }
+                        gameTable.getSelectionModel().clearSelection();
+                    });
+                }
+        });
 
-        TableColumn<Game, String> result = new TableColumn<>();
-        result.setText("result");
-        result.setCellValueFactory(cell ->
-                cell.getValue().wonProperty().map(won -> won ? "Victory" : "Defeat"));
+        TableColumn<Game, String> result = new TableColumn<>("result");
+        result.setCellValueFactory(cell -> cell.getValue().wonProperty().map(
+                won -> won ? "Victory" : "Defeat"));
         gameTable.getColumns().add(result);
 
-        TableColumn<Game, ImageView> champion = new TableColumn<>();
-        champion.setText("champion");
-        champion.setCellValueFactory(cell -> cell.getValue().championProperty().map(champ ->
-                Champion.getChampionIcon(champ.getName())));
+        TableColumn<Game, String> champion = new TableColumn<>("champion");
+        champion.setCellValueFactory(cell -> cell.getValue().championProperty()
+                .map(Champion :: getName));
+        champion.setCellFactory(col -> new TableCell<>(){
+            private final ImageView icon = new ImageView();
+            @Override
+            protected void updateItem(String name, boolean empty){
+                super.updateItem(name, empty);
+                if(name == null || empty)
+                    setGraphic(null);
+                else{
+                    icon.setFitWidth(75);
+                    icon.setFitHeight(75);
+                    icon.setImage(Champion.getChampionIcon(name));
+                    setGraphic(icon);
+                }
+            }
+        });
         gameTable.getColumns().add(champion);
 
-        TableColumn<Game, Game> itemColumn = new TableColumn<>();
-        itemColumn.setText("items + k/da");
-        itemColumn.setCellFactory(column -> {
+        TableColumn<Game, Game> itemColumn = new TableColumn<>("items + k/da");
+        /*itemColumn.setCellFactory(column -> {
             TableCell<Game, Game> cell = new TableCell<>(){
                 @Override
                 protected void updateItem(Game game, boolean empty){
@@ -99,19 +126,17 @@ public class GameViewController implements Initializable {
             };
             return cell;
         });
-        gameTable.getColumns().add(itemColumn);
+        gameTable.getColumns().add(itemColumn);*/
 
 
-        TableColumn<Game, ImageView> matchup = new TableColumn<>();
-        matchup.setText("matchup");
-        matchup.setCellValueFactory(cell -> cell.getValue().matchupProperty().map(champ ->
-                Champion.getChampionIcon(champ.getName())));
+        TableColumn<Game, String> matchup = new TableColumn<>("matchup");
+        matchup.setCellFactory(champion.getCellFactory());
+        matchup.setCellValueFactory(cell -> cell.getValue().matchupProperty()
+                .map(Champion::getName));
         gameTable.getColumns().add(matchup);
 
-        TableColumn<Game, Number> score = new TableColumn<>();
-        score.setText("score");
-        score.setCellValueFactory(cell ->
-                cell.getValue().scoreProperty());
+        TableColumn<Game, Number> score = new TableColumn<>("score");
+        score.setCellValueFactory(cell -> cell.getValue().scoreProperty());
         gameTable.getColumns().add(score);
 
         gameTable.setRowFactory(table -> {
