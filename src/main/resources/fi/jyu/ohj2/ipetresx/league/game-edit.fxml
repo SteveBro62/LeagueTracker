@@ -4,7 +4,6 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.MenuButton?>
-<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.RadioButton?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.control.ToggleGroup?>
@@ -25,12 +24,7 @@
         <ImageView fx:id="roleImage" fitHeight="75.0" fitWidth="75.0" pickOnBounds="true">
             <Image url="@luca.png" />
         </ImageView>
-        <MenuButton fx:id="roleMenuButton" mnemonicParsing="false" text="Role">
-            <items>
-                <MenuItem mnemonicParsing="false" text="Action 1" />
-                <MenuItem mnemonicParsing="false" text="Action 2" />
-            </items>
-        </MenuButton>
+        <MenuButton fx:id="roleMenuButton" mnemonicParsing="false" text="Role" />
     </HBox>
     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" VBox.vgrow="ALWAYS">
         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Champion">
@@ -43,12 +37,7 @@
                 <Image url="@luca.png" />
             </image>
         </ImageView>
-        <MenuButton fx:id="championMenuButton" mnemonicParsing="false" text="Champion">
-            <items>
-                <MenuItem mnemonicParsing="false" text="Action 1" />
-                <MenuItem mnemonicParsing="false" text="Action 2" />
-            </items>
-        </MenuButton>
+        <MenuButton fx:id="championMenuButton" mnemonicParsing="false" text="Champion" />
     </HBox>
     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="ALWAYS">
         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Items">
@@ -57,12 +46,7 @@
             </font>
         </Text>
         <ListView fx:id="itemListView" orientation="HORIZONTAL" />
-        <MenuButton fx:id="itemMenuButton" mnemonicParsing="false" text="Item">
-            <items>
-                <MenuItem mnemonicParsing="false" text="Action 1" />
-                <MenuItem mnemonicParsing="false" text="Action 2" />
-            </items>
-        </MenuButton>
+        <MenuButton fx:id="itemMenuButton" mnemonicParsing="false" text="Item" />
         <Button fx:id="addItemButton" mnemonicParsing="false" text="Add" />
         <Button fx:id="removeItemButton" mnemonicParsing="false" text="Remove" />
     </HBox>
@@ -95,12 +79,7 @@
         <ImageView fx:id="matchupImage" fitHeight="75.0" fitWidth="75.0" pickOnBounds="true">
             <Image url="@luca.png" />
         </ImageView>
-        <MenuButton fx:id="matchupMenuButton" mnemonicParsing="false" text="Champion">
-            <items>
-                <MenuItem mnemonicParsing="false" text="Action 1" />
-                <MenuItem mnemonicParsing="false" text="Action 2" />
-            </items>
-        </MenuButton>
+        <MenuButton fx:id="matchupMenuButton" mnemonicParsing="false" text="Champion" />
     </HBox>
     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Result" HBox.hgrow="ALWAYS">

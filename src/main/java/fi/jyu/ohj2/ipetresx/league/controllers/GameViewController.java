@@ -5,22 +5,19 @@ import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.GameRepository;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonGameRepository;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.ObjectProperty;
 import javafx.beans.value.ChangeListener;
+import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableRow;
-import javafx.scene.control.TableView;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.BackgroundFill;
-import javafx.scene.layout.CornerRadii;
+import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
@@ -29,6 +26,7 @@ import javax.swing.*;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
@@ -88,6 +86,21 @@ public class GameViewController implements Initializable {
         champion.setCellValueFactory(cell -> cell.getValue().championProperty().map(champ ->
                 Champion.getChampionIcon(champ.getName())));
         gameTable.getColumns().add(champion);
+
+        TableColumn<Game, Game> itemColumn = new TableColumn<>();
+        itemColumn.setText("items + k/da");
+        itemColumn.setCellFactory(column -> {
+            TableCell<Game, Game> cell = new TableCell<>(){
+                @Override
+                protected void updateItem(Game game, boolean empty){
+                    super.updateItem(game, empty);
+                    if(empty || game == null);
+                }
+            };
+            return cell;
+        });
+        gameTable.getColumns().add(itemColumn);
+
 
         TableColumn<Game, ImageView> matchup = new TableColumn<>();
         matchup.setText("matchup");
