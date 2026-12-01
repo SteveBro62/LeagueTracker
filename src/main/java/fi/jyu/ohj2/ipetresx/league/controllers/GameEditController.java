@@ -72,16 +72,27 @@ public class GameEditController implements Initializable {
             roleMenuButton.getItems().add(menuItem);
         }
 
+        // CHampion menu
         for (Champion champion : championCollection) {
-            MenuItem menuItem = new MenuItem(champion.getName());
+            MenuItem championItem = new MenuItem(champion.getName());
 
-            menuItem.setOnAction(event -> {
+            championItem.setOnAction(event -> {
                 selectedChampion = champion;
                 championMenuButton.setText(champion.getName());
             });
+            championMenuButton.getItems().add(championItem);
+        }
 
-            championMenuButton.getItems().add(menuItem);
-            matchupMenuButton.getItems().add(menuItem);
+        // MAtchup menu
+        for (Champion champion : championCollection) {
+            MenuItem matchupItem = new MenuItem(champion.getName());
+
+            matchupItem.setOnAction(event -> {
+                selectedChampion = champion;
+                matchupMenuButton.setText(champion.getName());
+            });
+
+            matchupMenuButton.getItems().add(matchupItem);
         }
 
         addItemButton.setOnAction(event -> addItem());
