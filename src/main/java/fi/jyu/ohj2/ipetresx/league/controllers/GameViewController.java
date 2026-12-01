@@ -15,14 +15,18 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
 import javafx.scene.input.MouseEvent;
+
 
 import java.io.IOException;
 import java.net.URL;
@@ -90,11 +94,11 @@ public class GameViewController implements Initializable {
                 }
         });
 
-        TableColumn<Game, String> result = new TableColumn<>("result");
+        TableColumn<Game, String> result = new TableColumn<>("Result");
         result.setCellValueFactory(cell -> cell.getValue().wonProperty().map(
                 won -> won ? "Victory" : "Defeat"));
         result.setCellFactory(col -> new TableCell<>(){
-                    private final TextField text = new TextField();
+                    private final Label text = new Label();
                     {
                         setAlignment(Pos.CENTER);
                         text.setAlignment(Pos.CENTER);
@@ -114,7 +118,7 @@ public class GameViewController implements Initializable {
         );
         gameTable.getColumns().add(result);
 
-        TableColumn<Game, Role> role = new TableColumn<>("role");
+        TableColumn<Game, Role> role = new TableColumn<>("Role");
         role.setCellValueFactory(cell -> cell.getValue().roleProperty());
         role.setCellFactory(thing -> new TableCell<>(){
             private final ImageView icon = new ImageView();
@@ -137,7 +141,7 @@ public class GameViewController implements Initializable {
         });
         gameTable.getColumns().add(role);
 
-        TableColumn<Game, String> champion = new TableColumn<>("champion");
+        TableColumn<Game, String> champion = new TableColumn<>("Champion");
         champion.setCellValueFactory(cell -> cell.getValue().championProperty()
                 .map(Champion :: getName));
         champion.setCellFactory(col -> new TableCell<>(){
@@ -162,19 +166,19 @@ public class GameViewController implements Initializable {
 
         record Stats(ObservableIntegerValue kills, ObservableIntegerValue deaths, ObservableIntegerValue assists,
                      ObservableList<Item> items) {}
-        TableColumn<Game, Stats> itemColumn = new TableColumn<>("score + items");
+        TableColumn<Game, Stats> itemColumn = new TableColumn<>("Score + Items");
         itemColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(
                 new Stats(cell.getValue().killsProperty(), cell.getValue().deathsProperty(),
                         cell.getValue().assistsProperty(), cell.getValue().getItems())));
         itemColumn.setCellFactory(col -> new TableCell<>() {
                 private final VBox vbox = new VBox();
-                private final TextField kda = new TextField();
+                private final Label kda = new Label();
                 private final ListView<Item> items = Item.displayItemList();
                 {
+                    items.setStyle("-fx-background-color: transparent; -fx-control-inner-background: transparent;");
                     setAlignment(Pos.CENTER);
                     vbox.setAlignment(Pos.CENTER);
                     vbox.getChildren().addAll(List.of(kda, items));
-                    kda.setEditable(false);
                     kda.setAlignment(Pos.CENTER);
                 }
                 @Override
@@ -198,16 +202,16 @@ public class GameViewController implements Initializable {
         gameTable.getColumns().add(itemColumn);
 
 
-        TableColumn<Game, String> matchup = new TableColumn<>("matchup");
+        TableColumn<Game, String> matchup = new TableColumn<>("Matchup");
         matchup.setCellFactory(champion.getCellFactory());
         matchup.setCellValueFactory(cell -> cell.getValue().matchupProperty()
                 .map(Champion::getName));
         gameTable.getColumns().add(matchup);
 
-        TableColumn<Game, Number> rating = new TableColumn<>("rating");
+        TableColumn<Game, Number> rating = new TableColumn<>("Rating");
         rating.setCellValueFactory(cell -> cell.getValue().ratingProperty());
         rating.setCellFactory(col -> new TableCell<>(){
-                private final TextField text = new TextField();
+                private final Label text = new Label();
                 {
                     setAlignment(Pos.CENTER);
                     text.setAlignment(Pos.CENTER);
@@ -244,6 +248,8 @@ public class GameViewController implements Initializable {
                                 new Background(new BackgroundFill(Color.valueOf("#c54f3a"), CornerRadii.EMPTY, Insets.EMPTY)));
                 }
             };
+            row.setBorder(new Border(new BorderStroke(Paint.valueOf(Color.BLACK.toString()),
+                    BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
             row.setOnMouseClicked(event ->{
                     if(event.getClickCount() == 2){
                         openEditView(row.getItem());
