@@ -1,11 +1,15 @@
 package fi.jyu.ohj2.ipetresx.league.Models;
 
 import fi.jyu.ohj2.ipetresx.league.App;
+import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
 
 import java.util.*;
 
@@ -62,11 +66,18 @@ public class Item {
     public static ListView<Item> displayItemList(){
         ListView<Item> list = new ListView<>();
         list.setEditable(false);
+        list.setPrefHeight(50);
+        list.setMaxHeight(50);
         list.setCellFactory(thing -> new ListCell<>() {
                     private final ImageView icon = new ImageView();
+                    private final StackPane frame = new StackPane(icon);
                     {
-                        icon.setFitHeight(50);
-                        icon.setFitWidth(50);
+                        icon.setFitHeight(35);
+                        icon.setFitWidth(35);
+                        setPadding(new Insets(2));
+                        frame.setBorder(new Border(new BorderStroke(Paint.valueOf(Color.BLACK.toString()),
+                                BorderStrokeStyle.SOLID, new CornerRadii(2), new BorderWidths(1.5))));
+                        frame.setMaxSize(36, 36);
                     }
                     @Override
                     protected void updateItem(Item item, boolean empty) {
@@ -75,7 +86,7 @@ public class Item {
                             setGraphic(null);
                         else {
                             icon.setImage(Item.getItemIcon(item.getName()));
-                            setGraphic(icon);
+                            setGraphic(frame);
                         }
                     }
                 }

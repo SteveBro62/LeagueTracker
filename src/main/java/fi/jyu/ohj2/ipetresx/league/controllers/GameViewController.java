@@ -3,6 +3,7 @@ package fi.jyu.ohj2.ipetresx.league.controllers;
 import fi.jyu.ohj2.ipetresx.league.App;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonGameRepository;
+import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.value.ObservableIntegerValue;
@@ -58,6 +59,7 @@ public class GameViewController implements Initializable {
         game.setKills(0);
         game.setAssists(4);
         game.setRole(Role.Top);
+        JsonItemRepository.loadItems(game.getItems());
         gameCollection.addGame(game);
 
         deleteButton.disableProperty().bind(gameTable.getSelectionModel().selectedItemProperty().isNull());
@@ -85,7 +87,7 @@ public class GameViewController implements Initializable {
                     newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
                         Node target = (Node) event.getTarget();
                         while(target != null) {
-                            if (target == gameTable || target == editButton || target == deleteButton)
+                            if(target == gameTable || target == editButton || target == deleteButton)
                                 return;
                             target = target.getParent();
                         }
@@ -180,6 +182,7 @@ public class GameViewController implements Initializable {
                     vbox.setAlignment(Pos.CENTER);
                     vbox.getChildren().addAll(List.of(kda, items));
                     kda.setAlignment(Pos.CENTER);
+                    items.setMouseTransparent(true);
                 }
                 @Override
                 protected void updateItem(Stats stats, boolean empty){
