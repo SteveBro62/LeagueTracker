@@ -174,6 +174,7 @@ public class GameViewController implements Initializable {
         itemColumn.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(
                 new Stats(cell.getValue().killsProperty(), cell.getValue().deathsProperty(),
                         cell.getValue().assistsProperty(), cell.getValue().getItems())));
+        itemColumn.setPrefWidth(260);
         itemColumn.setCellFactory(col -> new TableCell<>() {
                 private final VBox vbox = new VBox();
                 private final Label kda = new Label();
@@ -287,6 +288,8 @@ public class GameViewController implements Initializable {
             Image icon = new Image(Objects.requireNonNull(App.class.getResourceAsStream("luca.png")));
             stage.getIcons().add(icon);
             stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setMinHeight(400);
+            stage.setMinWidth(600);
             stage.showAndWait();
         }
         catch (IOException e){

@@ -6,16 +6,24 @@ import fi.jyu.ohj2.ipetresx.league.Models.Game;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import fi.jyu.ohj2.ipetresx.league.Models.Champion;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonChampionRepository;
-import fi.jyu.ohj2.ipetresx.league.Models.GameCollection;
 
-import fi.jyu.ohj2.ipetresx.league.persistance.RepositoryException;
+import javafx.beans.property.ObjectProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
-import java.nio.file.Path;
+import javafx.scene.control.Button;
+import javafx.scene.control.MenuItem;
+import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
+
 import java.net.URL;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.ResourceBundle;
 
 public class GameEditController implements Initializable {
@@ -25,26 +33,30 @@ public class GameEditController implements Initializable {
     @FXML
     private ListView<Item> itemListView;
 
-    private final ObservableList<Item> itemCollection = FXCollections.observableArrayList();
+    private final List<Item> itemCollection = new ArrayList<>();
+    private final List<Champion> championCollection = new ArrayList<>();
+
+    private final ObservableList<Item> myItems = FXCollections.observableArrayList();
+
     private Item selectedItem;
 
-    private final ObservableList<Champion> championCollection = FXCollections.observableArrayList();
-    private Champion selectedChampion;
-
-    private Role selectedRole;
-
-    private Champion selectedMatchup;
+    private final ObjectProperty<Champion> selectedMatchup = new SimpleObjectProperty<>();
+    private final ObjectProperty<Champion> selectedChampion = new SimpleObjectProperty<>();
+    private final ObjectProperty<Role> selectedRole = new SimpleObjectProperty<>();
 
     private Game game;
 
     @FXML
-    private TextField killsField, deathsField, assistsField;
+    private TextField killsField, deathsField, assistsField, warningText;
 
     @FXML
     private Button addItemButton, removeItemButton, confirmButton, exitButton;
 
     @FXML
     private RadioButton winRadioButton, lossRadioButton;
+
+    @FXML
+    private ImageView roleImage, championImage, matchupImage;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
@@ -65,31 +77,28 @@ public class GameEditController implements Initializable {
             MenuItem menuItem = new MenuItem(role.toString());
 
             menuItem.setOnAction(event -> {
-                selectedRole = role;
-                roleMenuButton.setText(role.toString());
+                selectedRole.setValue(role);
             });
 
             roleMenuButton.getItems().add(menuItem);
         }
 
-        // CHampion menu
+        // Champion menu
         for (Champion champion : championCollection) {
             MenuItem championItem = new MenuItem(champion.getName());
 
             championItem.setOnAction(event -> {
-                selectedChampion = champion;
-                championMenuButton.setText(champion.getName());
+                selectedChampion.setValue(champion);
             });
             championMenuButton.getItems().add(championItem);
         }
 
-        // MAtchup menu
+        // Matchup menu
         for (Champion champion : championCollection) {
             MenuItem matchupItem = new MenuItem(champion.getName());
 
             matchupItem.setOnAction(event -> {
-                selectedChampion = champion;
-                matchupMenuButton.setText(champion.getName());
+                selectedMatchup.setValue(champion);
             });
 
             matchupMenuButton.getItems().add(matchupItem);
@@ -98,29 +107,60 @@ public class GameEditController implements Initializable {
         addItemButton.setOnAction(event -> addItem());
         removeItemButton.setOnAction(event -> removeItem());
         confirmButton.setOnAction(event -> confirmGame());
+        exitButton.setOnAction(event -> closeWindow());
+
+        warningText.setEditable(false);
+        itemListView.setItems(myItems);
+        itemListView.setCellFactory(Item.displayItemList().getCellFactory());
+        itemListView.setEditable(false);
+        itemListView.setPrefWidth(260);
+
+        selectedRole.addListener(event -> {
+            roleImage.setImage(Role.getRoleIcon(selectedRole.getValue()));
+            roleMenuButton.setText(selectedRole.getValue().toString());
+        });
+
+        selectedMatchup.addListener(event ->{
+            matchupImage.setImage(Champion.getChampionIcon(selectedMatchup.getValue().getName()));
+            matchupMenuButton.setText(selectedMatchup.getValue().getName());
+        });
+
+        selectedChampion.addListener(event ->{
+            championImage.setImage(Champion.getChampionIcon(selectedChampion.getValue().getName()));
+            championMenuButton.setText(selectedChampion.getValue().getName());
+        });
     }
 
     public void setGame(Game game) {
         this.game = game;
+        winRadioButton.setSelected(game.getWon());
+        lossRadioButton.setSelected(!game.getWon());
+        killsField.setText(String.format("%d", game.getKills()));
+        deathsField.setText(String.format("%d", game.getDeaths()));
+        assistsField.setText(String.format("%d", game.getAssists()));
+        if(!game.getItems().isEmpty())
+            myItems.addAll(game.getItems());
+        selectedChampion.setValue(game.getChampion());
+        selectedRole.setValue(game.getRole());
+        selectedMatchup.setValue(game.getMatchup());
     }
 
     private void addItem() {
         if (selectedItem == null) return;
-
-        itemListView.getItems().add(selectedItem);
+        myItems.add(selectedItem);
     }
 
     private void removeItem() {
         Item selected = itemListView.getSelectionModel().getSelectedItem();
-
         if (selected != null) {
             itemListView.getItems().remove(selected);
         }
     }
     private void confirmGame() {
-        if (selectedChampion == null || selectedMatchup == null || selectedRole == null
-                || (!winRadioButton.isSelected() && !lossRadioButton.isSelected())) {
-            return;
+        if (selectedChampion.getValue() == null || selectedMatchup.getValue() == null ||
+                selectedRole.getValue() == null || (!winRadioButton.isSelected() &&
+                !lossRadioButton.isSelected()) || myItems.isEmpty()) {
+            warningText.setPromptText("Missing information !");
         }
 
         try {
@@ -129,16 +169,23 @@ public class GameEditController implements Initializable {
             int assists = Integer.parseInt(assistsField.getText());
 
             boolean won = winRadioButton.isSelected();
-            game.setChampion(selectedChampion);
-            game.setMatchup(selectedMatchup);
+            game.setChampion(selectedChampion.getValue());
+            game.setMatchup(selectedMatchup.getValue());
             game.setKills(kills);
             game.setDeaths(deaths);
             game.setAssists(assists);
-            game.setRole(selectedRole);
+            game.setRole(selectedRole.getValue());
             game.setItems(itemListView.getItems());
             game.setWon(won);
+            closeWindow();
         } catch (NumberFormatException e) {
-            System.out.println("KDA must contain numbers.");
+            warningText.setPromptText("KDA must contain numbers !");
         }
+    }
+
+    private void closeWindow(){
+        Scene scene = (Scene) roleMenuButton.getScene();
+        Stage window = (Stage) scene.getWindow();
+        window.close();
     }
 }

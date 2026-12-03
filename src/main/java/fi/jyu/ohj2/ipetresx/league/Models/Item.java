@@ -66,8 +66,6 @@ public class Item {
     public static ListView<Item> displayItemList(){
         ListView<Item> list = new ListView<>();
         list.setEditable(false);
-        list.setPrefHeight(50);
-        list.setMaxHeight(50);
         list.setCellFactory(thing -> new ListCell<>() {
                     private final ImageView icon = new ImageView();
                     private final StackPane frame = new StackPane(icon);
