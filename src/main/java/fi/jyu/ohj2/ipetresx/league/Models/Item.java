@@ -19,13 +19,17 @@ public class Item {
     private  String name;
     private  int gold;
     private final List<String> goodAgainst = new ArrayList<>();
+    private final List<String> goodFor = new ArrayList<>();
 
     // Constructor
-    public Item(String name, int gold, List<String> goodAgainst) {
+    public Item(String name, int gold, List<String> goodAgainst, List<String> goodFor) {
         this.name = name;
         this.gold = gold;
         if(goodAgainst != null && !goodAgainst.isEmpty()) {
             this.goodAgainst.addAll(goodAgainst);
+        }
+        if(goodFor != null && !goodFor.isEmpty()) {
+            this.goodFor.addAll(goodFor);
         }
     }
 
@@ -44,6 +48,10 @@ public class Item {
         return goodAgainst;
     }
 
+    public List<String> getGoodFor(){
+        return goodFor;
+    }
+
     public void setName(String name){
         this.name = name;
     }
@@ -55,6 +63,12 @@ public class Item {
     public void setGoodAgainst(List<String> classes){
         if(classes != null && !classes.isEmpty()) {
             goodAgainst.addAll(classes);
+        }
+    }
+
+    public void setGoodFor(List<String> classes){
+        if(classes != null && !classes.isEmpty()){
+            goodFor.addAll(classes);
         }
     }
 

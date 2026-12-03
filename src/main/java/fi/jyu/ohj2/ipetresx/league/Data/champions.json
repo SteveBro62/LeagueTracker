@@ -1,13 +1,1343 @@
 [
   {
-    "name" : "Aatrox",
-    "difficulty" : "Hard",
-    "classes" : ["Fighter"]
+    "name": "Aatrox",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter"
+    ]
   },
   {
-    "name" : "Yuumi",
-    "difficulty" : "Easy",
-    "classes" : ["Support", "Mage"]
+    "name": "Ahri",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Akali",
+    "difficulty": "Medium",
+    "classes": [
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Akshan",
+    "difficulty": "Easy",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Alistar",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Ambessa",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Amumu",
+    "difficulty": "Easy",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Anivia",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Annie",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Aphelios",
+    "difficulty": "Hard",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Ashe",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Support"
+    ]
+  },
+  {
+    "name": "Aurelion Sol",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Aurora",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Azir",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Bard",
+    "difficulty": "Hard",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Bel'Veth",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Blitzcrank",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Brand",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Braum",
+    "difficulty": "Easy",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Briar",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Caitlyn",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Camille",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Cassiopeia",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Cho'Gath",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Corki",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Darius",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Diana",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Dr. Mundo",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Draven",
+    "difficulty": "Hard",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Ekko",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Elise",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Evelynn",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Ezreal",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Fiddlesticks",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Fiora",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Fizz",
+    "difficulty": "Medium",
+    "classes": [
+      "Assassin",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Galio",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Gangplank",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Garen",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Gnar",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Gragas",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Graves",
+    "difficulty": "Easy",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Gwen",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Hecarim",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Heimerdinger",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Hwei",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Illaoi",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Irelia",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Ivern",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Janna",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Jarvan IV",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Jax",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Jayce",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Jhin",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Jinx",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "K'Sante",
+    "difficulty": "Hard",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Kai'Sa",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Kalista",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Karma",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Karthus",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Kassadin",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Katarina",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Kayle",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Kayn",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Kennen",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Kha'Zix",
+    "difficulty": "Medium",
+    "classes": [
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Kindred",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Kled",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Kog'Maw",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "LeBlanc",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Lee Sin",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Leona",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Lillia",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Lissandra",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Locke",
+    "difficulty": "Medium",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Lucian",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Lulu",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Lux",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Malphite",
+    "difficulty": "Easy",
+    "classes": [
+      "Tank",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Malzahar",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Maokai",
+    "difficulty": "Easy",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Master Yi",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Mel",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Milio",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Miss Fortune",
+    "difficulty": "Easy",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Mordekaiser",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Morgana",
+    "difficulty": "Easy",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Naafiri",
+    "difficulty": "Easy",
+    "classes": [
+      "Assassin",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Nami",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Nasus",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Nautilus",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Neeko",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Nidalee",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Nilah",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Nocturne",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Nunu & Willump",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Olaf",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Orianna",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Ornn",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank"
+    ]
+  },
+  {
+    "name": "Pantheon",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Poppy",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Pyke",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Qiyana",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Quinn",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Rakan",
+    "difficulty": "Medium",
+    "classes": [
+      "Support"
+    ]
+  },
+  {
+    "name": "Rammus",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank"
+    ]
+  },
+  {
+    "name": "Rek'Sai",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Rell",
+    "difficulty": "Easy",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Renata Glasc",
+    "difficulty": "Hard",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Renekton",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Rengar",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Riven",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Rumble",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Ryze",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Samira",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Sejuani",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank"
+    ]
+  },
+  {
+    "name": "Senna",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Seraphine",
+    "difficulty": "Easy",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Sett",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Shaco",
+    "difficulty": "Hard",
+    "classes": [
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Shen",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank"
+    ]
+  },
+  {
+    "name": "Shyvana",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Singed",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Sion",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Sivir",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Skarner",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Smolder",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Sona",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Soraka",
+    "difficulty": "Easy",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Swain",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Sylas",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Syndra",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Tahm Kench",
+    "difficulty": "Medium",
+    "classes": [
+      "Tank",
+      "Support"
+    ]
+  },
+  {
+    "name": "Taliyah",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Talon",
+    "difficulty": "Medium",
+    "classes": [
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Taric",
+    "difficulty": "Easy",
+    "classes": [
+      "Support",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Teemo",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Thresh",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Tristana",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Trundle",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Tryndamere",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Twisted Fate",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Twitch",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Udyr",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Urgot",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Varus",
+    "difficulty": "Easy",
+    "classes": [
+      "Marksman",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Vayne",
+    "difficulty": "Hard",
+    "classes": [
+      "Marksman",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Veigar",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Vel'Koz",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Vex",
+    "difficulty": "Easy",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Vi",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Viego",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Viktor",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Vladimir",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Volibear",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Warwick",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Wukong",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Xayah",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Xerath",
+    "difficulty": "Hard",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
+  },
+  {
+    "name": "Xin Zhao",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Yasuo",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Yone",
+    "difficulty": "Hard",
+    "classes": [
+      "Fighter",
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Yorick",
+    "difficulty": "Medium",
+    "classes": [
+      "Fighter",
+      "Tank"
+    ]
+  },
+  {
+    "name": "Yunara",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Yuumi",
+    "difficulty": "Easy",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Zaahen",
+    "difficulty": "Easy",
+    "classes": [
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Zac",
+    "difficulty": "Hard",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Zed",
+    "difficulty": "Medium",
+    "classes": [
+      "Assassin"
+    ]
+  },
+  {
+    "name": "Zeri",
+    "difficulty": "Medium",
+    "classes": [
+      "Marksman"
+    ]
+  },
+  {
+    "name": "Ziggs",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Zilean",
+    "difficulty": "Medium",
+    "classes": [
+      "Support",
+      "Mage"
+    ]
+  },
+  {
+    "name": "Zoe",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage"
+    ]
+  },
+  {
+    "name": "Zyra",
+    "difficulty": "Medium",
+    "classes": [
+      "Mage",
+      "Support"
+    ]
   }
 ]
-
