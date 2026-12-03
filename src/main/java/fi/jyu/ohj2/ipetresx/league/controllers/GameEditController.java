@@ -1,10 +1,7 @@
 package fi.jyu.ohj2.ipetresx.league.controllers;
 
-import fi.jyu.ohj2.ipetresx.league.Models.Item;
-import fi.jyu.ohj2.ipetresx.league.Models.Role;
-import fi.jyu.ohj2.ipetresx.league.Models.Game;
+import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
-import fi.jyu.ohj2.ipetresx.league.Models.Champion;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonChampionRepository;
 
 import javafx.beans.property.BooleanProperty;
@@ -174,6 +171,21 @@ public class GameEditController implements Initializable {
         if(myItems.size() == 6) {
             warn("Can't have more than 6 items !");
             return;
+        }
+        if(selectedItem.getUniqueness() != null) {
+            if (selectedItem.getUniqueness().equals(Unique.Unique) && myItems.contains(selectedItem)) {
+                warn("Can't have the same unique item twice !");
+                return;
+            }
+            else
+            if(!selectedItem.getUniqueness().equals(Unique.Unique)){
+                for (Item item : myItems) {
+                    if (item.getUniqueness() != null && item.getUniqueness().equals(selectedItem.getUniqueness())) {
+                        warn(String.format("Can't have more than 1 %s item !", selectedItem.getUniqueness().toString()));
+                        return;
+                    }
+                }
+            }
         }
         myItems.add(selectedItem);
     }

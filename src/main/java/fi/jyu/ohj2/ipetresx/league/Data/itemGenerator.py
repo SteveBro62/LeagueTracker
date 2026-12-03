@@ -14,8 +14,6 @@ with urllib.request.urlopen(items_url) as response:
   raw_items = json.loads(response.read().decode())["data"]
 
 # 3. Premade Mappings: Item Tag -> Champion Classes
-# Valid Riot classes: "Assassin", "Fighter", "Mage", "Marksman", "Support", "Tank"
-
 GOOD_FOR_MAP = {
     # Physical / AD
     "Damage": ["Assassin", "Fighter", "Marksman"],
@@ -24,7 +22,7 @@ GOOD_FOR_MAP = {
     "OnHit": ["Marksman", "Fighter"],
     "LifeSteal": ["Marksman", "Fighter"],
     "ArmorPenetration": ["Assassin", "Fighter", "Marksman"],
-    "Lethality": ["Assassin", "Marksman"],  # Virtual tag from description
+    "Lethality": ["Assassin", "Marksman"],
     # Magic / AP
     "SpellDamage": ["Mage", "Assassin", "Support"],
     "MagicPenetration": ["Mage", "Assassin"],
@@ -43,7 +41,6 @@ GOOD_FOR_MAP = {
     "GoldPer": ["Support"],
     "Slow": ["Support", "Tank", "Mage"],
     "NonbootsMovement": ["Assassin", "Fighter", "Marksman", "Tank"],
-    # Note: "GrievousWounds" intentionally omitted so buyer classes come from primary stats
 }
 
 GOOD_AGAINST_MAP = {
@@ -53,23 +50,115 @@ GOOD_AGAINST_MAP = {
     "AttackSpeed": ["Tank", "Fighter"],
     "OnHit": ["Tank", "Fighter"],
     "ArmorPenetration": ["Tank", "Fighter"],
-    "Lethality": ["Marksman", "Mage", "Assassin", "Support"],  # Flat pen vs squishies
+    "Lethality": ["Marksman", "Mage", "Assassin", "Support"],
     # Magic / AP
     "SpellDamage": ["Marksman", "Mage", "Assassin", "Support"],
     "MagicPenetration": ["Tank", "Fighter"],
     # Defense / Resistances
-    "Health": ["Assassin", "Mage"],  # Effective vs flat burst damage
+    "Health": ["Assassin", "Mage"],
     "Armor": ["Marksman", "Fighter", "Assassin"],
     "SpellBlock": ["Mage", "Assassin"],
-    "Tenacity": ["Mage", "Support", "Tank"],  # Counters heavy CC classes
+    "Tenacity": ["Mage", "Support", "Tank"],
     # Utility / Anti-mechanics
-    "Slow": ["Fighter", "Tank"],  # Kiting immobile melee classes
-    "GrievousWounds": ["Fighter", "Support", "Tank"],  # Anti-heal vs sustain/enchanters
+    "Slow": ["Fighter", "Tank"],
+    "GrievousWounds": ["Fighter", "Support", "Tank"],
 }
+
+# Mutually exclusive item families (max 1 per family in an inventory)
+EXCLUSIVE_FAMILIES = {
+    # Completed & Epic Shared Families
+    "Hydra": {
+        "Tiamat",
+        "Ravenous Hydra",
+        "Titanic Hydra",
+        "Profane Hydra",
+        "Stridebreaker",
+    },
+    "Lifeline": {
+        "Hexdrinker",
+        "Maw of Malmortius",
+        "Sterak's Gage",
+        "Immortal Shieldbow",
+        "Archangel's Staff",
+        "Seraph's Embrace",
+    },
+    "Immolate": {"Bami's Cinder", "Sunfire Aegis", "Hollow Radiance"},
+    "Spellblade": {
+        "Sheen",
+        "Trinity Force",
+        "Lich Bane",
+        "Iceborn Gauntlet",
+        "Bloodsong",
+    },
+    "Stasis": {
+        "Seeker's Armguard",
+        "Zhonya's Hourglass",
+    },  # Shattered Armguard is unpurchasable
+    "Eternity": {"Catalyst of Aeons", "Rod of Ages"},
+    "Annul": {"Verdant Barrier", "Banshee's Veil", "Edge of Night"},
+    "Dirk": {"Serrated Dirk"},
+    "Blight": {
+        "Blighting Jewel",
+        "Void Staff",
+        "Cryptbloom",
+        "Bloodletter's Curse",
+    },
+    "Fatality": {
+        "Last Whisper",
+        "Lord Dominik's Regards",
+        "Mortal Reminder",
+        "Serylda's Grudge",
+        "Black Cleaver",
+        "Terminus",
+    },
+    "Tear": {
+        "Tear of the Goddess",
+        "Manamune",
+        "Muramana",
+        "Archangel's Staff",
+        "Seraph's Embrace",
+        "Winter's Approach",
+        "Fimbulwinter",
+    },
+    # Starter / Role Quest Families
+    "Starter": {
+        "Doran's Blade",
+        "Doran's Ring",
+        "Doran's Shield",
+        "Doran's Bow",
+        "Doran's Helm",
+        "Cull",
+    },
+    # Glory family (Dark Seal + Mejai's)
+    "Glory":{
+      "Dark Seal",
+      "Mejai's Soulstealer", 
+    },
+    "Support": {
+        "World Atlas",
+        "Runic Compass",
+        "Bounty of Worlds",
+        "Celestial Opposition",
+        "Dream Maker",
+        "Zaz'Zak's Realmspike",
+        "Solstice Sleigh",
+        "Bloodsong",
+    },
+    "Jungle": {"Scorchclaw Pup", "Gustwalker Hatchling", "Mosstomper Seedling"},
+}
+
+# Precompute all Boot IDs (Tier 1, Tier 2, and Feats of Strength Tier 3 upgrades)
+boot_ids = {
+    item_id
+    for item_id, item in raw_items.items()
+    if "Boots" in item.get("tags", [])
+}
+for item_id, item in raw_items.items():
+  if any(parent_id in boot_ids for parent_id in item.get("from", [])):
+    boot_ids.add(item_id)
 
 
 def get_effective_tags(item):
-  """Combines Riot's native tags with virtual tags parsed from the description."""
   tags = set(item.get("tags", []))
   desc = item.get("description", "").lower()
 
@@ -82,7 +171,6 @@ def get_effective_tags(item):
 
 
 def map_classes(tags, mapping):
-  """Resolves a set of item tags into a sorted list of unique champion classes."""
   classes = set()
   for tag in tags:
     if tag in mapping:
@@ -90,46 +178,49 @@ def map_classes(tags, mapping):
   return sorted(classes)
 
 
-def get_uniqueness(item):
-  tags = item.get("tags", [])
-  description = item.get("description", "")
+def get_uniqueness(item_id, item):
+  name = item["name"]
+  desc = item.get("description", "").lower()
   has_components = len(item.get("from", [])) > 0
   builds_into_nothing = len(item.get("into", [])) == 0
   total_gold = item.get("gold", {}).get("total", 0)
 
-  if "Boots" in tags:
+  # 1. All Boots (Tier 1, Tier 2, and Tier 3 Feats of Strength upgrades)
+  if item_id in boot_ids:
     return "Boots"
 
+  # 2. Mutually exclusive item families (Hydra, Lifeline, ArmorPen, etc.)
+  for family_name, members in EXCLUSIVE_FAMILIES.items():
+    if name in members:
+      return family_name
+
+  # 3. Standard Legendary items and Unique components
   is_legendary = has_components and builds_into_nothing and total_gold >= 2000
-  is_explicitly_unique = (
-      "Unique" in description or "Limited to 1" in description
+  is_unique_passive = (
+      "<unique>" in desc
+      or "unique" in desc
+      or "limited to 1" in desc
+      or "passive -" in desc
   )
 
-  if is_legendary or is_explicitly_unique:
+  if is_legendary or is_unique_passive:
     return "Unique"
 
-  return None
+  return None  # Pure stat components (Long Sword, Ruby Crystal, etc.)
 
 
 def is_valid_sr_equipment(item_id, item):
-  """Filters out legacy items, mode variants, consumables, trinkets, and champion-locked items."""
-  # 1. Must exist on current Summoner's Rift (map 11) and be purchasable in store
   if not item.get("maps", {}).get("11", False):
     return False
   if not item.get("gold", {}).get("purchasable", False):
     return False
   if item.get("inStore") is False or item.get("hideFromAll", False):
     return False
-
-  # 2. Exclude non-standard / mode-specific item IDs (Arena, ARAM, Swiftplay)
   if int(item_id) >= 10000:
     return False
-
-  # 3. Exclude champion-specific and ally-specific items (e.g., Kalista's Black Spear)
   if item.get("requiredChampion") or item.get("requiredAlly"):
     return False
 
-  # 4. Exclude consumables, trinkets, and 0-gold utility tokens
   tags = set(item.get("tags", []))
   if item.get("consumed", False) or item.get("consumeOnFull", False):
     return False
@@ -159,16 +250,16 @@ for item_id, item in raw_items.items():
   items_list.append({
       "name": name,
       "gold": item["gold"]["total"],
-      "uniqueness": get_uniqueness(item),
+      "uniqueness": get_uniqueness(item_id, item),
       ##"tags": sorted(effective_tags),
-      "goodFor": map_classes(effective_tags, GOOD_FOR_MAP),
-      "goodAgainst": map_classes(effective_tags, GOOD_AGAINST_MAP),
+      "good_for": map_classes(effective_tags, GOOD_FOR_MAP),
+      "good_against": map_classes(effective_tags, GOOD_AGAINST_MAP),
   })
 
 items_list.sort(key=lambda x: x["name"])
 
 # 5. Save to JSON
-output_filename = "lol_items.json"
+output_filename = "items.json"
 with open(output_filename, "w", encoding="utf-8") as f:
   json.dump(items_list, f, indent=2, ensure_ascii=False)
 

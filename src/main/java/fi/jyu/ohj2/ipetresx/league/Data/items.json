@@ -3,14 +3,14 @@
     "name": "Abyssal Mask",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -19,14 +19,14 @@
     "name": "Actualizer",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -37,7 +37,7 @@
     "name": "Aether Wisp",
     "gold": 900,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -45,7 +45,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -56,12 +56,12 @@
     "name": "Amplifying Tome",
     "gold": 400,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -71,15 +71,15 @@
   {
     "name": "Archangel's Staff",
     "gold": 2900,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Lifeline",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -90,7 +90,7 @@
     "name": "Ardent Censer",
     "gold": 2200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -98,7 +98,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -111,12 +111,12 @@
     "name": "Armored Advance",
     "gold": 1200,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -126,7 +126,7 @@
     "name": "Axiom Arc",
     "gold": 2750,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -134,7 +134,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -147,12 +147,12 @@
     "name": "B. F. Sword",
     "gold": 1300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -160,15 +160,15 @@
   {
     "name": "Bami's Cinder",
     "gold": 900,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Immolate",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -177,14 +177,14 @@
     "name": "Bandleglass Mirror",
     "gold": 900,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -195,7 +195,7 @@
     "name": "Bandlepipes",
     "gold": 2300,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -203,7 +203,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -214,15 +214,15 @@
   {
     "name": "Banshee's Veil",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Annul",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -233,7 +233,7 @@
     "name": "Bastionbreaker",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -241,7 +241,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -254,11 +254,11 @@
     "name": "Berserker's Greaves",
     "gold": 1100,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -266,8 +266,8 @@
   {
     "name": "Black Cleaver",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Fatality",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -275,7 +275,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -286,14 +286,14 @@
     "name": "Blackfire Torch",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -304,7 +304,7 @@
     "name": "Blade of The Ruined King",
     "gold": 3200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -312,7 +312,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -321,12 +321,12 @@
     "name": "Blasting Wand",
     "gold": 850,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -336,13 +336,13 @@
   {
     "name": "Blighting Jewel",
     "gold": 1100,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Blight",
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -354,15 +354,15 @@
   {
     "name": "Bloodletter's Curse",
     "gold": 2900,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Blight",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -374,14 +374,14 @@
   {
     "name": "Bloodsong",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Spellblade",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -390,12 +390,12 @@
     "name": "Bloodthirster",
     "gold": 3400,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -404,26 +404,26 @@
     "name": "Boots",
     "gold": 300,
     "uniqueness": "Boots",
-    "goodFor": [],
-    "goodAgainst": []
+    "good_for": [],
+    "good_against": []
   },
   {
     "name": "Boots of Swiftness",
     "gold": 1000,
     "uniqueness": "Boots",
-    "goodFor": [],
-    "goodAgainst": []
+    "good_for": [],
+    "good_against": []
   },
   {
     "name": "Bramble Vest",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -432,14 +432,14 @@
   {
     "name": "Catalyst of Aeons",
     "gold": 1300,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Eternity",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -448,7 +448,7 @@
     "name": "Caulfield's Warhammer",
     "gold": 1050,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -456,7 +456,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -464,14 +464,14 @@
   {
     "name": "Celestial Opposition",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Support",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -480,12 +480,12 @@
     "name": "Chain Vest",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -495,12 +495,12 @@
     "name": "Chainlaced Crushers",
     "gold": 1250,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Support",
@@ -511,7 +511,7 @@
     "name": "Chempunk Chainsword",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -519,7 +519,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -530,10 +530,10 @@
     "name": "Cloak of Agility",
     "gold": 600,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -542,12 +542,12 @@
     "name": "Cloth Armor",
     "gold": 300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -557,7 +557,7 @@
     "name": "Cosmic Drive",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -565,7 +565,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -576,27 +576,27 @@
     "name": "Crimson Lucidity",
     "gold": 900,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Cryptbloom",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Blight",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -609,12 +609,12 @@
     "name": "Crystalline Bracer",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -622,13 +622,13 @@
   {
     "name": "Cull",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Starter",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -637,11 +637,11 @@
     "name": "Dagger",
     "gold": 250,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -649,15 +649,15 @@
   {
     "name": "Dark Seal",
     "gold": 350,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Glory",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -668,12 +668,12 @@
     "name": "Dawncore",
     "gold": 2500,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -684,7 +684,7 @@
     "name": "Dead Man's Plate",
     "gold": 2900,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -692,7 +692,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -704,7 +704,7 @@
     "name": "Death's Dance",
     "gold": 3300,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -712,7 +712,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman",
@@ -722,15 +722,15 @@
   {
     "name": "Doran's Blade",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Starter",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -740,13 +740,13 @@
   {
     "name": "Doran's Bow",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Starter",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -754,13 +754,13 @@
   {
     "name": "Doran's Helm",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Starter",
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -770,15 +770,15 @@
   {
     "name": "Doran's Ring",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Starter",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -788,13 +788,13 @@
   {
     "name": "Doran's Shield",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Starter",
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -802,14 +802,14 @@
   {
     "name": "Dream Maker",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Support",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -818,7 +818,7 @@
     "name": "Dusk and Dawn",
     "gold": 3100,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -826,7 +826,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -839,14 +839,14 @@
     "name": "Echoes of Helia",
     "gold": 2200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -857,7 +857,7 @@
     "name": "Eclipse",
     "gold": 2900,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -865,7 +865,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -873,15 +873,15 @@
   {
     "name": "Edge of Night",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Annul",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -894,7 +894,7 @@
     "name": "Endless Hunger",
     "gold": 3100,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -902,7 +902,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Mage",
       "Support",
@@ -913,7 +913,7 @@
     "name": "Essence Reaver",
     "gold": 3050,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -921,7 +921,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -930,12 +930,12 @@
     "name": "Executioner's Calling",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Support",
       "Tank"
@@ -945,7 +945,7 @@
     "name": "Experimental Hexplate",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -953,7 +953,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -964,22 +964,22 @@
     "name": "Faerie Charm",
     "gold": 200,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Mage",
       "Support"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Fated Ashes",
     "gold": 900,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -990,7 +990,7 @@
     "name": "Fiendhunter Bolts",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -998,7 +998,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1007,14 +1007,14 @@
     "name": "Fiendish Codex",
     "gold": 850,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1025,24 +1025,24 @@
     "name": "Forbidden Idol",
     "gold": 600,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Mage",
       "Support"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Force of Nature",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1051,14 +1051,14 @@
     "name": "Frozen Heart",
     "gold": 2500,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -1068,12 +1068,12 @@
     "name": "Giant's Belt",
     "gold": 900,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1082,14 +1082,14 @@
     "name": "Glacial Buckler",
     "gold": 900,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -1099,37 +1099,37 @@
     "name": "Glowing Mote",
     "gold": 250,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Gluttonous Greaves",
     "gold": 1100,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Guardian Angel",
     "gold": 3200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman",
@@ -1140,7 +1140,7 @@
     "name": "Guardian's Blade",
     "gold": 950,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1148,7 +1148,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1159,14 +1159,14 @@
     "name": "Guardian's Hammer",
     "gold": 950,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1177,12 +1177,12 @@
     "name": "Guardian's Horn",
     "gold": 950,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1191,14 +1191,14 @@
     "name": "Guardian's Orb",
     "gold": 950,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1209,14 +1209,14 @@
     "name": "Guinsoo's Rageblade",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Marksman",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1228,14 +1228,14 @@
   {
     "name": "Gunmetal Greaves",
     "gold": 1100,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Boots",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1243,22 +1243,22 @@
   {
     "name": "Gustwalker Hatchling",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [],
-    "goodAgainst": []
+    "uniqueness": "Jungle",
+    "good_for": [],
+    "good_against": []
   },
   {
     "name": "Haunting Guise",
     "gold": 1300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1269,12 +1269,12 @@
     "name": "Hearthbound Axe",
     "gold": 1200,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1283,12 +1283,12 @@
     "name": "Heartsteel",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1296,15 +1296,15 @@
   {
     "name": "Hexdrinker",
     "gold": 1300,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Lifeline",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1315,12 +1315,12 @@
     "name": "Hexoptics C44",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1329,12 +1329,12 @@
     "name": "Hextech Alternator",
     "gold": 1100,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1345,14 +1345,14 @@
     "name": "Hextech Gunblade",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Marksman",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1365,7 +1365,7 @@
     "name": "Hextech Rocketbelt",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1373,7 +1373,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1383,15 +1383,15 @@
   {
     "name": "Hollow Radiance",
     "gold": 2800,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Immolate",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1400,14 +1400,14 @@
     "name": "Horizon Focus",
     "gold": 2700,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1418,7 +1418,7 @@
     "name": "Hubris",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1426,7 +1426,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1439,14 +1439,14 @@
     "name": "Hullbreaker",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1456,8 +1456,8 @@
   {
     "name": "Iceborn Gauntlet",
     "gold": 2900,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Spellblade",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1465,7 +1465,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1477,22 +1477,22 @@
     "name": "Immortal Path",
     "gold": 1100,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Immortal Shieldbow",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Lifeline",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1501,14 +1501,14 @@
     "name": "Imperial Mandate",
     "gold": 2400,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1519,12 +1519,12 @@
     "name": "Infinity Edge",
     "gold": 3500,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1533,25 +1533,25 @@
     "name": "Ionian Boots of Lucidity",
     "gold": 900,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Jak'Sho, The Protean",
     "gold": 3200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1562,12 +1562,12 @@
     "name": "Kaenic Rookern",
     "gold": 2900,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1576,14 +1576,14 @@
     "name": "Kindlegem",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -1592,14 +1592,14 @@
     "name": "Knight's Vow",
     "gold": 2300,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1610,13 +1610,13 @@
     "name": "Kraken Slayer",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1624,13 +1624,13 @@
   {
     "name": "Last Whisper",
     "gold": 1450,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Fatality",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1639,14 +1639,14 @@
     "name": "Liandry's Torment",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1656,8 +1656,8 @@
   {
     "name": "Lich Bane",
     "gold": 2900,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Spellblade",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1665,7 +1665,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1678,14 +1678,14 @@
     "name": "Locket of the Iron Solari",
     "gold": 2200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1696,12 +1696,12 @@
     "name": "Long Sword",
     "gold": 350,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1709,13 +1709,13 @@
   {
     "name": "Lord Dominik's Regards",
     "gold": 3300,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Fatality",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1724,14 +1724,14 @@
     "name": "Lost Chapter",
     "gold": 1200,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1742,14 +1742,14 @@
     "name": "Luden's Echo",
     "gold": 2750,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1760,14 +1760,14 @@
     "name": "Malignance",
     "gold": 2700,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1777,8 +1777,8 @@
   {
     "name": "Manamune",
     "gold": 2900,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Tear",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1786,7 +1786,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1794,8 +1794,8 @@
   {
     "name": "Maw of Malmortius",
     "gold": 3100,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Lifeline",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1803,7 +1803,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1813,8 +1813,8 @@
   {
     "name": "Mejai's Soulstealer",
     "gold": 1500,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Glory",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1822,7 +1822,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1833,14 +1833,14 @@
     "name": "Mercurial Scimitar",
     "gold": 3200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1852,12 +1852,12 @@
     "name": "Mercury's Treads",
     "gold": 1250,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Support",
@@ -1868,14 +1868,14 @@
     "name": "Mikael's Blessing",
     "gold": 2300,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Support",
@@ -1886,14 +1886,14 @@
     "name": "Moonstone Renewer",
     "gold": 2200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1904,14 +1904,14 @@
     "name": "Morellonomicon",
     "gold": 2850,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1923,13 +1923,13 @@
   {
     "name": "Mortal Reminder",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Fatality",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Support",
       "Tank"
@@ -1938,15 +1938,15 @@
   {
     "name": "Mosstomper Seedling",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [],
-    "goodAgainst": []
+    "uniqueness": "Jungle",
+    "good_for": [],
+    "good_against": []
   },
   {
     "name": "Nashor's Tooth",
     "gold": 2900,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1954,7 +1954,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -1967,13 +1967,13 @@
     "name": "Navori Flickerblade",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -1982,12 +1982,12 @@
     "name": "Needlessly Large Rod",
     "gold": 1200,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -1998,12 +1998,12 @@
     "name": "Negatron Cloak",
     "gold": 850,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2012,12 +2012,12 @@
     "name": "Noonquiver",
     "gold": 1300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2026,12 +2026,12 @@
     "name": "Null-Magic Mantle",
     "gold": 400,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2040,12 +2040,12 @@
     "name": "Oblivion Orb",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2058,14 +2058,14 @@
     "name": "Overlord's Bloodmail",
     "gold": 3300,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2076,14 +2076,14 @@
     "name": "Phage",
     "gold": 1100,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2094,13 +2094,13 @@
     "name": "Phantom Dancer",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2109,12 +2109,12 @@
     "name": "Pickaxe",
     "gold": 875,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2123,12 +2123,12 @@
     "name": "Plated Steelcaps",
     "gold": 1200,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -2137,8 +2137,8 @@
   {
     "name": "Profane Hydra",
     "gold": 2850,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Hydra",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2146,7 +2146,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2159,7 +2159,7 @@
     "name": "Protoplasm Harness",
     "gold": 2600,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2167,7 +2167,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Support",
@@ -2178,12 +2178,12 @@
     "name": "Quicksilver Sash",
     "gold": 1300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2192,12 +2192,12 @@
     "name": "Rabadon's Deathcap",
     "gold": 3500,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -2208,13 +2208,13 @@
     "name": "Randuin's Omen",
     "gold": 2700,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2226,13 +2226,13 @@
     "name": "Rapid Firecannon",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2240,8 +2240,8 @@
   {
     "name": "Ravenous Hydra",
     "gold": 3300,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Hydra",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2249,7 +2249,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2258,13 +2258,13 @@
     "name": "Rectrix",
     "gold": 775,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2273,11 +2273,11 @@
     "name": "Recurve Bow",
     "gold": 700,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2286,14 +2286,14 @@
     "name": "Redemption",
     "gold": 2300,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -2304,24 +2304,24 @@
     "name": "Rejuvenation Bead",
     "gold": 300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Tank"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Riftmaker",
     "gold": 3100,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -2331,15 +2331,15 @@
   {
     "name": "Rod of Ages",
     "gold": 2600,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Eternity",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -2350,12 +2350,12 @@
     "name": "Ruby Crystal",
     "gold": 400,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2364,13 +2364,13 @@
     "name": "Runaan's Hurricane",
     "gold": 2650,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2379,14 +2379,14 @@
     "name": "Rylai's Crystal Scepter",
     "gold": 2600,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2399,28 +2399,28 @@
     "name": "Sapphire Crystal",
     "gold": 300,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Mage",
       "Support"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Scorchclaw Pup",
     "gold": 450,
-    "uniqueness": null,
-    "goodFor": [],
-    "goodAgainst": []
+    "uniqueness": "Jungle",
+    "good_for": [],
+    "good_against": []
   },
   {
     "name": "Scout's Slingshot",
     "gold": 600,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2428,15 +2428,15 @@
   {
     "name": "Seeker's Armguard",
     "gold": 1600,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Stasis",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2448,12 +2448,12 @@
     "name": "Serpent's Fang",
     "gold": 2500,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2465,13 +2465,13 @@
   {
     "name": "Serrated Dirk",
     "gold": 1000,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Dirk",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2483,8 +2483,8 @@
   {
     "name": "Serylda's Grudge",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Fatality",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2492,7 +2492,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2501,12 +2501,12 @@
     "name": "Shadowflame",
     "gold": 3200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2518,8 +2518,8 @@
   {
     "name": "Sheen",
     "gold": 900,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Spellblade",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2527,7 +2527,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2536,7 +2536,7 @@
     "name": "Shurelya's Battlesong",
     "gold": 2200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2544,7 +2544,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -2554,14 +2554,14 @@
   {
     "name": "Solstice Sleigh",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Support",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2570,11 +2570,11 @@
     "name": "Sorcerer's Shoes",
     "gold": 1100,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2583,7 +2583,7 @@
     "name": "Spear of Shojin",
     "gold": 3100,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2591,7 +2591,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2602,12 +2602,12 @@
     "name": "Spectre's Cowl",
     "gold": 1250,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2616,11 +2616,11 @@
     "name": "Spellslinger's Shoes",
     "gold": 1100,
     "uniqueness": "Boots",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Mage"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2629,14 +2629,14 @@
     "name": "Spirit Visage",
     "gold": 2700,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -2645,14 +2645,14 @@
     "name": "Staff of Flowing Water",
     "gold": 2250,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -2663,7 +2663,7 @@
     "name": "Statikk Shiv",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2671,7 +2671,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2684,14 +2684,14 @@
     "name": "Steel Sigil",
     "gold": 1100,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman",
@@ -2701,15 +2701,15 @@
   {
     "name": "Sterak's Gage",
     "gold": 3200,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Lifeline",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2721,13 +2721,13 @@
     "name": "Stormrazor",
     "gold": 3200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2736,7 +2736,7 @@
     "name": "Stormsurge",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2744,7 +2744,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2756,8 +2756,8 @@
   {
     "name": "Stridebreaker",
     "gold": 3300,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Hydra",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2765,7 +2765,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2776,7 +2776,7 @@
     "name": "Sundered Sky",
     "gold": 3100,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2784,7 +2784,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2794,15 +2794,15 @@
   {
     "name": "Sunfire Aegis",
     "gold": 2800,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Immolate",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2813,30 +2813,30 @@
     "name": "Swiftmarch",
     "gold": 1000,
     "uniqueness": "Boots",
-    "goodFor": [],
-    "goodAgainst": []
+    "good_for": [],
+    "good_against": []
   },
   {
     "name": "Tear of the Goddess",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Tear",
+    "good_for": [
       "Mage",
       "Support"
     ],
-    "goodAgainst": []
+    "good_against": []
   },
   {
     "name": "Terminus",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Fatality",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2845,7 +2845,7 @@
     "name": "The Brutalizer",
     "gold": 1337,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2853,7 +2853,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2866,12 +2866,12 @@
     "name": "The Collector",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2884,12 +2884,12 @@
     "name": "Thornmail",
     "gold": 2450,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2899,13 +2899,13 @@
   {
     "name": "Tiamat",
     "gold": 1200,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Hydra",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -2913,15 +2913,15 @@
   {
     "name": "Titanic Hydra",
     "gold": 3300,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Hydra",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2931,8 +2931,8 @@
   {
     "name": "Trinity Force",
     "gold": 3333,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Spellblade",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2940,7 +2940,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2951,14 +2951,14 @@
     "name": "Tunneler",
     "gold": 1150,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2969,7 +2969,7 @@
     "name": "Umbral Glaive",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2977,7 +2977,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -2990,14 +2990,14 @@
     "name": "Unending Despair",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3008,12 +3008,12 @@
     "name": "Vampiric Scepter",
     "gold": 900,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -3021,15 +3021,15 @@
   {
     "name": "Verdant Barrier",
     "gold": 1600,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Annul",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage",
       "Marksman",
@@ -3039,13 +3039,13 @@
   {
     "name": "Void Staff",
     "gold": 3000,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Blight",
+    "good_for": [
       "Assassin",
       "Mage",
       "Support"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3058,7 +3058,7 @@
     "name": "Voltaic Cyclosword",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3066,7 +3066,7 @@
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3079,12 +3079,12 @@
     "name": "Warden's Mail",
     "gold": 1000,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Marksman"
@@ -3094,12 +3094,12 @@
     "name": "Warmog's Armor",
     "gold": 3100,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -3108,13 +3108,13 @@
     "name": "Whispering Circlet",
     "gold": 2250,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -3123,14 +3123,14 @@
     "name": "Winged Moonplate",
     "gold": 800,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -3138,15 +3138,15 @@
   {
     "name": "Winter's Approach",
     "gold": 2400,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Tear",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -3155,13 +3155,13 @@
     "name": "Wit's End",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Fighter",
       "Marksman",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3172,14 +3172,14 @@
   {
     "name": "World Atlas",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Support",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -3188,13 +3188,13 @@
     "name": "Youmuu's Ghostblade",
     "gold": 2800,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3207,12 +3207,12 @@
     "name": "Yun Tal Wildarrows",
     "gold": 3000,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -3220,14 +3220,14 @@
   {
     "name": "Zaz'Zak's Realmspike",
     "gold": 400,
-    "uniqueness": null,
-    "goodFor": [
+    "uniqueness": "Support",
+    "good_for": [
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Mage"
     ]
@@ -3236,13 +3236,13 @@
     "name": "Zeal",
     "gold": 1200,
     "uniqueness": null,
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Marksman",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Fighter",
       "Tank"
     ]
@@ -3251,14 +3251,14 @@
     "name": "Zeke's Convergence",
     "gold": 2200,
     "uniqueness": "Unique",
-    "goodFor": [
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",
@@ -3268,15 +3268,15 @@
   {
     "name": "Zhonya's Hourglass",
     "gold": 3250,
-    "uniqueness": "Unique",
-    "goodFor": [
+    "uniqueness": "Stasis",
+    "good_for": [
       "Assassin",
       "Fighter",
       "Mage",
       "Support",
       "Tank"
     ],
-    "goodAgainst": [
+    "good_against": [
       "Assassin",
       "Fighter",
       "Mage",

@@ -16,13 +16,14 @@ import java.util.*;
 import java.util.List;
 
 public class Item {
-    private  String name;
-    private  int gold;
+    private String name;
+    private int gold;
+    private Unique uniqueness;
     private final List<String> goodAgainst = new ArrayList<>();
     private final List<String> goodFor = new ArrayList<>();
 
     // Constructor
-    public Item(String name, int gold, List<String> goodAgainst, List<String> goodFor) {
+    public Item(String name, int gold, List<String> goodAgainst, List<String> goodFor, Unique uniqueness) {
         this.name = name;
         this.gold = gold;
         if(goodAgainst != null && !goodAgainst.isEmpty()) {
@@ -31,6 +32,7 @@ public class Item {
         if(goodFor != null && !goodFor.isEmpty()) {
             this.goodFor.addAll(goodFor);
         }
+        this.uniqueness = uniqueness;
     }
 
     public Item(){}
@@ -52,12 +54,20 @@ public class Item {
         return goodFor;
     }
 
+    public Unique getUniqueness(){
+        return uniqueness;
+    }
+
     public void setName(String name){
         this.name = name;
     }
 
     public void setGold(int gold){
         this.gold = gold;
+    }
+
+    public void setUniqueness(Unique uniqueness) {
+        this.uniqueness = uniqueness;
     }
 
     public void setGoodAgainst(List<String> classes){

@@ -29,10 +29,11 @@ champions_list = []
 
 for champ_id, champ_info in raw_data.items():
   champions_list.append({
-      "name": champ_info["name"],
+      "name": "".join(ch for ch in champ_info["name"] if ch not in ".' ").lower().capitalize(),
       "difficulty": get_difficulty_label(champ_info["info"]["difficulty"]),
       "classes": champ_info["tags"],
   })
+  
 
 champions_list.sort(key=lambda x: x["name"])
 
