@@ -28,7 +28,7 @@ import javafx.stage.Stage;
 
 import javafx.scene.input.MouseEvent;
 
-
+import javafx.scene.text.Font;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
@@ -104,6 +104,8 @@ public class GameViewController implements Initializable {
                     {
                         setAlignment(Pos.CENTER);
                         text.setAlignment(Pos.CENTER);
+                        text.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
+                        text.setFont(new Font(20));
                     }
                     @Override
                     protected void updateItem(String result, boolean empty){
@@ -182,6 +184,8 @@ public class GameViewController implements Initializable {
                     vbox.setAlignment(Pos.CENTER);
                     vbox.getChildren().addAll(List.of(kda, items));
                     kda.setAlignment(Pos.CENTER);
+                    kda.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
+                    kda.setFont(new Font(20));
                     items.setMouseTransparent(true);
                 }
                 @Override
@@ -218,6 +222,8 @@ public class GameViewController implements Initializable {
                 {
                     setAlignment(Pos.CENTER);
                     text.setAlignment(Pos.CENTER);
+                    text.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
+                    text.setFont(new Font(20));
                 }
                 @Override
                 protected void updateItem(Number score, boolean empty){
