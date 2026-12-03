@@ -68,6 +68,7 @@ public class GameEditController implements Initializable {
 
             menuItem.setOnAction(event -> {
                 selectedItem = item;
+                addItemButton.setDisable(false);
                 itemMenuButton.setText(item.getName());
             });
 
@@ -109,11 +110,11 @@ public class GameEditController implements Initializable {
         confirmButton.setOnAction(event -> confirmGame());
         exitButton.setOnAction(event -> closeWindow());
 
+        confirmButton.requestFocus();
+        addItemButton.setDisable(true);
+
         warningText.setEditable(false);
-        itemListView.setItems(myItems);
-        itemListView.setCellFactory(Item.displayItemList().getCellFactory());
-        itemListView.setEditable(false);
-        itemListView.setPrefWidth(260);
+        initializeItemList();
 
         selectedRole.addListener(event -> {
             roleImage.setImage(Role.getRoleIcon(selectedRole.getValue()));
@@ -129,6 +130,15 @@ public class GameEditController implements Initializable {
             championImage.setImage(Champion.getChampionIcon(selectedChampion.getValue().getName()));
             championMenuButton.setText(selectedChampion.getValue().getName());
         });
+    }
+
+    private void initializeItemList(){
+        itemListView.setItems(myItems);
+        itemListView.setCellFactory(Item.displayItemList().getCellFactory());
+        itemListView.setEditable(false);
+        itemListView.setPrefWidth(260);
+        itemListView.setMaxHeight(50);
+        removeItemButton.disableProperty().bind(itemListView.getSelectionModel().selectedItemProperty().isNull());
     }
 
     public void setGame(Game game) {

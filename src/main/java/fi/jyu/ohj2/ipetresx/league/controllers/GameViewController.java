@@ -242,20 +242,19 @@ public class GameViewController implements Initializable {
         gameTable.getColumns().add(rating);
 
         gameTable.setRowFactory(table -> {
-            // To make dynamic backgrounds, we are forced to change the function that updates rows internally
-            // But we also need even handlers for double-clicking
-            // We will make a new table row, using an anonymous subclass with a changed update function,
-            // and then we add event handlers to this new row
             TableRow<Game> row = new TableRow<>(){
                 @Override
                 protected void updateItem(Game game, boolean empty){
                     super.updateItem(game, empty);
-                    if(empty || game == null)
+                    if(empty || game == null) {
+                        backgroundProperty().unbind();
                         setBackground(null);
-                    else
-                        setBackground(game.getWon() ?
+                    }
+                    else {
+                        backgroundProperty().bind(game.wonProperty().map(won -> game.getWon() ?
                                 new Background(new BackgroundFill(Color.valueOf("#3aafc5"), CornerRadii.EMPTY, Insets.EMPTY)) :
-                                new Background(new BackgroundFill(Color.valueOf("#c54f3a"), CornerRadii.EMPTY, Insets.EMPTY)));
+                                new Background(new BackgroundFill(Color.valueOf("#c54f3a"), CornerRadii.EMPTY, Insets.EMPTY))));
+                    }
                 }
             };
             row.setBorder(new Border(new BorderStroke(Paint.valueOf(Color.BLACK.toString()),
@@ -288,7 +287,7 @@ public class GameViewController implements Initializable {
             Image icon = new Image(Objects.requireNonNull(App.class.getResourceAsStream("luca.png")));
             stage.getIcons().add(icon);
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setMinHeight(400);
+            stage.setMinHeight(500);
             stage.setMinWidth(600);
             stage.showAndWait();
         }
