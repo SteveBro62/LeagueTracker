@@ -7,6 +7,7 @@ import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import fi.jyu.ohj2.ipetresx.league.Models.Champion;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonChampionRepository;
 
+import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ObjectProperty;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.collections.FXCollections;
@@ -47,7 +48,12 @@ public class GameEditController implements Initializable {
     private Game game;
 
     @FXML
-    private TextField killsField, deathsField, assistsField, warningText;
+    private TextField killsField, deathsField, assistsField;
+
+    @FXML
+    private Label warningText;
+
+    private BooleanProperty confirmed;
 
     @FXML
     private Button addItemButton, removeItemButton, confirmButton, exitButton;
@@ -113,7 +119,11 @@ public class GameEditController implements Initializable {
         confirmButton.requestFocus();
         addItemButton.setDisable(true);
 
-        warningText.setEditable(false);
+        warningText.setManaged(false);
+        warningText.setStyle("-fx-text-fill : red; -fx-font-weight : bold");
+        warningText.setMouseTransparent(true);
+        warningText.setMaxWidth(400);
+
         initializeItemList();
 
         selectedRole.addListener(event -> {
@@ -141,10 +151,13 @@ public class GameEditController implements Initializable {
         removeItemButton.disableProperty().bind(itemListView.getSelectionModel().selectedItemProperty().isNull());
     }
 
-    public void setGame(Game game) {
+    public void setGame(Game game, BooleanProperty confirmed) {
         this.game = game;
-        winRadioButton.setSelected(game.getWon());
-        lossRadioButton.setSelected(!game.getWon());
+        this.confirmed = confirmed;
+        if(game.getChampion() != null) {
+            winRadioButton.setSelected(game.getWon());
+            lossRadioButton.setSelected(!game.getWon());
+        }
         killsField.setText(String.format("%d", game.getKills()));
         deathsField.setText(String.format("%d", game.getDeaths()));
         assistsField.setText(String.format("%d", game.getAssists()));
@@ -156,7 +169,12 @@ public class GameEditController implements Initializable {
     }
 
     private void addItem() {
-        if (selectedItem == null) return;
+        if (selectedItem == null)
+            return;
+        if(myItems.size() == 6) {
+            warn("Can't have more than 6 items !");
+            return;
+        }
         myItems.add(selectedItem);
     }
 
@@ -167,10 +185,25 @@ public class GameEditController implements Initializable {
         }
     }
     private void confirmGame() {
-        if (selectedChampion.getValue() == null || selectedMatchup.getValue() == null ||
-                selectedRole.getValue() == null || (!winRadioButton.isSelected() &&
-                !lossRadioButton.isSelected()) || myItems.isEmpty()) {
-            warningText.setPromptText("Missing information !");
+        if (selectedChampion.getValue() == null) {
+            warn("No champion selected !");
+            return;
+        }
+        if(selectedMatchup.getValue() == null) {
+            warn("No matchup selected !");
+            return;
+        }
+        if(selectedRole.getValue() == null){
+            warn("No role selected !");
+            return;
+        }
+        if(!winRadioButton.isSelected() && !lossRadioButton.isSelected()){
+            warn("No result selected !");
+            return;
+        }
+        if(myItems.isEmpty()){
+            warn("No items selected !");
+            return;
         }
 
         try {
@@ -187,10 +220,17 @@ public class GameEditController implements Initializable {
             game.setRole(selectedRole.getValue());
             game.setItems(itemListView.getItems());
             game.setWon(won);
+            confirmed.setValue(true);
             closeWindow();
         } catch (NumberFormatException e) {
-            warningText.setPromptText("KDA must contain numbers !");
+            warn("KDA must contain numbers ! ");
         }
+    }
+
+    private void warn(String text){
+        warningText.setText(text);
+        warningText.setManaged(true);
+        warningText.setVisible(true);
     }
 
     private void closeWindow(){

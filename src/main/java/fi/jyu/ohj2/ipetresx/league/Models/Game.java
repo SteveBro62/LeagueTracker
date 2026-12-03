@@ -34,6 +34,9 @@ public class Game {
     }
 
     public Game(){
+        kills.setValue(0);
+        deaths.setValue(0);
+        assists.setValue(0);
         rating.setValue(Integer.MAX_VALUE);
     }
 

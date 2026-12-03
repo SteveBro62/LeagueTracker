@@ -3,9 +3,10 @@ package fi.jyu.ohj2.ipetresx.league.controllers;
 import fi.jyu.ohj2.ipetresx.league.App;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonGameRepository;
-import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import javafx.beans.binding.Bindings;
+import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
+import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ObservableIntegerValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -43,6 +44,8 @@ public class GameViewController implements Initializable {
     @FXML
     private TableView<Game> gameTable;
 
+    private final BooleanProperty confirmed = new SimpleBooleanProperty();
+
     private final GameCollection gameCollection = new GameCollection(new JsonGameRepository(Path.of("src/main/java/fi/jyu/ohj2/ipetresx/league/Data/games.json")));
 
     @Override
@@ -50,17 +53,6 @@ public class GameViewController implements Initializable {
         initializeTable();
 
         addButton.requestFocus();
-
-        Game game = new Game();
-        game.setWon(true);
-        game.setChampion(new Champion("Aatrox", List.of(), Difficulty.Hard));
-        game.setMatchup(new Champion("Yuumi", List.of(), Difficulty.Easy));
-        game.setDeaths(10);
-        game.setKills(0);
-        game.setAssists(4);
-        game.setRole(Role.Top);
-        JsonItemRepository.loadItems(game.getItems());
-        gameCollection.addGame(game);
 
         deleteButton.disableProperty().bind(gameTable.getSelectionModel().selectedItemProperty().isNull());
         deleteButton.setOnAction(event -> {
@@ -271,7 +263,7 @@ public class GameViewController implements Initializable {
     private void addGame(){
         Game game = new Game();
         openEditView(game);
-        if(game.getRating() != Integer.MIN_VALUE)
+        if(confirmed.getValue())
             gameCollection.addGame(game);
     }
 
@@ -280,7 +272,8 @@ public class GameViewController implements Initializable {
         try {
             Scene scene = new Scene(loader.load());
             GameEditController controller = loader.getController();
-            controller.setGame(game);
+            confirmed.setValue(false);
+            controller.setGame(game, confirmed);
             Stage stage = new Stage();
             stage.setTitle("Edit game details");
             stage.setScene(scene);
