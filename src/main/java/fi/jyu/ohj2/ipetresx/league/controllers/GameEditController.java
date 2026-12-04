@@ -1,5 +1,6 @@
 package fi.jyu.ohj2.ipetresx.league.controllers;
 
+import fi.jyu.ohj2.ipetresx.league.App;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonChampionRepository;
@@ -16,23 +17,27 @@ import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class GameEditController implements Initializable {
     @FXML
+    private CustomMenuItem  championMenu, matchupMenu, itemMenu;
+
+    @FXML
     private MenuButton roleMenuButton, championMenuButton, matchupMenuButton, itemMenuButton;
 
     @FXML
-    private ListView<Item> itemListView;
+    private ListView<Item> myItemsListView;
 
-    private final List<Item> itemCollection = new ArrayList<>();
-    private final List<Champion> championCollection = new ArrayList<>();
+    private final ObservableList<Item> itemCollection = FXCollections.observableArrayList();
+    private final ObservableList<Champion> championCollection = FXCollections.observableArrayList();
 
     private final ObservableList<Item> myItems = FXCollections.observableArrayList();
 
@@ -66,17 +71,79 @@ public class GameEditController implements Initializable {
         JsonItemRepository.loadItems(itemCollection);
         JsonChampionRepository.loadChampions(championCollection);
 
-        for (Item item : itemCollection) {
-            MenuItem menuItem = new MenuItem(item.getName());
-
-            menuItem.setOnAction(event -> {
+        ListView<Item> itemsListView = new ListView<>();
+        itemsListView.setFixedCellSize(20);
+        itemsListView.setPrefHeight(20 * 10 + 2);
+        itemsListView.setPrefHeight(20 * 10 + 2);
+        itemsListView.setItems(itemCollection);
+        itemMenu.setContent(itemsListView);
+        itemMenu.setHideOnClick(false);
+        itemsListView.getSelectionModel().selectedItemProperty().addListener(event ->{
+            Item item = itemsListView.getSelectionModel().getSelectedItem();
+            if(item != null){
                 selectedItem = item;
                 addItemButton.setDisable(false);
                 itemMenuButton.setText(item.getName());
-            });
+            }
+        });
+        itemsListView.setCellFactory(cell -> new ListCell<>(){
+            private final Label text = new Label();
+            @Override
+            protected void updateItem(Item item, boolean empty) {
+                super.updateItem(item, empty);
+                if(item == null || empty){
+                    setGraphic(null);
+                }
+                else{
+                    text.setText(item.getName());
+                    setGraphic(text);
+                }
+            }
+        });
 
-            itemMenuButton.getItems().add(menuItem);
-        }
+        ListView<Champion> championsListView = new ListView<>();
+        championsListView.setFixedCellSize(20);
+        championsListView.setPrefHeight(20 * 10 + 2);
+        championsListView.setPrefHeight(20 * 10 + 2);
+        championsListView.setItems(championCollection);
+        championMenu.setContent(championsListView);
+        championMenu.setHideOnClick(false);
+        championsListView.getSelectionModel().selectedItemProperty().addListener(event ->{
+            Champion champion = championsListView.getSelectionModel().getSelectedItem();
+            if(champion != null){
+                selectedChampion.setValue(champion);
+            }
+        });
+        championsListView.setCellFactory(cell -> new ListCell<>(){
+            private final Label text = new Label();
+            @Override
+            protected void updateItem(Champion champion, boolean empty) {
+                super.updateItem(champion, empty);
+                if(champion == null || empty){
+                    setGraphic(null);
+                }
+                else{
+                    text.setText(champion.getName());
+                    setGraphic(text);
+                }
+            }
+        });
+
+        ListView<Champion> matchupsListView = new ListView<>();
+        matchupsListView.setFixedCellSize(20);
+        matchupsListView.setPrefHeight(20 * 10 + 2);
+        matchupsListView.setPrefHeight(20 * 10 + 2);
+        matchupsListView.setItems(championCollection);
+        matchupMenu.setContent(matchupsListView);
+        matchupMenu.setHideOnClick(false);
+        matchupsListView.getSelectionModel().selectedItemProperty().addListener(event ->{
+            Champion champion = matchupsListView.getSelectionModel().getSelectedItem();
+            if(champion != null){
+                selectedMatchup.setValue(champion);
+            }
+        });
+        matchupsListView.setCellFactory(championsListView.getCellFactory());
+
         for (Role role : Role.values()) {
             MenuItem menuItem = new MenuItem(role.toString());
 
@@ -85,27 +152,6 @@ public class GameEditController implements Initializable {
             });
 
             roleMenuButton.getItems().add(menuItem);
-        }
-
-        // Champion menu
-        for (Champion champion : championCollection) {
-            MenuItem championItem = new MenuItem(champion.getName());
-
-            championItem.setOnAction(event -> {
-                selectedChampion.setValue(champion);
-            });
-            championMenuButton.getItems().add(championItem);
-        }
-
-        // Matchup menu
-        for (Champion champion : championCollection) {
-            MenuItem matchupItem = new MenuItem(champion.getName());
-
-            matchupItem.setOnAction(event -> {
-                selectedMatchup.setValue(champion);
-            });
-
-            matchupMenuButton.getItems().add(matchupItem);
         }
 
         addItemButton.setOnAction(event -> addItem());
@@ -122,7 +168,6 @@ public class GameEditController implements Initializable {
         warningText.setMaxWidth(400);
 
         initializeItemList();
-
         selectedRole.addListener(event -> {
             roleImage.setImage(Role.getRoleIcon(selectedRole.getValue()));
             roleMenuButton.setText(selectedRole.getValue().toString());
@@ -137,15 +182,32 @@ public class GameEditController implements Initializable {
             championImage.setImage(Champion.getChampionIcon(selectedChampion.getValue().getName()));
             championMenuButton.setText(selectedChampion.getValue().getName());
         });
+
+        killsField.lengthProperty().addListener(event ->{
+            if(killsField.getLength() > 3){
+                killsField.setText(killsField.getText().substring(0, 3));
+            }
+        });
+
+        assistsField.lengthProperty().addListener(event ->{
+            if(assistsField.getLength() > 3){
+                assistsField.setText(assistsField.getText().substring(0, 3));
+            }
+        });
+        deathsField.lengthProperty().addListener(event ->{
+            if(deathsField.getLength() > 3){
+                deathsField.setText(deathsField.getText().substring(0, 3));
+            }
+        });
     }
 
     private void initializeItemList(){
-        itemListView.setItems(myItems);
-        itemListView.setCellFactory(Item.displayItemList().getCellFactory());
-        itemListView.setEditable(false);
-        itemListView.setPrefWidth(260);
-        itemListView.setMaxHeight(50);
-        removeItemButton.disableProperty().bind(itemListView.getSelectionModel().selectedItemProperty().isNull());
+        myItemsListView.setItems(myItems);
+        myItemsListView.setCellFactory(Item.displayItemList().getCellFactory());
+        myItemsListView.setEditable(false);
+        myItemsListView.setPrefWidth(260);
+        myItemsListView.setMaxHeight(50);
+        removeItemButton.disableProperty().bind(myItemsListView.getSelectionModel().selectedItemProperty().isNull());
     }
 
     public void setGame(Game game, BooleanProperty confirmed) {
@@ -181,7 +243,7 @@ public class GameEditController implements Initializable {
             if(!selectedItem.getUniqueness().equals(Unique.Unique)){
                 for (Item item : myItems) {
                     if (item.getUniqueness() != null && item.getUniqueness().equals(selectedItem.getUniqueness())) {
-                        warn(String.format("Can't have more than 1 %s item !", selectedItem.getUniqueness().toString()));
+                        warn(String.format("Can't have more than 1 %s item !", selectedItem.getUniqueness().toString().toLowerCase()));
                         return;
                     }
                 }
@@ -191,9 +253,9 @@ public class GameEditController implements Initializable {
     }
 
     private void removeItem() {
-        Item selected = itemListView.getSelectionModel().getSelectedItem();
+        Item selected = myItemsListView.getSelectionModel().getSelectedItem();
         if (selected != null) {
-            itemListView.getItems().remove(selected);
+            myItemsListView.getItems().remove(selected);
         }
     }
     private void confirmGame() {
@@ -218,25 +280,36 @@ public class GameEditController implements Initializable {
             return;
         }
 
-        try {
-            int kills = Integer.parseInt(killsField.getText());
-            int deaths = Integer.parseInt(deathsField.getText());
-            int assists = Integer.parseInt(assistsField.getText());
+        int kills;
+        int deaths;
+        int assists;
 
-            boolean won = winRadioButton.isSelected();
-            game.setChampion(selectedChampion.getValue());
-            game.setMatchup(selectedMatchup.getValue());
-            game.setKills(kills);
-            game.setDeaths(deaths);
-            game.setAssists(assists);
-            game.setRole(selectedRole.getValue());
-            game.setItems(itemListView.getItems());
-            game.setWon(won);
-            confirmed.setValue(true);
-            closeWindow();
-        } catch (NumberFormatException e) {
-            warn("KDA must contain numbers ! ");
+        try {
+            kills = Integer.parseInt(killsField.getText());
+            deaths = Integer.parseInt(deathsField.getText());
+            assists = Integer.parseInt(assistsField.getText());
         }
+        catch (NumberFormatException e) {
+            warn("KDA must contain whole numbers ! ");
+            return;
+        }
+
+        if(kills < 0 || deaths < 0 || assists < 0) {
+            warn("KDA can't contain negative numbers !");
+            return;
+        }
+
+        boolean won = winRadioButton.isSelected();
+        game.setChampion(selectedChampion.getValue());
+        game.setMatchup(selectedMatchup.getValue());
+        game.setKills(kills);
+        game.setDeaths(deaths);
+        game.setAssists(assists);
+        game.setRole(selectedRole.getValue());
+        game.setItems(myItemsListView.getItems());
+        game.setWon(won);
+        confirmed.setValue(true);
+        closeWindow();
     }
 
     private void warn(String text){
@@ -246,7 +319,7 @@ public class GameEditController implements Initializable {
     }
 
     private void closeWindow(){
-        Scene scene = (Scene) roleMenuButton.getScene();
+        Scene scene = (Scene) championImage.getScene();
         Stage window = (Stage) scene.getWindow();
         window.close();
     }

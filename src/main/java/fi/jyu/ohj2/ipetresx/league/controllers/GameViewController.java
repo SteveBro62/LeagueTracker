@@ -252,7 +252,7 @@ public class GameViewController implements Initializable {
             row.setBorder(new Border(new BorderStroke(Paint.valueOf(Color.BLACK.toString()),
                     BorderStrokeStyle.SOLID, CornerRadii.EMPTY, BorderWidths.DEFAULT)));
             row.setOnMouseClicked(event ->{
-                    if(event.getClickCount() == 2){
+                    if(event.getClickCount() == 2 && row.getItem() != null){
                         openEditView(row.getItem());
                     }
                 });
@@ -280,8 +280,8 @@ public class GameViewController implements Initializable {
             Image icon = new Image(Objects.requireNonNull(App.class.getResourceAsStream("luca.png")));
             stage.getIcons().add(icon);
             stage.initModality(Modality.APPLICATION_MODAL);
-            stage.setMinHeight(500);
-            stage.setMinWidth(600);
+            stage.setMinHeight(600);
+            stage.setMinWidth(700);
             stage.showAndWait();
         }
         catch (IOException e){

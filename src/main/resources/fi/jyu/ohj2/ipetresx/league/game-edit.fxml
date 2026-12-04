@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CustomMenuItem?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.MenuButton?>
@@ -25,11 +26,7 @@
         <ImageView fx:id="roleImage" fitHeight="75.0" fitWidth="75.0" pickOnBounds="true">
             <Image url="@luca.png" />
         </ImageView>
-        <MenuButton fx:id="roleMenuButton" mnemonicParsing="false" text="Role">
-            <items>
-
-            </items>
-        </MenuButton>
+        <MenuButton fx:id="roleMenuButton" mnemonicParsing="false" text="Role" />
     </HBox>
     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="50.0" VBox.vgrow="ALWAYS">
         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Champion">
@@ -43,9 +40,9 @@
             </image>
         </ImageView>
         <MenuButton fx:id="championMenuButton" mnemonicParsing="false" text="Champion">
-            <items>
-
-            </items>
+         <items>
+            <CustomMenuItem fx:id="championMenu" mnemonicParsing="false" text="Unspecified Action" />
+         </items>
         </MenuButton>
     </HBox>
     <HBox alignment="CENTER" prefHeight="150.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="ALWAYS">
@@ -54,11 +51,11 @@
                 <Font size="16.0" />
             </font>
         </Text>
-        <ListView fx:id="itemListView" orientation="HORIZONTAL" />
+        <ListView fx:id="myItemsListView" orientation="HORIZONTAL" />
         <MenuButton fx:id="itemMenuButton" mnemonicParsing="false" text="Item">
-            <items>
-
-            </items>
+         <items>
+            <CustomMenuItem fx:id="itemMenu" mnemonicParsing="false" text="Unspecified Action" />
+         </items>
         </MenuButton>
         <Button fx:id="addItemButton" mnemonicParsing="false" text="Add" />
         <Button fx:id="removeItemButton" mnemonicParsing="false" text="Remove" />
@@ -93,9 +90,9 @@
             <Image url="@luca.png" />
         </ImageView>
         <MenuButton fx:id="matchupMenuButton" mnemonicParsing="false" text="Champion">
-            <items>
-
-            </items>
+         <items>
+            <CustomMenuItem fx:id="matchupMenu" mnemonicParsing="false" text="Unspecified Action" />
+         </items>
         </MenuButton>
     </HBox>
     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
