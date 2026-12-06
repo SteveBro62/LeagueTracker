@@ -3,6 +3,7 @@ package fi.jyu.ohj2.ipetresx.league.Models;
 import fi.jyu.ohj2.ipetresx.league.App;
 import javafx.geometry.Insets;
 import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.image.Image;
@@ -94,6 +95,7 @@ public class Item {
                     private final ImageView icon = new ImageView();
                     private final StackPane frame = new StackPane(icon);
                     {
+                        setAlignment(Pos.CENTER);
                         icon.setFitHeight(35);
                         icon.setFitWidth(35);
                         setPadding(new Insets(2));

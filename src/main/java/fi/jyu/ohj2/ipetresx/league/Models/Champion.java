@@ -49,7 +49,7 @@ public class Champion {
         this.difficulty = difficulty;
     }
 
-    public int difficultyCoefficient(){
+    public double difficultyCoefficient(){
         return difficulty.getValue();
     }
 

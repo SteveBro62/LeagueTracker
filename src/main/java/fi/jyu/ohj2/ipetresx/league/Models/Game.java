@@ -17,7 +17,7 @@ public class Game {
     private final ObjectProperty<Role> role = new SimpleObjectProperty<>();
     private final ObservableList<Item> items = FXCollections.observableArrayList();
     private final BooleanProperty won = new SimpleBooleanProperty();
-    private final DoubleProperty rating = new SimpleDoubleProperty();
+    private final IntegerProperty rating = new SimpleIntegerProperty();
 
     // Constructor
     public Game(Champion champion, Champion matchup, int kills, int deaths, int assists, Role role, List<Item> items, boolean won) {
@@ -145,11 +145,40 @@ public class Game {
         return role;
     }
 
-    public DoubleProperty ratingProperty(){
+    public IntegerProperty ratingProperty(){
         return rating;
     }
 
     public void calculateScore(){
-        rating.setValue(champion.getValue().difficultyCoefficient() * (1 + (won.get() ? 1 : 0)));
+        double modifier = getChampion().difficultyCoefficient() * getMatchup().difficultyCoefficient();
+        if(getWon())
+            modifier *= 1.75;
+        else
+            modifier *= 0.75;
+        double kdaModifier;
+        kdaModifier = (1.0 + getAssists() + getKills()) / (1.0 * getDeaths() + 1);
+        modifier *= kdaModifier;
+        double itemScore;
+        double baseScore = 10;
+        for(Item item : items){
+            if(item.getUniqueness() == null)
+                itemScore = 5;
+            else
+                itemScore = item.getUniqueness().getValue();
+            for(String champClass : getChampion().getClasses()) {
+                if(item.getGoodFor().contains(champClass)){
+                    itemScore *= 2;
+                    break;
+                }
+            }
+            for(String champClass : getMatchup().getClasses()) {
+                if(item.getGoodAgainst().contains(champClass)){
+                    itemScore *= 2;
+                    break;
+                }
+            }
+            baseScore += itemScore;
+        }
+        setRating(Math.ceil(Math.log(modifier * baseScore)));
     }
 }

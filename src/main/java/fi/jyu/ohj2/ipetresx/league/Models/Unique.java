@@ -1,16 +1,16 @@
 package fi.jyu.ohj2.ipetresx.league.Models;
 
 public enum Unique {
-    Boots(15), Unique(10), Hydra(10), Lifeline(15), Fatality(20),
-    Blight(20), Tear(10), Support(5), Jungle(5), Immolate(10), Spellblade(10),
-    Stasis(20), Eternity(10), Annul(10), Dirk(5), Starter(5), Glory(10);
-    private final int value;
+    Boots(20), Unique(15), Hydra(15), Lifeline(20), Fatality(25),
+    Blight(25), Tear(15), Support(10), Jungle(10), Immolate(15), Spellblade(15),
+    Stasis(25), Eternity(15), Annul(10), Dirk(10), Starter(10), Glory(15);
+    private final double value;
 
-    Unique(int value){
+    Unique(double value){
         this.value = value;
     }
 
-    public int getValue(){
+    public double getValue(){
         return value;
     }
 }

@@ -25,7 +25,10 @@ public class GameCollection {
     public GameCollection(GameRepository repo) {
         this.repo = repo;
         try{
-            games.addAll(repo.load());
+            for(Game game : repo.load()){
+                game.calculateScore();
+                games.add(game);
+            }
         }
         catch (RepositoryException e){
             IO.println(e.getMessage());

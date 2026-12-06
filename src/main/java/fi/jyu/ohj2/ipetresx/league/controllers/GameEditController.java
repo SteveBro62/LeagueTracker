@@ -1,6 +1,5 @@
 package fi.jyu.ohj2.ipetresx.league.controllers;
 
-import fi.jyu.ohj2.ipetresx.league.App;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonItemRepository;
 import fi.jyu.ohj2.ipetresx.league.persistance.JsonChampionRepository;
@@ -12,18 +11,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.MenuItem;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.StackPane;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 
 import java.net.URL;
-import java.util.Objects;
 import java.util.ResourceBundle;
 
 public class GameEditController implements Initializable {
@@ -70,6 +68,21 @@ public class GameEditController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
         JsonItemRepository.loadItems(itemCollection);
         JsonChampionRepository.loadChampions(championCollection);
+
+        championImage.sceneProperty().addListener((thing, oldscene, newscene) ->{
+            if(newscene != null){
+                newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+                    Node target = (Node) event.getTarget();
+                    while(target != null) {
+                        if(target == myItemsListView || target == removeItemButton)
+                            return;
+                        target = target.getParent();
+                    }
+                    myItemsListView.getSelectionModel().clearSelection();
+                    confirmButton.requestFocus();
+                });
+            }
+        });
 
         ListView<Item> itemsListView = new ListView<>();
         itemsListView.setFixedCellSize(20);
@@ -159,7 +172,6 @@ public class GameEditController implements Initializable {
         confirmButton.setOnAction(event -> confirmGame());
         exitButton.setOnAction(event -> closeWindow());
 
-        confirmButton.requestFocus();
         addItemButton.setDisable(true);
 
         warningText.setManaged(false);

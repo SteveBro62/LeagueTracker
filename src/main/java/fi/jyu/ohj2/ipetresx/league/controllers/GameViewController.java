@@ -72,8 +72,6 @@ public class GameViewController implements Initializable {
     private void initializeTable(){
         gameTable.setItems(gameCollection.getGames());
         gameTable.setFixedCellSize(100);
-
-
         gameTable.sceneProperty().addListener((thing, oldscene, newscene) ->{
                 if(newscene != null){
                     newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
