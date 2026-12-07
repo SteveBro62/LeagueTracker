@@ -258,6 +258,9 @@ public class GameViewController implements Initializable {
             });
     }
 
+    public GameCollection getGameCollection() {
+        return gameCollection;
+    }
     private void addGame(){
         Game game = new Game();
         openEditView(game);
@@ -285,5 +288,6 @@ public class GameViewController implements Initializable {
         catch (IOException e){
             IO.println(e.getMessage());
         }
+
     }
 }

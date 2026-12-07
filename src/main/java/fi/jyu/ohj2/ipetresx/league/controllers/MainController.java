@@ -16,11 +16,27 @@ import java.util.ResourceBundle;
 public class MainController implements Initializable {
     @FXML
     private Tab gamesTab, statsTab;
+    private StatsViewController statsController;
+    private GameViewController gamesController;
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle){
-        gamesTab.setContent(loadScene(Path.of("game-view.fxml")));
-        statsTab.setContent(loadScene(Path.of("stats-view.fxml")));
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        FXMLLoader gamesLoader = new FXMLLoader(App.class.getResource("game-view.fxml"));
+        FXMLLoader statsLoader = new FXMLLoader(App.class.getResource("stats-view.fxml"));
+
+        try {
+            gamesTab.setContent(gamesLoader.load());
+            statsTab.setContent(statsLoader.load());
+
+            gamesController = gamesLoader.getController();
+            statsController = statsLoader.getController();
+
+            statsController.setGameCollection(gamesController.getGameCollection());
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     private Node loadScene(Path path){
