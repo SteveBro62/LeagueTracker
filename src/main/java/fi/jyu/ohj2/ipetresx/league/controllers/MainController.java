@@ -4,9 +4,9 @@ import fi.jyu.ohj2.ipetresx.league.App;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Tab;
-import javafx.scene.input.MouseEvent;
 
 import java.io.IOException;
 import java.net.URL;
@@ -16,23 +16,33 @@ import java.util.ResourceBundle;
 public class MainController implements Initializable {
     @FXML
     private Tab gamesTab, statsTab;
+    private StatsViewController statsController;
+    private GameViewController gamesController;
 
     @Override
-    public void initialize(URL url, ResourceBundle resourceBundle){
-        GameViewController gamesController = loadScene(Path.of("game-view.fxml"), gamesTab).getController();
-        StatsViewController statsController = loadScene(Path.of("stats-view.fxml"), statsTab).getController();
-        statsTab.addEventFilter(MouseEvent.MOUSE_CLICKED, event ->{
-            if(!statsTab.isSelected()){
-                statsController.setGameCollection(gamesController.getGameCollection());
-            }
-        });
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        FXMLLoader gamesLoader = new FXMLLoader(App.class.getResource("game-view.fxml"));
+        FXMLLoader statsLoader = new FXMLLoader(App.class.getResource("stats-view.fxml"));
+
+        try {
+            gamesTab.setContent(gamesLoader.load());
+            statsTab.setContent(statsLoader.load());
+
+            gamesController = gamesLoader.getController();
+            statsController = statsLoader.getController();
+
+            statsController.setGameCollection(gamesController.getGameCollection());
+
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
-    private FXMLLoader loadScene(Path path, Tab tab){
+    private Node loadScene(Path path){
         FXMLLoader loader = new FXMLLoader(App.class.getResource(path.toString()));
         try {
-            tab.setContent(loader.load());
-            return loader;
+            return loader.load();
         }
         catch (IOException e){
             IO.println(e.getMessage());
