@@ -286,4 +286,8 @@ public class GameViewController implements Initializable {
             IO.println(e.getMessage());
         }
     }
+
+    public GameCollection getGameCollection(){
+        return gameCollection;
+    }
 }
