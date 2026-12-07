@@ -179,6 +179,6 @@ public class Game {
             }
             baseScore += itemScore;
         }
-        setRating(Math.ceil(Math.log(modifier * baseScore)));
+        setRating(Math.max(Math.ceil(Math.log(modifier * baseScore)), 1));
     }
 }

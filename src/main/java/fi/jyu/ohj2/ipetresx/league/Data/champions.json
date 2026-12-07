@@ -84,7 +84,7 @@
     ]
   },
   {
-    "name": "Aurelionsol",
+    "name": "Aurelion Sol",
     "difficulty": "Medium",
     "classes": [
       "Mage"
@@ -115,7 +115,7 @@
     ]
   },
   {
-    "name": "Belveth",
+    "name": "Bel'Veth",
     "difficulty": "Hard",
     "classes": [
       "Fighter"
@@ -176,7 +176,7 @@
     ]
   },
   {
-    "name": "Chogath",
+    "name": "Cho'Gath",
     "difficulty": "Medium",
     "classes": [
       "Tank",
@@ -208,18 +208,18 @@
     ]
   },
   {
-    "name": "Draven",
-    "difficulty": "Hard",
-    "classes": [
-      "Marksman"
-    ]
-  },
-  {
-    "name": "Drmundo",
+    "name": "Dr. Mundo",
     "difficulty": "Medium",
     "classes": [
       "Tank",
       "Fighter"
+    ]
+  },
+  {
+    "name": "Draven",
+    "difficulty": "Hard",
+    "classes": [
+      "Marksman"
     ]
   },
   {
@@ -388,7 +388,7 @@
     ]
   },
   {
-    "name": "Jarvaniv",
+    "name": "Jarvan IV",
     "difficulty": "Medium",
     "classes": [
       "Fighter",
@@ -426,7 +426,15 @@
     ]
   },
   {
-    "name": "Kaisa",
+    "name": "K'Sante",
+    "difficulty": "Hard",
+    "classes": [
+      "Tank",
+      "Fighter"
+    ]
+  },
+  {
+    "name": "Kai'Sa",
     "difficulty": "Medium",
     "classes": [
       "Marksman",
@@ -495,7 +503,7 @@
     ]
   },
   {
-    "name": "Khazix",
+    "name": "Kha'Zix",
     "difficulty": "Medium",
     "classes": [
       "Assassin"
@@ -516,7 +524,7 @@
     ]
   },
   {
-    "name": "Kogmaw",
+    "name": "Kog'Maw",
     "difficulty": "Medium",
     "classes": [
       "Marksman",
@@ -524,15 +532,7 @@
     ]
   },
   {
-    "name": "Ksante",
-    "difficulty": "Hard",
-    "classes": [
-      "Tank",
-      "Fighter"
-    ]
-  },
-  {
-    "name": "Leblanc",
+    "name": "LeBlanc",
     "difficulty": "Hard",
     "classes": [
       "Assassin",
@@ -540,7 +540,7 @@
     ]
   },
   {
-    "name": "Leesin",
+    "name": "Lee Sin",
     "difficulty": "Medium",
     "classes": [
       "Fighter",
@@ -626,7 +626,7 @@
     ]
   },
   {
-    "name": "Masteryi",
+    "name": "Master Yi",
     "difficulty": "Medium",
     "classes": [
       "Fighter",
@@ -650,7 +650,7 @@
     ]
   },
   {
-    "name": "Missfortune",
+    "name": "Miss Fortune",
     "difficulty": "Easy",
     "classes": [
       "Marksman",
@@ -738,7 +738,7 @@
     ]
   },
   {
-    "name": "Nunu&willump",
+    "name": "Nunu & Willump",
     "difficulty": "Medium",
     "classes": [
       "Tank",
@@ -822,7 +822,7 @@
     ]
   },
   {
-    "name": "Reksai",
+    "name": "Rek'Sai",
     "difficulty": "Easy",
     "classes": [
       "Fighter",
@@ -838,7 +838,7 @@
     ]
   },
   {
-    "name": "Renataglasc",
+    "name": "Renata Glasc",
     "difficulty": "Hard",
     "classes": [
       "Support",
@@ -1024,7 +1024,7 @@
     ]
   },
   {
-    "name": "Tahmkench",
+    "name": "Tahm Kench",
     "difficulty": "Medium",
     "classes": [
       "Tank",
@@ -1095,7 +1095,7 @@
     ]
   },
   {
-    "name": "Twistedfate",
+    "name": "Twisted Fate",
     "difficulty": "Hard",
     "classes": [
       "Mage",
@@ -1150,7 +1150,7 @@
     ]
   },
   {
-    "name": "Velkoz",
+    "name": "Vel'Koz",
     "difficulty": "Hard",
     "classes": [
       "Mage",
@@ -1235,7 +1235,7 @@
     ]
   },
   {
-    "name": "Xinzhao",
+    "name": "Xin Zhao",
     "difficulty": "Easy",
     "classes": [
       "Fighter",

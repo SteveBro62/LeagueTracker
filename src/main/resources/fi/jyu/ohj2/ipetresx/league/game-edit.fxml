@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ContextMenu?>
 <?import javafx.scene.control.CustomMenuItem?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ListView?>
@@ -39,11 +40,15 @@
                 <Image url="@luca.png" />
             </image>
         </ImageView>
-        <MenuButton fx:id="championMenuButton" mnemonicParsing="false" text="Champion">
-         <items>
-            <CustomMenuItem fx:id="championMenu" mnemonicParsing="false" text="Unspecified Action" />
-         </items>
-        </MenuButton>
+      <TextField fx:id="championSearchBar">
+         <contextMenu>
+            <ContextMenu fx:id="championContextMenu">
+              <items>
+                  <CustomMenuItem fx:id="championMenu" mnemonicParsing="false" text="Unspecified Action" />
+              </items>
+            </ContextMenu>
+         </contextMenu>
+      </TextField>
     </HBox>
     <HBox alignment="CENTER" prefHeight="150.0" prefWidth="200.0" spacing="10.0" VBox.vgrow="ALWAYS">
         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Items">
@@ -52,11 +57,15 @@
             </font>
         </Text>
         <ListView fx:id="myItemsListView" orientation="HORIZONTAL" />
-        <MenuButton fx:id="itemMenuButton" mnemonicParsing="false" text="Item">
-         <items>
-            <CustomMenuItem fx:id="itemMenu" mnemonicParsing="false" text="Unspecified Action" />
-         </items>
-        </MenuButton>
+      <TextField fx:id="itemSearchBar">
+         <contextMenu>
+            <ContextMenu fx:id="itemContextMenu">
+               <items>
+                  <CustomMenuItem fx:id="itemMenu" mnemonicParsing="false" text="Unspecified Action" />
+               </items>
+            </ContextMenu>
+         </contextMenu>
+      </TextField>
         <Button fx:id="addItemButton" mnemonicParsing="false" text="Add" />
         <Button fx:id="removeItemButton" mnemonicParsing="false" text="Remove" />
     </HBox>
@@ -89,11 +98,15 @@
         <ImageView fx:id="matchupImage" fitHeight="75.0" fitWidth="75.0" pickOnBounds="true">
             <Image url="@luca.png" />
         </ImageView>
-        <MenuButton fx:id="matchupMenuButton" mnemonicParsing="false" text="Champion">
-         <items>
-            <CustomMenuItem fx:id="matchupMenu" mnemonicParsing="false" text="Unspecified Action" />
-         </items>
-        </MenuButton>
+      <TextField fx:id="matchupSearchBar">
+         <contextMenu>
+            <ContextMenu fx:id="matchupContextMenu">
+              <items>
+                  <CustomMenuItem fx:id="matchupMenu" mnemonicParsing="false" text="Unspecified Action" />
+              </items>
+            </ContextMenu>
+         </contextMenu>
+      </TextField>
     </HBox>
     <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Result" HBox.hgrow="ALWAYS">
