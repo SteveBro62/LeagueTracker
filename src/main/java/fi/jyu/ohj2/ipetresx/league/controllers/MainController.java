@@ -7,6 +7,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Tab;
+import javafx.scene.input.MouseEvent;
 
 import java.io.IOException;
 import java.net.URL;
@@ -32,8 +33,11 @@ public class MainController implements Initializable {
             gamesController = gamesLoader.getController();
             statsController = statsLoader.getController();
 
-            statsController.setGameCollection(gamesController.getGameCollection());
-
+            statsTab.addEventHandler(MouseEvent.MOUSE_CLICKED, event ->{
+                if(!statsTab.isSelected()){
+                    statsController.setGameCollection(gamesController.getGameCollection());
+                }
+            });
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
