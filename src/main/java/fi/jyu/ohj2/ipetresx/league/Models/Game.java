@@ -13,6 +13,7 @@ public class Game {
     private final IntegerProperty kills = new SimpleIntegerProperty();
     private final IntegerProperty deaths = new SimpleIntegerProperty();
     private final IntegerProperty assists = new SimpleIntegerProperty();
+    private final IntegerProperty length = new SimpleIntegerProperty();
 
     private final ObjectProperty<Role> role = new SimpleObjectProperty<>();
     private final ObservableList<Item> items = FXCollections.observableArrayList();
@@ -20,7 +21,7 @@ public class Game {
     private final IntegerProperty rating = new SimpleIntegerProperty();
 
     // Constructor
-    public Game(Champion champion, Champion matchup, int kills, int deaths, int assists, Role role, List<Item> items, boolean won) {
+    public Game(Champion champion, Champion matchup, int kills, int deaths, int assists, int length, Role role, List<Item> items, boolean won) {
         this();
         setChampion(champion);
         setMatchup(matchup);
@@ -30,6 +31,7 @@ public class Game {
         setRole(role);
         setItems(items);
         setWon(won);
+        setLength(length);
         calculateScore();
     }
 
@@ -59,6 +61,10 @@ public class Game {
 
     public int getAssists() {
         return assists.get();
+    }
+
+    public int getLength(){
+        return length.get();
     }
 
     public Role getRole() {
@@ -98,6 +104,10 @@ public class Game {
         this.assists.setValue(assists);
     }
 
+    public void setLength(int length){
+        this.length.setValue(length);
+    }
+
     public void setRole(Role role) {
         this.role.setValue(role);
     }
@@ -135,6 +145,10 @@ public class Game {
 
     public  IntegerProperty assistsProperty(){
         return assists;
+    }
+
+    public IntegerProperty lengthProperty(){
+        return length;
     }
 
     public  BooleanProperty wonProperty(){

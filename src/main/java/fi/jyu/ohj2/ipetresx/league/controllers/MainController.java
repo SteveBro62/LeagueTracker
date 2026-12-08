@@ -38,15 +38,4 @@ public class MainController implements Initializable {
             throw new RuntimeException(e);
         }
     }
-
-    private Node loadScene(Path path){
-        FXMLLoader loader = new FXMLLoader(App.class.getResource(path.toString()));
-        try {
-            return loader.load();
-        }
-        catch (IOException e){
-            IO.println(e.getMessage());
-            throw new RuntimeException(e);
-        }
-    }
 }

@@ -17,7 +17,8 @@ public class GameCollection {
             game.deathsProperty(),
             game.killsProperty(),
             game.wonProperty(),
-            game.matchupProperty()
+            game.matchupProperty(),
+            game.lengthProperty()
     });
     private final GameRepository repo;
 

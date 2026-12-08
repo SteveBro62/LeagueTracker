@@ -7,6 +7,7 @@ import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.value.ObservableBooleanValue;
 import javafx.beans.value.ObservableIntegerValue;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -86,26 +87,42 @@ public class GameViewController implements Initializable {
                 }
         });
 
-        TableColumn<Game, String> result = new TableColumn<>("Result");
-        result.setCellValueFactory(cell -> cell.getValue().wonProperty().map(
-                won -> won ? "Victory" : "Defeat"));
+        record Result(ObservableIntegerValue length, ObservableBooleanValue won){}
+        TableColumn<Game, Result> result = new TableColumn<>("Result + Time");
+        result.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(new
+                Result(cell.getValue().lengthProperty(), cell.getValue().wonProperty())));
         result.setCellFactory(col -> new TableCell<>(){
                     private final Label text = new Label();
+                    private final Label time = new Label();
+                    private final VBox vbox = new VBox();
                     {
                         setAlignment(Pos.CENTER);
                         text.setAlignment(Pos.CENTER);
                         text.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
                         text.setFont(new Font(20));
+                        time.setAlignment(Pos.CENTER);
+                        time.setStyle("-fx-font-weight: bold; -fx-font-size: 15px");
+                        time.setFont(new Font(15));
+                        vbox.setAlignment(Pos.CENTER);
+                        vbox.getChildren().addAll(text, time);
                     }
                     @Override
-                    protected void updateItem(String result, boolean empty){
+                    protected void updateItem(Result result, boolean empty){
                         super.updateItem(result, empty);
                         if(result == null || empty){
                             setGraphic(null);
+                            text.textProperty().unbind();
+                            time.textProperty().unbind();
                         }
                         else {
-                            text.setText(result);
-                            setGraphic(text);
+                            text.textProperty().bind(result.won.map(won -> won ? "Victory" : "Defeat"));
+                            time.textProperty().bind(result.length.map(time -> {
+                                int minutes = (int) time / 60;
+                                int seconds = (int) time % 60;
+                                return String.valueOf(minutes + "m " +
+                                        (seconds < 10 ? "0" + seconds : seconds) + "s");
+                            }));
+                            setGraphic(vbox);
                         }
                     }
                 }

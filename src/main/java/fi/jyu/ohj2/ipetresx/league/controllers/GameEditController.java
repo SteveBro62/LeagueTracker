@@ -62,7 +62,7 @@ public class GameEditController implements Initializable {
     private final FilteredList<Item> itemFilter = new FilteredList<>(itemCollection);
 
     @FXML
-    private TextField killsField, deathsField, assistsField;
+    private TextField killsField, deathsField, assistsField, minutesField, secondsField;
 
     @FXML
     private Label warningText;
@@ -151,7 +151,6 @@ public class GameEditController implements Initializable {
                 killsField.setText(killsField.getText().substring(0, 3));
             }
         });
-
         assistsField.lengthProperty().addListener(event ->{
             if(assistsField.getLength() > 3){
                 assistsField.setText(assistsField.getText().substring(0, 3));
@@ -161,6 +160,14 @@ public class GameEditController implements Initializable {
             if(deathsField.getLength() > 3){
                 deathsField.setText(deathsField.getText().substring(0, 3));
             }
+        });
+        minutesField.lengthProperty().addListener(event -> {
+            if(minutesField.getLength() > 3)
+                minutesField.setText(minutesField.getText().substring(0, 3));
+        });
+        secondsField.lengthProperty().addListener(event -> {
+            if(secondsField.getLength() > 2)
+                secondsField.setText(secondsField.getText().substring(0, 2));
         });
 
         setupSearch(championSearchBar, championContextMenu, championsListView);
@@ -313,6 +320,8 @@ public class GameEditController implements Initializable {
         killsField.setText(String.format("%d", game.getKills()));
         deathsField.setText(String.format("%d", game.getDeaths()));
         assistsField.setText(String.format("%d", game.getAssists()));
+        minutesField.setText(String.valueOf(game.getLength() / 60));
+        secondsField.setText(String.valueOf(game.getLength() % 60));
         if(!game.getItems().isEmpty())
             myItems.addAll(game.getItems());
         selectedChampion.setValue(game.getChampion());
@@ -352,46 +361,62 @@ public class GameEditController implements Initializable {
         }
     }
     private void confirmGame() {
-        if (selectedChampion.getValue() == null) {
-            warn("No champion selected !");
-            return;
-        }
-        if(selectedMatchup.getValue() == null) {
-            warn("No matchup selected !");
-            return;
-        }
         if(selectedRole.getValue() == null){
             warn("No role selected !");
             return;
         }
-        if(!winRadioButton.isSelected() && !lossRadioButton.isSelected()){
-            warn("No result selected !");
+        if (selectedChampion.getValue() == null) {
+            warn("No champion selected !");
             return;
         }
         if(myItems.isEmpty()){
             warn("No items selected !");
             return;
         }
+        if(selectedMatchup.getValue() == null) {
+            warn("No matchup selected !");
+            return;
+        }
+        if(!winRadioButton.isSelected() && !lossRadioButton.isSelected()){
+            warn("No result selected !");
+            return;
+        }
 
         int kills;
         int deaths;
         int assists;
-
         try {
             kills = Integer.parseInt(killsField.getText());
             deaths = Integer.parseInt(deathsField.getText());
             assists = Integer.parseInt(assistsField.getText());
         }
         catch (NumberFormatException e) {
-            warn("KDA must contain whole numbers ! ");
+            warn("KDA must contain whole numbers !");
             return;
         }
-
         if(kills < 0 || deaths < 0 || assists < 0) {
             warn("KDA can't contain negative numbers !");
             return;
         }
 
+        int minutes;
+        int seconds;
+        try {
+            minutes = Integer.parseInt(minutesField.getText());
+            seconds = Integer.parseInt(secondsField.getText());
+        }
+        catch (NumberFormatException e) {
+            warn("Time must contain whole numbers !");
+            return;
+        }
+        if(minutes < 0 || seconds < 0) {
+            warn("Time can't contain negative numbers !");
+            return;
+        }
+        if(seconds > 59){
+            warn("Seconds are not correct !");
+            return;
+        }
         boolean won = winRadioButton.isSelected();
         game.setChampion(selectedChampion.getValue());
         game.setMatchup(selectedMatchup.getValue());
@@ -401,6 +426,7 @@ public class GameEditController implements Initializable {
         game.setRole(selectedRole.getValue());
         game.setItems(myItemsListView.getItems());
         game.setWon(won);
+        game.setLength(minutes * 60 + seconds);
         confirmed.setValue(true);
         closeWindow();
     }
