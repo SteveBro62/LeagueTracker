@@ -163,36 +163,41 @@ public class Game {
         return rating;
     }
 
-    public void calculateScore(){
-        double modifier = getChampion().difficultyCoefficient() * getMatchup().difficultyCoefficient();
-        if(getWon())
-            modifier *= 1.75;
-        else
-            modifier *= 0.75;
-        double kdaModifier;
-        kdaModifier = (1.0 + getAssists() + getKills()) / (1.0 * getDeaths() + 1);
-        modifier *= kdaModifier;
-        double itemScore;
-        double baseScore = 10;
-        for(Item item : items){
-            if(item.getUniqueness() == null)
-                itemScore = 5;
+    public void calculateScore() {
+        try {
+            double modifier = getChampion().difficultyCoefficient() * getMatchup().difficultyCoefficient();
+            if (getWon())
+                modifier *= 1.75;
             else
-                itemScore = item.getUniqueness().getValue();
-            for(String champClass : getChampion().getClasses()) {
-                if(item.getGoodFor().contains(champClass)){
-                    itemScore *= 2;
-                    break;
+                modifier *= 0.75;
+            double kdaModifier;
+            kdaModifier = (1.0 + getAssists() + getKills()) / (1.0 * getDeaths() + 1);
+            modifier *= kdaModifier;
+            double itemScore;
+            double baseScore = 10;
+            for (Item item : items) {
+                if (item.getUniqueness() == null)
+                    itemScore = 5;
+                else
+                    itemScore = item.getUniqueness().getValue();
+                for (String champClass : getChampion().getClasses()) {
+                    if (item.getGoodFor().contains(champClass)) {
+                        itemScore *= 2;
+                        break;
+                    }
                 }
-            }
-            for(String champClass : getMatchup().getClasses()) {
-                if(item.getGoodAgainst().contains(champClass)){
-                    itemScore *= 2;
-                    break;
+                for (String champClass : getMatchup().getClasses()) {
+                    if (item.getGoodAgainst().contains(champClass)) {
+                        itemScore *= 2;
+                        break;
+                    }
                 }
+                baseScore += itemScore;
             }
-            baseScore += itemScore;
+            setRating(Math.max(Math.ceil(Math.log(modifier * baseScore)), 1));
         }
-        setRating(Math.max(Math.ceil(Math.log(modifier * baseScore)), 1));
+        catch (NullPointerException e){
+            IO.println(e.getMessage());
+        }
     }
 }
