@@ -33,8 +33,8 @@ public class MainController implements Initializable {
             gamesController = gamesLoader.getController();
             statsController = statsLoader.getController();
 
-            statsTab.addEventHandler(MouseEvent.MOUSE_CLICKED, event ->{
-                if(!statsTab.isSelected()){
+            statsTab.selectedProperty().addListener(event -> {
+                if(statsTab.isSelected()){
                     statsController.setGameCollection(gamesController.getGameCollection());
                 }
             });
