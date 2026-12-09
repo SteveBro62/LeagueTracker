@@ -22,7 +22,7 @@
                      </VBox>
                      <VBox fx:id="rightStatsContainer" prefHeight="514.0" prefWidth="348.0">
                         <children>
-                           <Label text="Performace" />
+                           <Label text="Performance" />
                            <VBox fx:id="performanceContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
                         </children>
                      </VBox>
