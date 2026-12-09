@@ -14,14 +14,13 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
+import javafx.scene.control.ProgressBar;
 
 public class StatsViewController implements Initializable {
 
     @FXML
     private VBox championStatsContainer, performanceContainer, classStatsContainer;
 
-    @FXML
-    private HBox highestWinrateContainer;
 
     private GameCollection gameCollection;
 
@@ -29,10 +28,24 @@ public class StatsViewController implements Initializable {
         this.gameCollection = gameCollection;
 
         displayTopChampions();
+        displayTopClasses();
+        displayPerformance();
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+    }
+
+    private VBox createPerformanceBar(String text, double progress) {
+
+        Label label = new Label(text);
+
+        ProgressBar bar = new ProgressBar(progress);
+        bar.setMaxWidth(Double.MAX_VALUE);
+
+        VBox container = new VBox(5, label, bar);
+
+        return container;
     }
 
     // get three most played champs
@@ -41,8 +54,7 @@ public class StatsViewController implements Initializable {
         return gameCollection.getGames().stream()
                 .collect(Collectors.groupingBy(
                         game -> game.getChampion().getName(),
-                        Collectors.counting()
-                ))
+                        Collectors.counting() ))   // counts how many games in each group
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
@@ -67,9 +79,7 @@ public class StatsViewController implements Initializable {
             String championName = entry.getKey();
             Long gamesPlayed = entry.getValue();
 
-            ImageView icon = new ImageView(
-                    Champion.getChampionIcon(championName)
-            );
+            ImageView icon = new ImageView(Champion.getChampionIcon(championName));
 
             icon.setFitWidth(40);
             icon.setFitHeight(40);
@@ -82,5 +92,89 @@ public class StatsViewController implements Initializable {
 
             championStatsContainer.getChildren().add(row);
         }
+    }
+
+    private Map<String, Long> getTopClasses() {
+
+        return gameCollection.getGames().stream()
+                .flatMap(game -> game.getChampion().getClasses().stream())
+                .collect(Collectors.groupingBy(className -> className, Collectors.counting()))
+                .entrySet()
+                .stream()
+                .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
+                .limit(3)
+                .collect(Collectors.toMap(
+                        Map.Entry::getKey,
+                        Map.Entry::getValue,
+                        (a, b) -> a,
+                        LinkedHashMap::new
+                ));
+    }
+
+    private void displayTopClasses() {
+
+        classStatsContainer.getChildren().clear();
+
+        Map<String, Long> classes = getTopClasses();
+
+        for (Map.Entry<String, Long> entry : classes.entrySet()) {
+
+            String className = entry.getKey();
+            Long gamesPlayed = entry.getValue();
+
+            Label name = new Label(className);
+            Label games = new Label(gamesPlayed + " games");
+
+            HBox row = new HBox(10, name, games);
+
+            classStatsContainer.getChildren().add(row);
+        }
+    }
+
+    private void displayPerformance() {
+
+        performanceContainer.getChildren().clear();
+
+
+        int totalGames = gameCollection.getGames().size();
+
+        int wins = (int) gameCollection.getGames().stream()
+                .filter(Game::getWon)
+                .count();
+
+        int losses = totalGames - wins;
+
+        double winRate = totalGames == 0 ? 0 : (double) wins / totalGames * 100;
+
+        double averageKDA = getAverageKDA();
+
+        Label total = new Label("Total games: " + totalGames);
+        Label winLoss = new Label("Wins: " + wins + " | Losses: " + losses);
+
+        performanceContainer.getChildren().addAll(
+                total,
+                winLoss,
+                createPerformanceBar(
+                        String.format("Win rate: %.1f%%", winRate),
+                        winRate / 100
+                ),
+                createPerformanceBar(
+                        String.format("Average KDA: %.2f", averageKDA),
+                        Math.min(averageKDA / 10, 1)
+                )
+        );
+    }
+
+
+    private double getAverageKDA() {
+
+        if (gameCollection.getGames().isEmpty())
+            return 0;
+
+        return gameCollection.getGames().stream()
+                .mapToDouble(game ->
+                        (game.getKills() + game.getAssists()) / (double) (game.getDeaths() == 0? 1: game.getDeaths()))
+                .average()
+                .orElse(0);
     }
 }

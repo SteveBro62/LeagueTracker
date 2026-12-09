@@ -8,16 +8,26 @@
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.StatsViewController">
     <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
       <content>
-         <VBox prefHeight="335.0" prefWidth="596.0" spacing="20.0">
+         <VBox prefHeight="514.0" prefWidth="585.0" spacing="20.0">
             <children>
-               <Label text="Most played champions" />
-               <VBox fx:id="championStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
-               <Label prefHeight="18.0" prefWidth="106.0" text="Most played class" />
-               <VBox fx:id="classStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
-               <Label prefWidth="192.0" text="Highest winrate champion" />
-               <HBox fx:id="highestWinrateContainer" prefHeight="100.0" prefWidth="200.0" />
-               <Label text="Performace" />
-               <VBox fx:id="performanceContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+               <HBox prefHeight="518.0" prefWidth="585.0">
+                  <children>
+                     <VBox fx:id="leftStatsContainer" prefHeight="194.0" prefWidth="341.0">
+                        <children>
+                           <Label text="Most played champions" />
+                           <VBox fx:id="championStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                           <Label prefHeight="18.0" prefWidth="266.0" text="Most played classes" />
+                           <VBox fx:id="classStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                        </children>
+                     </VBox>
+                     <VBox fx:id="rightStatsContainer" prefHeight="514.0" prefWidth="348.0">
+                        <children>
+                           <Label text="Performace" />
+                           <VBox fx:id="performanceContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                        </children>
+                     </VBox>
+                  </children>
+               </HBox>
             </children>
          </VBox>
       </content>
