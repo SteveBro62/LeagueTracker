@@ -16,6 +16,12 @@ import java.util.*;
 
 import java.util.List;
 
+/**
+ * Represents the items that one can purchase in-game.<br>
+ * Each item also has some uniqueness category, and a list of classes that should buy
+ * it / it should be bought against.<br>
+ * All items can be found in "Data/items.json"
+ */
 public class Item {
     private String name;
     private int gold;
@@ -83,15 +89,26 @@ public class Item {
         }
     }
 
+    /**
+     * A static function that returns a ready-to-use Image node displaying the icon of an item.
+     * @param name The name of the item.
+     * @return The Image node displaying the icon.
+     */
     public static Image getItemIcon(String name){
         String path = "Icons/items/" + name + ".png";
         return new Image(Objects.requireNonNull(App.class.getResourceAsStream(path)));
     }
 
+    /**
+     * A static function that returns a ready-to-use ListView that can display item icons.<br>
+     * Produces underlying Image nodes from the item names.<br>
+     * The list is by default horizontally orientated.
+     * @return A ListView for displaying item icons.
+     */
     public static ListView<Item> displayItemList(){
         ListView<Item> list = new ListView<>();
         list.setEditable(false);
-        list.setCellFactory(thing -> new ListCell<>() {
+        list.setCellFactory(_ -> new ListCell<>() {
                     private final ImageView icon = new ImageView();
                     private final StackPane frame = new StackPane(icon);
                     {

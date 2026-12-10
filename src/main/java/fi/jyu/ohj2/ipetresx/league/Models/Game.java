@@ -6,6 +6,13 @@ import javafx.collections.ObservableList;
 
 import java.util.List;
 
+/**
+ * Represents a game that one played.<br>
+ * For simplicity, games are reduced to solo lanes, 1v1.<br>
+ * Can contain the matchup (champion vs champion), stats (k/da), game duration,
+ * played role/lane, items bought and the result of the game (win/loss)<br>
+ * Also passively calculates a rating for the game based on the data contained.
+ */
 public class Game {
     private final ObjectProperty<Champion> champion = new SimpleObjectProperty<>();
     private final ObjectProperty<Champion> matchup = new SimpleObjectProperty<>();
@@ -163,6 +170,12 @@ public class Game {
         return rating;
     }
 
+    /**
+     * Calculates the rating for the game, on a scale from 1 to 15 (with the extremes being reasonably
+     * impossible to obtain). <br>
+     * Takes into account multiple factors, like champion difficulty, game stats/result, items bought.<br>
+     * Should be called every time data changes (already handled by GameCollection).
+     */
     public void calculateScore() {
         try {
             double modifier = getChampion().difficultyCoefficient() * getMatchup().difficultyCoefficient();

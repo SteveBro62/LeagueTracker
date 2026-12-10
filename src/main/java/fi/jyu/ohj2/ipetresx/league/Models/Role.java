@@ -5,6 +5,9 @@ import javafx.scene.image.Image;
 
 import java.util.Objects;
 
+/**
+ * Represents the role that one must play in a game.
+ */
 public enum Role {
     Top, Jungle, Mid, Bot, Support;
     public static Image getRoleIcon(Role role){

@@ -1,5 +1,10 @@
 package fi.jyu.ohj2.ipetresx.league.Models;
 
+/**
+ * Represents the possible unique categories that an item might belong to. <br>
+ * One cannot possess two items belonging to the same non-null category. <br>
+ * "Unique" is the only exception, being a stand-in for normal legendary items.
+ */
 public enum Unique {
     Boots(20), Unique(15), Hydra(15), Lifeline(20), Fatality(25),
     Blight(25), Tear(15), Support(10), Jungle(10), Immolate(15), Spellblade(15),

@@ -38,6 +38,11 @@ import java.util.List;
 import java.util.Objects;
 import java.util.ResourceBundle;
 
+/**
+ * Controller that initializes the view that contains the main TableView for displaying games.<br>
+ * Handles adding, deleting and displaying games.<br>
+ * Game editing is handled by GameEditController.
+ */
 public class GameViewController implements Initializable {
     @FXML
     private Button addButton, deleteButton, editButton;
@@ -56,24 +61,28 @@ public class GameViewController implements Initializable {
         addButton.requestFocus();
 
         deleteButton.disableProperty().bind(gameTable.getSelectionModel().selectedItemProperty().isNull());
-        deleteButton.setOnAction(event -> {
-            gameCollection.deleteGame(gameTable.getSelectionModel().getSelectedItem());
-        });
+        deleteButton.setOnAction(_ -> gameCollection.deleteGame(gameTable.getSelectionModel().getSelectedItem()));
 
-        addButton.setOnAction(event -> {
-            addGame();
-        });
+        addButton.setOnAction(_ -> addGame());
 
         editButton.disableProperty().bind(gameTable.getSelectionModel().selectedItemProperty().isNull());
-        editButton.setOnAction(event -> {
-            openEditView(gameTable.getSelectionModel().getSelectedItem());
-        });
+        editButton.setOnAction(_ -> openEditView(gameTable.getSelectionModel().getSelectedItem()));
     }
 
+    /**
+     * Initializes the TableView.<br>
+     * Handles all the graphic details (custom columns and rows).
+     */
     private void initializeTable(){
         gameTable.setItems(gameCollection.getGames());
         gameTable.setFixedCellSize(100);
-        gameTable.sceneProperty().addListener((thing, oldscene, newscene) ->{
+        /*
+         *  To make deselecting the table actually work when clicking outside it, we can attach an
+         *  event filter to the scene of the table to handle mouse clicks and where they land.
+         *  Since the scene of the table may not be initialized yet (may be null), we should wait
+         *  for it to become non-null first.
+         */
+        gameTable.sceneProperty().addListener((_, _, newscene) ->{
                 if(newscene != null){
                     newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
                         Node target = (Node) event.getTarget();
@@ -87,11 +96,18 @@ public class GameViewController implements Initializable {
                 }
         });
 
+        /*
+            To display nodes on top of nodes, we need to listen to completely disjoint pieces of data.
+            For efficiency, we make a record class to gather only the needed data, and since updates
+            wouldn't be seen this way, we directly bind/unbind the nodes to the underlying data.
+            Unbinding is necessary, since the observed object can change when scrolling/adding/deleting
+            rows.
+         */
         record Result(ObservableIntegerValue length, ObservableBooleanValue won){}
         TableColumn<Game, Result> result = new TableColumn<>("Result + Time");
         result.setCellValueFactory(cell -> new ReadOnlyObjectWrapper<>(new
                 Result(cell.getValue().lengthProperty(), cell.getValue().wonProperty())));
-        result.setCellFactory(col -> new TableCell<>(){
+        result.setCellFactory(_ -> new TableCell<>(){
                     private final Label text = new Label();
                     private final Label time = new Label();
                     private final VBox vbox = new VBox();
@@ -119,8 +135,8 @@ public class GameViewController implements Initializable {
                             time.textProperty().bind(result.length.map(time -> {
                                 int minutes = (int) time / 60;
                                 int seconds = (int) time % 60;
-                                return String.valueOf(minutes + "m " +
-                                        (seconds < 10 ? "0" + seconds : seconds) + "s");
+                                return minutes + "m " +
+                                        (seconds < 10 ? "0" + seconds : seconds) + "s";
                             }));
                             setGraphic(vbox);
                         }
@@ -129,33 +145,13 @@ public class GameViewController implements Initializable {
         );
         gameTable.getColumns().add(result);
 
-        TableColumn<Game, Role> role = new TableColumn<>("Role");
-        role.setCellValueFactory(cell -> cell.getValue().roleProperty());
-        role.setCellFactory(thing -> new TableCell<>(){
-            private final ImageView icon = new ImageView();
-            {
-                icon.setFitWidth(50);
-                icon.setFitHeight(50);
-                setAlignment(Pos.CENTER);
-            }
-            @Override
-            protected void updateItem(Role role, boolean empty){
-                super.updateItem(role, empty);
-                if(role == null || empty){
-                    setGraphic(null);
-                }
-                else {
-                    icon.setImage(Role.getRoleIcon(role));
-                    setGraphic(icon);
-                }
-            }
-        });
+        TableColumn<Game, Role> role = getGameRoleTableColumn();
         gameTable.getColumns().add(role);
 
         TableColumn<Game, String> champion = new TableColumn<>("Champion");
         champion.setCellValueFactory(cell -> cell.getValue().championProperty()
                 .map(Champion :: getName));
-        champion.setCellFactory(col -> new TableCell<>(){
+        champion.setCellFactory(_ -> new TableCell<>(){
             private final ImageView icon = new ImageView();
             {
                 icon.setFitWidth(75);
@@ -182,7 +178,7 @@ public class GameViewController implements Initializable {
                 new Stats(cell.getValue().killsProperty(), cell.getValue().deathsProperty(),
                         cell.getValue().assistsProperty(), cell.getValue().getItems())));
         itemColumn.setPrefWidth(260);
-        itemColumn.setCellFactory(col -> new TableCell<>() {
+        itemColumn.setCellFactory(_ -> new TableCell<>() {
                 private final VBox vbox = new VBox();
                 private final Label kda = new Label();
                 private final ListView<Item> items = Item.displayItemList();
@@ -225,7 +221,7 @@ public class GameViewController implements Initializable {
 
         TableColumn<Game, Number> rating = new TableColumn<>("Rating");
         rating.setCellValueFactory(cell -> cell.getValue().ratingProperty());
-        rating.setCellFactory(col -> new TableCell<>(){
+        rating.setCellFactory(_ -> new TableCell<>(){
                 private final Label text = new Label();
                 {
                     setAlignment(Pos.CENTER);
@@ -248,7 +244,12 @@ public class GameViewController implements Initializable {
         );
         gameTable.getColumns().add(rating);
 
-        gameTable.setRowFactory(table -> {
+        /*
+            To change the background colour of the rows, we need to change the row factory function.
+            We need to bind/unbind it to the observed game's won property.
+            This is also where can make double-clicking rows open the editing view.
+         */
+        gameTable.setRowFactory(_ -> {
             TableRow<Game> row = new TableRow<>(){
                 @Override
                 protected void updateItem(Game game, boolean empty){
@@ -258,7 +259,7 @@ public class GameViewController implements Initializable {
                         setBackground(null);
                     }
                     else {
-                        backgroundProperty().bind(game.wonProperty().map(won -> game.getWon() ?
+                        backgroundProperty().bind(game.wonProperty().map(_ -> game.getWon() ?
                                 new Background(new BackgroundFill(Color.valueOf("#3aafc5"), CornerRadii.EMPTY, Insets.EMPTY)) :
                                 new Background(new BackgroundFill(Color.valueOf("#c54f3a"), CornerRadii.EMPTY, Insets.EMPTY))));
                     }
@@ -275,9 +276,41 @@ public class GameViewController implements Initializable {
             });
     }
 
+    private static TableColumn<Game, Role> getGameRoleTableColumn() {
+        TableColumn<Game, Role> role = new TableColumn<>("Role");
+        role.setCellValueFactory(cell -> cell.getValue().roleProperty());
+        role.setCellFactory(_ -> new TableCell<>(){
+            private final ImageView icon = new ImageView();
+            {
+                icon.setFitWidth(50);
+                icon.setFitHeight(50);
+                setAlignment(Pos.CENTER);
+            }
+            @Override
+            protected void updateItem(Role role, boolean empty){
+                super.updateItem(role, empty);
+                if(role == null || empty){
+                    setGraphic(null);
+                }
+                else {
+                    icon.setImage(Role.getRoleIcon(role));
+                    setGraphic(icon);
+                }
+            }
+        });
+        return role;
+    }
+
     public GameCollection getGameCollection() {
         return gameCollection;
     }
+
+    /**
+     * Adds a game to the collection.<br>
+     * Opens the editing view to request data about the game.<br>
+     * If the user cancels the operation (either by closing the window or by pressing exit),
+     * doesn't proceed forward.
+     */
     private void addGame(){
         Game game = new Game();
         openEditView(game);
@@ -285,6 +318,10 @@ public class GameViewController implements Initializable {
             gameCollection.addGame(game);
     }
 
+    /**
+     * Opens the editing view to change/add information about a game.<br>
+     * @param game The Game object.
+     */
     private void openEditView(Game game){
         FXMLLoader loader = new FXMLLoader(App.class.getResource("game-edit.fxml"));
         try {

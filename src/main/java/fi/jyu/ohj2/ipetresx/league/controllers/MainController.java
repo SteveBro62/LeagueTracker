@@ -4,16 +4,16 @@ import fi.jyu.ohj2.ipetresx.league.App;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Tab;
-import javafx.scene.input.MouseEvent;
 
 import java.io.IOException;
 import java.net.URL;
-import java.nio.file.Path;
 import java.util.ResourceBundle;
 
+/**
+ * Controller that initializes the tabs containing the games and the stats.<br>
+ * Switching to the stats tab should always refresh the data (GameCollection).
+ */
 public class MainController implements Initializable {
     @FXML
     private Tab gamesTab, statsTab;
@@ -33,7 +33,7 @@ public class MainController implements Initializable {
             gamesController = gamesLoader.getController();
             statsController = statsLoader.getController();
 
-            statsTab.selectedProperty().addListener(event -> {
+            statsTab.selectedProperty().addListener(_ -> {
                 if(statsTab.isSelected()){
                     statsController.setGameCollection(gamesController.getGameCollection());
                 }

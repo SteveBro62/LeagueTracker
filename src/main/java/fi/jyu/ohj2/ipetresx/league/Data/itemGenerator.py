@@ -252,8 +252,8 @@ for item_id, item in raw_items.items():
       "gold": item["gold"]["total"],
       "uniqueness": get_uniqueness(item_id, item),
       ##"tags": sorted(effective_tags),
-      "good_for": map_classes(effective_tags, GOOD_FOR_MAP),
-      "good_against": map_classes(effective_tags, GOOD_AGAINST_MAP),
+      "goodFor": map_classes(effective_tags, GOOD_FOR_MAP),
+      "goodAgainst": map_classes(effective_tags, GOOD_AGAINST_MAP),
   })
 
 items_list.sort(key=lambda x: x["name"])

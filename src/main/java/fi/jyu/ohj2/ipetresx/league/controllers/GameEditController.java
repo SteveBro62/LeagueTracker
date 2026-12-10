@@ -25,11 +25,14 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import org.w3c.dom.Text;
 
 import java.net.URL;
 import java.util.ResourceBundle;
 
+/**
+ * Controller that initializes the view that handles the editing of game's content.<br>
+ * Loads the current list of champions/items from Data.
+ */
 public class GameEditController implements Initializable {
     @FXML
     private CustomMenuItem  championMenu, matchupMenu, itemMenu;
@@ -86,10 +89,19 @@ public class GameEditController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        /*
+            Loading the complete list of champions/items from data.
+         */
         JsonItemRepository.loadItems(itemCollection);
         JsonChampionRepository.loadChampions(championCollection);
 
-        championImage.sceneProperty().addListener((thing, oldscene, newscene) ->{
+        /*
+         *  To make deselecting the item icons actually work when clicking outside the item ListView,
+         *  we can attach an event filter to the scene of the ListView to handle mouse clicks and where
+         *  they land. Since the scene may not be initialized yet (may be null), we should
+         *  wait for it to become non-null first.
+         */
+        championImage.sceneProperty().addListener((_, _, newscene) ->{
             if(newscene != null){
                 newscene.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
                     Node target = (Node) event.getTarget();
@@ -104,88 +116,116 @@ public class GameEditController implements Initializable {
             }
         });
 
+        /*
+            Initialize the ListViews for items/champions and add them to the search bars
+         */
         initializeItemSelection();
         initializeChampionSelection();
         initializeMatchupSelection();
 
+        /*
+            Adds the existing roles to list of options.
+         */
         for (Role role : Role.values()) {
             MenuItem menuItem = new MenuItem(role.toString());
 
-            menuItem.setOnAction(event -> {
-                selectedRole.setValue(role);
-            });
+            menuItem.setOnAction(_ -> selectedRole.setValue(role));
 
             roleMenuButton.getItems().add(menuItem);
         }
 
-        addItemButton.setOnAction(event -> addItem());
-        removeItemButton.setOnAction(event -> removeItem());
-        confirmButton.setOnAction(event -> confirmGame());
-        exitButton.setOnAction(event -> closeWindow());
+        /*
+            Adding actions to buttons.
+         */
+        addItemButton.setOnAction(_ -> addItem());
+        removeItemButton.setOnAction(_ -> removeItem());
+        confirmButton.setOnAction(_ -> confirmGame());
+        exitButton.setOnAction(_ -> closeWindow());
 
         addItemButton.setDisable(true);
 
+        /*
+            Initially, the warning text should be completely invisible to both the user and the
+            application.
+         */
         warningText.setManaged(false);
         warningText.setStyle("-fx-text-fill : red; -fx-font-weight : bold");
         warningText.setMouseTransparent(true);
         warningText.setMaxWidth(400);
 
         initializeItemList();
-        selectedRole.addListener(event -> {
+
+        /*
+            To update the icons when data changes (from user input), we add listeners to the selected data
+            that handle the updates.
+        */
+        selectedRole.addListener(_ -> {
             roleImage.setImage(Role.getRoleIcon(selectedRole.getValue()));
             roleMenuButton.setText(selectedRole.getValue().toString());
         });
 
-        selectedMatchup.addListener(event ->{
+        selectedMatchup.addListener(_ ->{
             matchupImage.setImage(Champion.getChampionIcon(selectedMatchup.getValue().getName()));
             matchupSearchBar.setText(selectedMatchup.getValue().getName());
         });
 
-        selectedChampion.addListener(event ->{
+        selectedChampion.addListener(_ ->{
             championImage.setImage(Champion.getChampionIcon(selectedChampion.getValue().getName()));
             championSearchBar.setText(selectedChampion.getValue().getName());
         });
 
-        killsField.lengthProperty().addListener(event ->{
+        /*
+            Set a character limit for text inputs (fields).
+         */
+        killsField.lengthProperty().addListener(_ ->{
             if(killsField.getLength() > 3){
                 killsField.setText(killsField.getText().substring(0, 3));
             }
         });
-        assistsField.lengthProperty().addListener(event ->{
+        assistsField.lengthProperty().addListener(_ ->{
             if(assistsField.getLength() > 3){
                 assistsField.setText(assistsField.getText().substring(0, 3));
             }
         });
-        deathsField.lengthProperty().addListener(event ->{
+        deathsField.lengthProperty().addListener(_ ->{
             if(deathsField.getLength() > 3){
                 deathsField.setText(deathsField.getText().substring(0, 3));
             }
         });
-        minutesField.lengthProperty().addListener(event -> {
+        minutesField.lengthProperty().addListener(_ -> {
             if(minutesField.getLength() > 3)
                 minutesField.setText(minutesField.getText().substring(0, 3));
         });
-        secondsField.lengthProperty().addListener(event -> {
+        secondsField.lengthProperty().addListener(_ -> {
             if(secondsField.getLength() > 2)
                 secondsField.setText(secondsField.getText().substring(0, 2));
         });
 
+        /*
+            This is the section that handles the initialization of search bars (for items and champions).
+            The search bar itself is a text field. Each text field holds a context menu. Each context
+            menu holds a context menu item, to which we attach the actual ListView containing the options.
+            We need the context menu to limit the amount of options being shown.
+            Whenever the search bar gets deselected, we reset the text to the selected option
+            so that the user always knows the last selected object.
+            Resetting the text opens up the list, so we must close it manually.
+         */
         setupSearch(championSearchBar, championContextMenu, championsListView);
         setupSearch(matchupSearchBar, matchupContextMenu, matchupsListView);
         setupSearch(itemSearchBar, itemContextMenu, itemsListView);
-        championSearchBar.focusedProperty().addListener((a, b, c) ->{
+        championSearchBar.focusedProperty().addListener((_, _, _) ->{
             if(!championSearchBar.isFocused() && selectedChampion.getValue() != null) {
                 championSearchBar.setText(selectedChampion.getValue().getName());
                 championContextMenu.hide();
             }
         });
-        matchupSearchBar.focusedProperty().addListener((a, b, c) ->{
+        matchupSearchBar.focusedProperty().addListener((_, _, _) ->{
             if(!matchupSearchBar.isFocused() && selectedMatchup.getValue() != null) {
                 matchupSearchBar.setText(selectedMatchup.getValue().getName());
                 matchupContextMenu.hide();
             }
         });
-        itemSearchBar.focusedProperty().addListener((a, b, c) ->{
+        itemSearchBar.focusedProperty().addListener((_, _, _) ->{
             if(!itemSearchBar.isFocused() && selectedItem != null) {
                 itemSearchBar.setText(selectedItem.getName());
                 itemContextMenu.hide();
@@ -193,14 +233,20 @@ public class GameEditController implements Initializable {
         });
     }
 
+    /**
+     * Handles the logic behind the search bar (character limit, clicking/pressing enter/escape).
+     * @param searchBar The text field representing the search bar.
+     * @param contextMenu The context menu of the text field.
+     * @param listView The ListView attached to the context menu item.
+     */
     private void setupSearch(TextField searchBar, ContextMenu contextMenu, ListView<?> listView){
-        searchBar.textProperty().addListener((a, b, c) ->{
+        searchBar.textProperty().addListener((_, _, _) ->{
             if(searchBar.getText().length() > 20)
                 searchBar.setText(searchBar.getText().substring(0, 20));
             if(!contextMenu.isShowing())
                 contextMenu.show(searchBar, Side.BOTTOM, 0, 0);
         });
-        searchBar.setOnMouseClicked(event -> {
+        searchBar.setOnMouseClicked(_ -> {
             if(!contextMenu.isShowing())
                 contextMenu.show(searchBar, Side.BOTTOM, 0, 0);
         });
@@ -215,24 +261,33 @@ public class GameEditController implements Initializable {
         });
     }
 
+    /**
+     * Initializes the ListView observing the list of current champions and
+     * handles most of the logic behind selecting a champion.<br>
+     * The ListView must display only the names of the champions.<br>
+     * The list should also display only about 10 champions at once.
+     */
     private void initializeChampionSelection(){
+        /*
+            See initializeItemSelection() for more details
+            --- down below
+         */
         championsListView.setFixedCellSize(20);
         championsListView.setPrefHeight(20 * 10 + 2);
         championsListView.setPrefHeight(20 * 10 + 2);
-        championFilter.predicateProperty().bind(championSearchBar.textProperty().map(text -> (champion ->
-                champion.getName().toLowerCase().startsWith(text.toLowerCase()))));
+        championFilter.predicateProperty().bind(championSearchBar.textProperty().map(text ->
+                (champion -> champion.getName().toLowerCase().startsWith(text.toLowerCase()))));
         championsListView.setItems(championFilter);
         championMenu.setContent(championsListView);
         championMenu.setHideOnClick(false);
-        championsListView.getSelectionModel().selectedItemProperty().addListener(event ->{
-            Platform.runLater(() -> {
-            Champion champion = championsListView.getSelectionModel().getSelectedItem();
-            if(champion != null){
-                selectedChampion.setValue(champion);
-                championsListView.getSelectionModel().clearSelection();
-            }});
-        });
-        championsListView.setCellFactory(cell -> new ListCell<>(){
+        championsListView.getSelectionModel().selectedItemProperty().addListener(_ ->
+                Platform.runLater(() -> {
+        Champion champion = championsListView.getSelectionModel().getSelectedItem();
+        if(champion != null){
+            selectedChampion.setValue(champion);
+            championsListView.getSelectionModel().clearSelection();
+        }}));
+        championsListView.setCellFactory(_ -> new ListCell<>(){
             private final Label text = new Label();
             @Override
             protected void updateItem(Champion champion, boolean empty) {
@@ -248,44 +303,70 @@ public class GameEditController implements Initializable {
         });
     }
 
+    /**
+     * Initializes the ListView observing the list of current champions and
+     * handles most of the logic behind selecting a matchup.<br>
+     * The ListView must display only the names of the champions.<br>
+     * The list should also display only about 10 champions at once.
+     */
     private void initializeMatchupSelection(){
+        /*
+            See initializeItemSelection() for more details
+             --- down below
+         */
         matchupsListView.setFixedCellSize(20);
         matchupsListView.setPrefHeight(20 * 10 + 2);
         matchupsListView.setPrefHeight(20 * 10 + 2);
-        matchupFilter.predicateProperty().bind(matchupSearchBar.textProperty().map(text -> (champion ->
-                champion.getName().toLowerCase().startsWith(text.toLowerCase()))));
+        matchupFilter.predicateProperty().bind(matchupSearchBar.textProperty().map(text ->
+                (champion -> champion.getName().toLowerCase().startsWith(text.toLowerCase()))));
         matchupsListView.setItems(matchupFilter);
         matchupMenu.setContent(matchupsListView);
         matchupMenu.setHideOnClick(false);
-        matchupsListView.getSelectionModel().selectedItemProperty().addListener(event ->{
-            Platform.runLater(() -> {
-            Champion champion = matchupsListView.getSelectionModel().getSelectedItem();
-            if(champion != null){
-                selectedMatchup.setValue(champion);
-            }});
-        });
+        matchupsListView.getSelectionModel().selectedItemProperty().addListener(_ ->
+                Platform.runLater(() -> {
+        Champion champion = matchupsListView.getSelectionModel().getSelectedItem();
+        if(champion != null){
+            selectedMatchup.setValue(champion);
+        }}));
         matchupsListView.setCellFactory(championsListView.getCellFactory());
     }
 
+    /**
+     * Initializes the ListView observing the list of current items and
+     * handles most of the logic behind selecting an item.<br>
+     * The ListView must display only the names of the items.<br>
+     * The list should also display only about 10 items at once.
+     */
     private void initializeItemSelection(){
         itemsListView.setFixedCellSize(20);
         itemsListView.setPrefHeight(20 * 10 + 2);
         itemsListView.setPrefHeight(20 * 10 + 2);
+        /*
+            We use a filtered list to display only the names matching the search bar prefix.
+            Since the input text changes when typing, the filter process must also change along with it.
+            So, we bind the filtering to the text property of the search bar.
+         */
         itemFilter.predicateProperty().bind(itemSearchBar.textProperty().map(text -> (item ->
                 item.getName().toLowerCase().startsWith(text.toLowerCase()))));
         itemsListView.setItems(itemFilter);
         itemMenu.setContent(itemsListView);
         itemMenu.setHideOnClick(false);
-        itemsListView.getSelectionModel().selectedItemProperty().addListener(event -> {
-            Platform.runLater(() -> {
-            Item item = itemsListView.getSelectionModel().getSelectedItem();
-            if(item != null){
-                selectedItem = item;
-                addItemButton.setDisable(false);
-                itemSearchBar.setText(item.getName());
-            }});
-        });
-        itemsListView.setCellFactory(cell -> new ListCell<>(){
+        /*
+            Selecting an option changes the selected item. Changing the selected item triggers the
+            listener that also changes the default text of the search bar to the name of the item.
+            Changing the text of the search bar triggers a re-filtering of the list.
+            The new list doesn't match with the old one, and because all of this happens simultaneously,
+            the ListView's selected item may become null during the process.
+            Because of that, we have to run some actions "later", so we use the runlater() function.
+         */
+        itemsListView.getSelectionModel().selectedItemProperty().addListener(_ -> Platform.runLater(() -> {
+        Item item = itemsListView.getSelectionModel().getSelectedItem();
+        if(item != null){
+            selectedItem = item;
+            addItemButton.setDisable(false);
+            itemSearchBar.setText(item.getName());
+        }}));
+        itemsListView.setCellFactory(_ -> new ListCell<>(){
             private final Label text = new Label();
             @Override
             protected void updateItem(Item item, boolean empty) {
@@ -301,6 +382,11 @@ public class GameEditController implements Initializable {
         });
     }
 
+    /**
+     *  Initializes the list containing the game's items.<br>
+     *  This list is used for displaying the item icons.<br>
+     *  Also handles the logic for disabling the remove button when there is no item selected.
+     */
     private void initializeItemList(){
         myItemsListView.setItems(myItems);
         myItemsListView.setCellFactory(Item.displayItemList().getCellFactory());
@@ -310,6 +396,13 @@ public class GameEditController implements Initializable {
         removeItemButton.disableProperty().bind(myItemsListView.getSelectionModel().selectedItemProperty().isNull());
     }
 
+    /**
+     * Function used by the GameViewController to set the game that needs to be edited.<br>
+     * Also updates the fields to visually represent the initial data.<br>
+     * Updates the given confirmed parameter to reflect whether the changes were kept or not.
+     * @param game The game being edited.
+     * @param confirmed The result of the editing process.
+     */
     public void setGame(Game game, BooleanProperty confirmed) {
         this.game = game;
         this.confirmed = confirmed;
@@ -329,6 +422,12 @@ public class GameEditController implements Initializable {
         selectedMatchup.setValue(game.getMatchup());
     }
 
+    /**
+     * Adds the selected item to the item list (ListView).
+     * The item cannot be null.<br>
+     * Doesn't add the item if: there are already 6 items (max. size), or the item's uniqueness
+     * category clashes with an already added item.
+     */
     private void addItem() {
         if (selectedItem == null)
             return;
@@ -354,12 +453,22 @@ public class GameEditController implements Initializable {
         myItems.add(selectedItem);
     }
 
+    /**
+     * Removes the user-selected item from the list.<br>
+     * The user can select the item by clicking its icon.
+     */
     private void removeItem() {
         Item selected = myItemsListView.getSelectionModel().getSelectedItem();
         if (selected != null) {
             myItemsListView.getItems().remove(selected);
         }
     }
+
+    /**
+     * Called when the user clicks the "confirm" button.<br>
+     * Checks the input data before making the changes permanent.<br>
+     * If data is missing/malformed, rejects the operation and shows a warning message.
+     */
     private void confirmGame() {
         if(selectedRole.getValue() == null){
             warn("No role selected !");
@@ -431,12 +540,20 @@ public class GameEditController implements Initializable {
         closeWindow();
     }
 
+    /**
+     * Shows a warning message to the user.
+     * @param text The warning text.
+     */
     private void warn(String text){
         warningText.setText(text);
         warningText.setManaged(true);
         warningText.setVisible(true);
     }
 
+    /**
+     * Called when the user clicks the "exit" button.<br>
+     * Closes the window and interrupts the editing process.
+     */
     private void closeWindow(){
         Scene scene = championImage.getScene();
         Stage window = (Stage) scene.getWindow();

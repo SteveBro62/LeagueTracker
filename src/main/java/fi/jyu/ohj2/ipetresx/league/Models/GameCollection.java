@@ -7,6 +7,11 @@ import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
 
+/**
+ * Represents a collection of Game objects.<br>
+ * Requires an object whose class implements GameRepository for handling saving/loading.<br>
+ * Handles rating updates.
+ */
 public class GameCollection {
     // add extractor to Game List !!!
     private final ObservableList<Game> games = FXCollections.observableArrayList(game -> new Observable[]{
