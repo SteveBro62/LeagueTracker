@@ -20,6 +20,8 @@ public class MainController implements Initializable {
     private StatsViewController statsController;
     private GameViewController gamesController;
 
+
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
