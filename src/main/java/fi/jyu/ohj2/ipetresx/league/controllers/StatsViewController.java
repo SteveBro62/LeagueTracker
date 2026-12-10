@@ -4,6 +4,7 @@ package fi.jyu.ohj2.ipetresx.league.controllers;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
@@ -16,11 +17,17 @@ import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 import javafx.scene.control.ProgressBar;
 
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 public class StatsViewController implements Initializable {
 
+//Scenebuilder stuff
     @FXML
-    private VBox championStatsContainer, performanceContainer, classStatsContainer;
+    private VBox championStatsContainer, performanceContainer, classStatsContainer, pieContainer1;
 
+    @FXML
+    private PieChart pieChart1;
 
     private GameCollection gameCollection;
 
@@ -30,6 +37,7 @@ public class StatsViewController implements Initializable {
         displayTopChampions();
         displayTopClasses();
         displayPerformance();
+        displayClassChart();
     }
 
     @Override
@@ -176,5 +184,15 @@ public class StatsViewController implements Initializable {
                         (game.getKills() + game.getAssists()) / (double) (game.getDeaths() == 0? 1: game.getDeaths()))
                 .average()
                 .orElse(0);
+    }
+
+    private void displayClassChart() {
+        ObservableList<PieChart.Data> slices = FXCollections.observableArrayList();
+
+        for (Map.Entry<String, Long> entry : getTopClasses().entrySet()) {
+            slices.add(new PieChart.Data(entry.getKey(), entry.getValue()));
+        }
+
+        pieChart1.setData(slices);
     }
 }

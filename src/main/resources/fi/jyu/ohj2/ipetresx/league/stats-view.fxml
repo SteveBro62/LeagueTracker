@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.HBox?>
@@ -20,10 +21,15 @@
                            <VBox fx:id="classStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
                         </children>
                      </VBox>
-                     <VBox fx:id="rightStatsContainer" prefHeight="514.0" prefWidth="348.0">
+                     <VBox fx:id="rightStatsContainer" prefHeight="514.0" prefWidth="350.0">
                         <children>
                            <Label text="Performance" />
                            <VBox fx:id="performanceContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                           <VBox fx:id="pieContainer1" layoutX="10.0" layoutY="27.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                              <children>
+                                 <PieChart fx:id="pieChart1" prefHeight="215.0" prefWidth="344.0" title="Most played classes" />
+                              </children>
+                           </VBox>
                         </children>
                      </VBox>
                   </children>
