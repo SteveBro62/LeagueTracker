@@ -6,28 +6,29 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.StatsViewController">
+<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="521.0" prefWidth="859.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.StatsViewController">
     <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
       <content>
-         <VBox prefHeight="514.0" prefWidth="585.0" spacing="20.0">
+         <VBox prefHeight="550.0" prefWidth="791.0" spacing="20.0">
             <children>
-               <HBox prefHeight="518.0" prefWidth="585.0">
+               <HBox prefHeight="494.0" prefWidth="821.0">
                   <children>
-                     <VBox fx:id="leftStatsContainer" prefHeight="194.0" prefWidth="341.0">
+                     <VBox fx:id="leftStatsContainer" prefHeight="494.0" prefWidth="233.0">
                         <children>
                            <Label text="Most played champions" />
-                           <VBox fx:id="championStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                           <VBox fx:id="championStatsContainer" prefHeight="181.0" prefWidth="255.0" spacing="10.0" />
                            <Label prefHeight="18.0" prefWidth="266.0" text="Most played classes" />
-                           <VBox fx:id="classStatsContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
+                           <VBox fx:id="classStatsContainer" prefHeight="278.0" prefWidth="383.0" spacing="10.0" />
                         </children>
                      </VBox>
-                     <VBox fx:id="rightStatsContainer" prefHeight="514.0" prefWidth="350.0">
+                     <VBox fx:id="rightStatsContainer" fillWidth="false" prefHeight="559.0" prefWidth="451.0">
                         <children>
                            <Label text="Performance" />
-                           <VBox fx:id="performanceContainer" prefHeight="200.0" prefWidth="100.0" spacing="10.0" />
-                           <VBox fx:id="pieContainer1" layoutX="10.0" layoutY="27.0" prefHeight="200.0" prefWidth="100.0" spacing="10.0">
+                           <VBox fx:id="performanceContainer" prefHeight="327.0" prefWidth="512.0" spacing="10.0" />
+                           <VBox fx:id="pieContainer1" layoutX="10.0" layoutY="27.0" prefHeight="363.0" prefWidth="451.0" spacing="10.0">
                               <children>
-                                 <PieChart fx:id="pieChart1" prefHeight="215.0" prefWidth="344.0" title="Most played classes" />
+                                 <PieChart fx:id="pieChart2" layoutX="10.0" layoutY="10.0" prefHeight="163.0" prefWidth="451.0" title="Most played champions" />
+                                 <PieChart fx:id="pieChart1" prefHeight="177.0" prefWidth="451.0" title="Most played classes" />
                               </children>
                            </VBox>
                         </children>
