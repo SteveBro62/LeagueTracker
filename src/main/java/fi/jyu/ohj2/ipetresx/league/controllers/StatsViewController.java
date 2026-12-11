@@ -4,6 +4,8 @@ package fi.jyu.ohj2.ipetresx.league.controllers;
 import fi.jyu.ohj2.ipetresx.league.Models.*;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -13,6 +15,7 @@ import javafx.scene.layout.VBox;
 import java.net.URL;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.PropertyResourceBundle;
 import java.util.ResourceBundle;
 import java.util.stream.Collectors;
 import javafx.scene.control.ProgressBar;
@@ -24,22 +27,42 @@ public class StatsViewController implements Initializable {
 
 //Scenebuilder stuff
     @FXML
-    private VBox championStatsContainer, performanceContainer, classStatsContainer, pieContainer1;
+    private PieChart championsChartAllTime, championsChartRecent, classesChartAllTime, classesChartRecent;
 
     @FXML
-    private PieChart pieChart1;
+    private Label topShareRecent, topShareAllTime, jungleShareRecent, jungleShareAllTime,midShareRecent;
+    @FXML
+    private Label  midShareAllTime, botShareRecent, botShareAllTime, supportShareRecent, supportShareAllTime;
+    @FXML
+    private Label winRateLabelAllTime, kdaLabelAllTime, goldLabelAllTime, gameLengthLabelAllTime;
+    @FXML
+    private Label winRateLabelRecent, kdaLabelRecent, goldLabelRecent, gameLengthLabelRecent;
 
     @FXML
-    private PieChart pieChart2;
+    private ProgressBar winRateBarAllTime, kdaBarAllTime, goldBarAllTime, gameLengthBarAllTime;
+    @FXML
+    private ProgressBar winRateBarRecent, kdaBarRecent, goldBarRecent, gameLengthBarRecent;
 
     private GameCollection gameCollection;
+
+    private int size;
+    private String keyWord;
+    private Scene myScene;
 
     public void setGameCollection(GameCollection gameCollection) {
         this.gameCollection = gameCollection;
 
+        displayStats(gameCollection.getGames().size(), "AllTime");
+        displayStats(5, "Recent");
+    }
+
+    private void displayStats(int size, String keyWord){
+        this.size = size;
+        this.keyWord = keyWord;
+        myScene = topShareAllTime.getScene();
+        /*
         displayTopChampions();
-        displayTopClasses();
-        displayPerformance();
+        displayPerformance();*/
         displayClassChart();
         displayChampionsChart();
     }
@@ -48,22 +71,10 @@ public class StatsViewController implements Initializable {
     public void initialize(URL url, ResourceBundle resourceBundle) {
     }
 
-    private VBox createPerformanceBar(String text, double progress) {
-
-        Label label = new Label(text);
-
-        ProgressBar bar = new ProgressBar(progress);
-        bar.setMaxWidth(Double.MAX_VALUE);
-
-        VBox container = new VBox(5, label, bar);
-
-        return container;
-    }
-
     // get three most played champs
     private Map<String, Long> getTopChampions() {
 
-        return gameCollection.getGames().stream()
+        return gameCollection.getGames().subList(0, size).stream()
                 .collect(Collectors.groupingBy(
                         game -> game.getChampion().getName(),
                         Collectors.counting() ))   // counts how many games in each group
@@ -80,9 +91,7 @@ public class StatsViewController implements Initializable {
     }
 
     // show three most played champs
-    private void displayTopChampions() {
-
-        championStatsContainer.getChildren().clear();
+    /*private void displayTopChampions() {
 
         Map<String, Long> champions = getTopChampions();
 
@@ -104,11 +113,11 @@ public class StatsViewController implements Initializable {
 
             championStatsContainer.getChildren().add(row);
         }
-    }
+    }*/
 
     private Map<String, Long> getTopClasses() {
 
-        return gameCollection.getGames().stream()
+        return gameCollection.getGames().subList(0, size).stream()
                 .flatMap(game -> game.getChampion().getClasses().stream())
                 .collect(Collectors.groupingBy(className -> className, Collectors.counting()))
                 .entrySet()
@@ -123,26 +132,7 @@ public class StatsViewController implements Initializable {
                 ));
     }
 
-    private void displayTopClasses() {
-
-        classStatsContainer.getChildren().clear();
-
-        Map<String, Long> classes = getTopClasses();
-
-        for (Map.Entry<String, Long> entry : classes.entrySet()) {
-
-            String className = entry.getKey();
-            Long gamesPlayed = entry.getValue();
-
-            Label name = new Label(className);
-            Label games = new Label(gamesPlayed + " games");
-
-            HBox row = new HBox(10, name, games);
-
-            classStatsContainer.getChildren().add(row);
-        }
-    }
-
+    /*
     private void displayPerformance() {
 
         performanceContainer.getChildren().clear();
@@ -177,7 +167,7 @@ public class StatsViewController implements Initializable {
         );
     }
 
-
+    */
     private double getAverageKDA() {
 
         if (gameCollection.getGames().isEmpty())
@@ -193,20 +183,30 @@ public class StatsViewController implements Initializable {
     private void displayClassChart() {
         ObservableList<PieChart.Data> slices = FXCollections.observableArrayList();
 
+        long sum = 0;
         for (Map.Entry<String, Long> entry : getTopClasses().entrySet()) {
+            slices.add(new PieChart.Data(entry.getKey(), entry.getValue()));
+            sum += entry.getValue();
+        }
+        slices.add(new PieChart.Data("Other", size - sum));
+        PieChart chart = (PieChart) lookup("classesChart");
+        chart.setData(slices);
+    }
+
+    private void displayChampionsChart() {
+        ObservableList<PieChart.Data> slices = FXCollections.observableArrayList();
+
+        long sum = 0;
+        for (Map.Entry<String, Long> entry : getTopChampions().entrySet()) {
             slices.add(new PieChart.Data(entry.getKey(), entry.getValue()));
         }
 
-        pieChart1.setData(slices);
+        slices.add(new PieChart.Data("Other", size - sum));
+        PieChart chart = (PieChart) lookup("championsChart");
+        chart.setData(slices);
     }
-    private void displayChampionsChart() {
-        ObservableList<PieChart.Data> slices2 = FXCollections.observableArrayList();
 
-        for (Map.Entry<String, Long> entry : getTopChampions().entrySet()) {
-            slices2.add(new PieChart.Data(entry.getKey(), entry.getValue()));
-        }
-
-        pieChart2.setData(slices2);
-
+    private Node lookup(String id){
+        return myScene.lookup("#" + id + keyWord);
     }
 }

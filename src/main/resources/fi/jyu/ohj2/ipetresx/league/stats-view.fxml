@@ -1,42 +1,319 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.chart.PieChart?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" minHeight="-Infinity" minWidth="-Infinity" prefHeight="521.0" prefWidth="859.0" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.StatsViewController">
-    <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
-      <content>
-         <VBox prefHeight="550.0" prefWidth="791.0" spacing="20.0">
-            <children>
-               <HBox prefHeight="494.0" prefWidth="821.0">
-                  <children>
-                     <VBox fx:id="leftStatsContainer" prefHeight="494.0" prefWidth="233.0">
-                        <children>
-                           <Label text="Most played champions" />
-                           <VBox fx:id="championStatsContainer" prefHeight="181.0" prefWidth="255.0" spacing="10.0" />
-                           <Label prefHeight="18.0" prefWidth="266.0" text="Most played classes" />
-                           <VBox fx:id="classStatsContainer" prefHeight="278.0" prefWidth="383.0" spacing="10.0" />
-                        </children>
-                     </VBox>
-                     <VBox fx:id="rightStatsContainer" fillWidth="false" prefHeight="559.0" prefWidth="451.0">
-                        <children>
-                           <Label text="Performance" />
-                           <VBox fx:id="performanceContainer" prefHeight="327.0" prefWidth="512.0" spacing="10.0" />
-                           <VBox fx:id="pieContainer1" layoutX="10.0" layoutY="27.0" prefHeight="363.0" prefWidth="451.0" spacing="10.0">
-                              <children>
-                                 <PieChart fx:id="pieChart2" layoutX="10.0" layoutY="10.0" prefHeight="163.0" prefWidth="451.0" title="Most played champions" />
-                                 <PieChart fx:id="pieChart1" prefHeight="177.0" prefWidth="451.0" title="Most played classes" />
-                              </children>
-                           </VBox>
-                        </children>
-                     </VBox>
-                  </children>
-               </HBox>
-            </children>
-         </VBox>
-      </content>
-    </ScrollPane>
-</VBox>
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="fi.jyu.ohj2.ipetresx.league.controllers.StatsViewController">
+   <content>
+      <HBox>
+         <children>
+            <VBox alignment="TOP_CENTER" spacing="20.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="All time">
+                     <font>
+                        <Font name="Comic Sans MS Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <HBox fx:id="roleShareBox1" alignment="CENTER" VBox.vgrow="NEVER">
+                     <children>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/top.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="topShareAllTime" fx:id="topShareAllTime" text="top" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/jungle.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="jungleShareAllTime" fx:id="jungleShareAllTime" text="Label" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/mid.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="midShareAllTime" fx:id="midShareAllTime" text="Label" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/bot.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="botShareAllTime" fx:id="botShareAllTime" text="Label" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/support.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="supportShareAllTime" fx:id="supportShareAllTime" text="Label" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox spacing="10.0" VBox.vgrow="NEVER">
+                     <children>
+                        <PieChart id="championsChartAllTime" fx:id="championsChartAllTime" layoutX="10.0" layoutY="10.0" prefHeight="300.0" prefWidth="300.0" title="Most played champions" VBox.vgrow="NEVER" />
+                        <PieChart id="classesChartAllTime" fx:id="classesChartAllTime" prefHeight="300.0" prefWidth="300.0" title="Most played classes" VBox.vgrow="NEVER" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                     <children>
+                        <HBox VBox.vgrow="NEVER">
+                           <children>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Win rate" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="winRateLabelAllTime" fx:id="winRateLabelAllTime" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="winRateBarAllTime" fx:id="winRateBarAllTime" progress="0.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Avg. KDA" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="kdaLabelAllTime" fx:id="kdaLabelAllTime" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="kdaBarAllTime" fx:id="kdaBarAllTime" progress="0.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding></HBox>
+                        <HBox VBox.vgrow="NEVER">
+                           <children>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Avg. gold/min" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="goldLabelAllTime" fx:id="goldLabelAllTime" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="goldBarAllTime" fx:id="goldBarAllTime" progress="0.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Avg. game length" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="gameLengthLabelAllTime" fx:id="gameLengthLabelAllTime" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="gameLengthBarAllTime" fx:id="gameLengthBarAllTime" progress="0.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding></HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" />
+               </padding>
+            </VBox>
+            <VBox alignment="TOP_CENTER" spacing="20.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label text="Recent 5 games">
+                     <font>
+                        <Font name="Comic Sans MS Bold" size="24.0" />
+                     </font>
+                  </Label>
+                  <HBox fx:id="roleShareBox11" alignment="CENTER" VBox.vgrow="NEVER">
+                     <children>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/top.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="topShareRecent" fx:id="topShareRecent" text="top" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/jungle.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="jungleShareRecent" fx:id="jungleShareRecent" text="Label" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/mid.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="midShareRecent" fx:id="midShareRecent" text="Label" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/bot.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="botShareRecent" fx:id="botShareRecent" text="Label" />
+                           </children>
+                        </VBox>
+                        <VBox alignment="CENTER" HBox.hgrow="ALWAYS">
+                           <children>
+                              <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@Icons/roles/support.png" />
+                                 </image>
+                              </ImageView>
+                              <Label id="supportShareRecent" fx:id="supportShareRecent" text="Label" />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox spacing="10.0" VBox.vgrow="NEVER">
+                     <children>
+                        <PieChart id="championsChartRecent" fx:id="championsChartRecent" layoutX="10.0" layoutY="10.0" prefHeight="300.0" prefWidth="300.0" title="Most played champions" VBox.vgrow="NEVER" />
+                        <PieChart id="classesChartRecent" fx:id="classesChartRecent" prefHeight="300.0" prefWidth="300.0" title="Most played classes" VBox.vgrow="NEVER" />
+                     </children>
+                  </VBox>
+                  <VBox prefHeight="200.0" prefWidth="100.0" VBox.vgrow="NEVER">
+                     <children>
+                        <HBox VBox.vgrow="NEVER">
+                           <children>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Win rate" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="winRateLabelRecent" fx:id="winRateLabelRecent" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="winRateBarRecent" fx:id="winRateBarRecent" progress="0.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Avg. KDA" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="kdaLabelRecent" fx:id="kdaLabelRecent" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="kdaBarRecent" fx:id="kdaBarRecent" progress="0.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                        <HBox VBox.vgrow="NEVER">
+                           <children>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Avg. gold/min" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="goldLabelRecent" fx:id="goldLabelRecent" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="goldBarRecent" fx:id="goldBarRecent" progress="0.0" />
+                                 </children>
+                              </VBox>
+                              <VBox alignment="CENTER" spacing="10.0" HBox.hgrow="ALWAYS">
+                                 <children>
+                                    <Label text="Avg. game length" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <Label id="gameLengthLabelRecent" fx:id="gameLengthLabelRecent" text="Label" VBox.vgrow="ALWAYS">
+                                       <font>
+                                          <Font size="14.0" />
+                                       </font>
+                                    </Label>
+                                    <ProgressBar id="gameLengthBarRecent" fx:id="gameLengthBarRecent" progress="0.0" />
+                                 </children>
+                              </VBox>
+                           </children>
+                           <padding>
+                              <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                           </padding>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" />
+               </padding>
+            </VBox>
+         </children>
+      </HBox>
+   </content>
+</ScrollPane>
