@@ -29,6 +29,9 @@ public class StatsViewController implements Initializable {
     @FXML
     private PieChart pieChart1;
 
+    @FXML
+    private PieChart pieChart2;
+
     private GameCollection gameCollection;
 
     public void setGameCollection(GameCollection gameCollection) {
@@ -38,6 +41,7 @@ public class StatsViewController implements Initializable {
         displayTopClasses();
         displayPerformance();
         displayClassChart();
+        displayChampionsChart();
     }
 
     @Override
@@ -194,5 +198,15 @@ public class StatsViewController implements Initializable {
         }
 
         pieChart1.setData(slices);
+    }
+    private void displayChampionsChart() {
+        ObservableList<PieChart.Data> slices2 = FXCollections.observableArrayList();
+
+        for (Map.Entry<String, Long> entry : getTopChampions().entrySet()) {
+            slices2.add(new PieChart.Data(entry.getKey(), entry.getValue()));
+        }
+
+        pieChart2.setData(slices2);
+
     }
 }
