@@ -13,10 +13,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
 import java.net.URL;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.PropertyResourceBundle;
-import java.util.ResourceBundle;
+import java.util.*;
 import java.util.stream.Collectors;
 import javafx.scene.control.ProgressBar;
 
@@ -65,6 +62,7 @@ public class StatsViewController implements Initializable {
         displayPerformance();*/
         displayClassChart();
         displayChampionsChart();
+        displayRoleShare();
     }
 
     @Override
@@ -73,8 +71,7 @@ public class StatsViewController implements Initializable {
 
     // get three most played champs
     private Map<String, Long> getTopChampions() {
-
-        return gameCollection.getGames().subList(0, size).stream()
+        return getGameList().stream()
                 .collect(Collectors.groupingBy(
                         game -> game.getChampion().getName(),
                         Collectors.counting() ))   // counts how many games in each group
@@ -117,7 +114,7 @@ public class StatsViewController implements Initializable {
 
     private Map<String, Long> getTopClasses() {
 
-        return gameCollection.getGames().subList(0, size).stream()
+        return getGameList().stream()
                 .flatMap(game -> game.getChampion().getClasses().stream())
                 .collect(Collectors.groupingBy(className -> className, Collectors.counting()))
                 .entrySet()
@@ -206,7 +203,20 @@ public class StatsViewController implements Initializable {
         chart.setData(slices);
     }
 
+    private void displayRoleShare(){
+        for(Role role : Role.values()){
+            double count = getGameList().stream().
+                    map(Game :: getRole).filter(role::equals).count();
+            Label roleShare = (Label) lookup(role.name().toLowerCase() + "Share");
+            roleShare.setText(String.format("%d%%", Math.round(count / size * 100)));
+        }
+    }
+
     private Node lookup(String id){
         return myScene.lookup("#" + id + keyWord);
+    }
+
+    private List<Game> getGameList(){
+        return gameCollection.getGames().subList(0, size);
     }
 }

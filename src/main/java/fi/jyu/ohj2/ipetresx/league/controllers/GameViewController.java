@@ -10,6 +10,7 @@ import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.value.ObservableBooleanValue;
 import javafx.beans.value.ObservableIntegerValue;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -74,7 +75,9 @@ public class GameViewController implements Initializable {
      * Handles all the graphic details (custom columns and rows).
      */
     private void initializeTable(){
-        gameTable.setItems(gameCollection.getGames());
+        SortedList<Game> dummyList = new SortedList<>(gameCollection.getGames());
+        dummyList.comparatorProperty().bind(gameTable.comparatorProperty());
+        gameTable.setItems(dummyList);
         gameTable.setFixedCellSize(100);
         /*
          *  To make deselecting the table actually work when clicking outside it, we can attach an
@@ -143,9 +146,11 @@ public class GameViewController implements Initializable {
                     }
                 }
         );
+        result.setSortable(false);
         gameTable.getColumns().add(result);
 
         TableColumn<Game, Role> role = getGameRoleTableColumn();
+        role.setSortable(false);
         gameTable.getColumns().add(role);
 
         TableColumn<Game, String> champion = new TableColumn<>("Champion");
@@ -169,6 +174,7 @@ public class GameViewController implements Initializable {
                 }
             }
         });
+        champion.setSortable(false);
         gameTable.getColumns().add(champion);
 
         record Stats(ObservableIntegerValue kills, ObservableIntegerValue deaths, ObservableIntegerValue assists,
@@ -210,13 +216,14 @@ public class GameViewController implements Initializable {
                 }
             }
         );
+        itemColumn.setSortable(false);
         gameTable.getColumns().add(itemColumn);
-
 
         TableColumn<Game, String> matchup = new TableColumn<>("Matchup");
         matchup.setCellFactory(champion.getCellFactory());
         matchup.setCellValueFactory(cell -> cell.getValue().matchupProperty()
                 .map(Champion::getName));
+        matchup.setSortable(false);
         gameTable.getColumns().add(matchup);
 
         TableColumn<Game, Number> rating = new TableColumn<>("Rating");

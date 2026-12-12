@@ -56,8 +56,13 @@ public class GameCollection {
 
     // Add a game
     public void addGame(Game game) {
-        //game.calculateScore();
-        games.add(game);
+        try {
+            game.calculateScore();
+        }
+        catch (NullPointerException e){
+            throw new RuntimeException(e);
+        }
+        games.addFirst(game);
     }
 
     // Delete a game
