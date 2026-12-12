@@ -8,37 +8,17 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
-import javafx.scene.image.ImageView;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
-
 import java.net.URL;
 import java.util.*;
 import java.util.stream.Collectors;
 import javafx.scene.control.ProgressBar;
-
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.scene.layout.HBox;
 
 public class StatsViewController implements Initializable {
-
-//Scenebuilder stuff
     @FXML
-    private PieChart championsChartAllTime, championsChartRecent, classesChartAllTime, classesChartRecent;
-
-    @FXML
-    private Label topShareRecent, topShareAllTime, jungleShareRecent, jungleShareAllTime,midShareRecent;
-    @FXML
-    private Label  midShareAllTime, botShareRecent, botShareAllTime, supportShareRecent, supportShareAllTime;
-    @FXML
-    private Label winRateLabelAllTime, kdaLabelAllTime, goldLabelAllTime, gameLengthLabelAllTime;
-    @FXML
-    private Label winRateLabelRecent, kdaLabelRecent, goldLabelRecent, gameLengthLabelRecent;
-
-    @FXML
-    private ProgressBar winRateBarAllTime, kdaBarAllTime, goldBarAllTime, gameLengthBarAllTime;
-    @FXML
-    private ProgressBar winRateBarRecent, kdaBarRecent, goldBarRecent, gameLengthBarRecent;
+    private HBox hbox;
 
     private GameCollection gameCollection;
 
@@ -56,10 +36,8 @@ public class StatsViewController implements Initializable {
     private void displayStats(int size, String keyWord){
         this.size = size;
         this.keyWord = keyWord;
-        myScene = topShareAllTime.getScene();
-        /*
-        displayTopChampions();
-        displayPerformance();*/
+        myScene = hbox.getScene();
+        displayPerformance();
         displayClassChart();
         displayChampionsChart();
         displayRoleShare();
@@ -82,35 +60,10 @@ public class StatsViewController implements Initializable {
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
-                        (a, b) -> a,
+                        (a, _) -> a,
                         LinkedHashMap::new
                 ));
     }
-
-    // show three most played champs
-    /*private void displayTopChampions() {
-
-        Map<String, Long> champions = getTopChampions();
-
-        for (Map.Entry<String, Long> entry : champions.entrySet()) {
-
-            String championName = entry.getKey();
-            Long gamesPlayed = entry.getValue();
-
-            ImageView icon = new ImageView(Champion.getChampionIcon(championName));
-
-            icon.setFitWidth(40);
-            icon.setFitHeight(40);
-            icon.setPreserveRatio(true);
-
-            Label name = new Label(championName);
-            Label games = new Label(gamesPlayed + " games");
-
-            HBox row = new HBox(10, icon, name, games);
-
-            championStatsContainer.getChildren().add(row);
-        }
-    }*/
 
     private Map<String, Long> getTopClasses() {
 
@@ -124,57 +77,64 @@ public class StatsViewController implements Initializable {
                 .collect(Collectors.toMap(
                         Map.Entry::getKey,
                         Map.Entry::getValue,
-                        (a, b) -> a,
+                        (a, _) -> a,
                         LinkedHashMap::new
                 ));
     }
 
-    /*
     private void displayPerformance() {
-
-        performanceContainer.getChildren().clear();
-
-
-        int totalGames = gameCollection.getGames().size();
-
-        int wins = (int) gameCollection.getGames().stream()
-                .filter(Game::getWon)
-                .count();
-
-        int losses = totalGames - wins;
-
-        double winRate = totalGames == 0 ? 0 : (double) wins / totalGames * 100;
-
-        double averageKDA = getAverageKDA();
-
-        Label total = new Label("Total games: " + totalGames);
-        Label winLoss = new Label("Wins: " + wins + " | Losses: " + losses);
-
-        performanceContainer.getChildren().addAll(
-                total,
-                winLoss,
-                createPerformanceBar(
-                        String.format("Win rate: %.1f%%", winRate),
-                        winRate / 100
-                ),
-                createPerformanceBar(
-                        String.format("Average KDA: %.2f", averageKDA),
-                        Math.min(averageKDA / 10, 1)
-                )
-        );
+        displayKDA();
+        displayWinRate();
+        displayGold();
+        displayGameLength();
     }
 
-    */
-    private double getAverageKDA() {
+    private void displayKDA(){
+        double kills, deaths, assists;
+        kills = getGameList().stream().mapToInt(Game::getKills).sum();
+        deaths = getGameList().stream().mapToInt(Game::getDeaths).sum();
+        assists = getGameList().stream().mapToInt(Game::getAssists).sum();
+        Label kda = (Label) lookup("kdaLabel");
+        ProgressBar bar = (ProgressBar) lookup("kdaBar");
+        if(deaths == 0) {
+            kda.setText("Perfect");
+            bar.setProgress(1);
+        }
+        else {
+            kda.setText(String.format("%.2f", (kills + assists) / deaths));
+            bar.setProgress(Math.clamp((kills + assists) / deaths / 5, 0, 1));
+        }
+    }
 
-        if (gameCollection.getGames().isEmpty())
-            return 0;
+    private void displayWinRate(){
+        double wins;
+        wins = getGameList().stream().map(Game::getWon).filter(won -> won).count();
+        Label winRate = (Label) lookup("winRateLabel");
+        ProgressBar bar = (ProgressBar) lookup("winRateBar");
+        winRate.setText(String.format("%d%%", Math.round(wins / size * 100)));
+        bar.setProgress(wins / size);
+    }
 
-        return gameCollection.getGames().stream()
-                .mapToDouble(game ->
-                        (game.getKills() + game.getAssists()) / (double) (game.getDeaths() == 0? 1: game.getDeaths()))
-                .average()
-                .orElse(0);
+    private void displayGold(){
+        OptionalDouble gold;
+        gold = getGameList().stream().mapToDouble(game -> game.getGold() / game.getLength() * 60).average();
+        Label winRate = (Label) lookup("goldLabel");
+        ProgressBar bar = (ProgressBar) lookup("goldBar");
+        if(gold.isPresent()){
+            winRate.setText(String.format("%.2f", gold.getAsDouble()));
+            bar.setProgress(Math.clamp((gold.getAsDouble() - 200) / 300, 0, 1));
+        }
+    }
+
+    private void displayGameLength(){
+        double time;
+        time = getGameList().stream().mapToDouble(Game::getLength).sum() / size;
+        Label length = (Label) lookup("gameLengthLabel");
+        ProgressBar bar = (ProgressBar) lookup("gameLengthBar");
+        int minutes = (int) time / 60;
+        int seconds = (int) time % 60;
+        length.setText(minutes + ":" + (seconds < 10 ? "0" + seconds : seconds));
+        bar.setProgress(Math.clamp((time - 15 * 60) / (15 * 60), 0, 1));
     }
 
     private void displayClassChart() {

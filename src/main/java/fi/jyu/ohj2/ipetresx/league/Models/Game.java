@@ -213,4 +213,14 @@ public class Game {
             IO.println(e.getMessage());
         }
     }
+
+    /**
+     * Calculates the total gold of the purchased items in a game. <br>
+     */
+    public Double getGold(){
+        double gold = 0;
+        for(Item item : items)
+            gold += item.getGold();
+        return gold;
+    }
 }
