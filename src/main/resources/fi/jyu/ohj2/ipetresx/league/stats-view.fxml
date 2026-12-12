@@ -163,6 +163,7 @@
                   <Insets bottom="20.0" />
                </padding>
             </VBox>
+            <VBox prefWidth="25.0" style="-fx-background-color: #616763;" />
             <VBox alignment="TOP_CENTER" spacing="20.0" HBox.hgrow="ALWAYS">
                <children>
                   <Label text="Recent 5 games">

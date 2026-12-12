@@ -8,13 +8,18 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
+
+import java.awt.*;
 import java.net.URL;
 import java.util.*;
+import java.util.List;
 import java.util.stream.Collectors;
 import javafx.scene.control.ProgressBar;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.scene.layout.HBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Font;
 
 public class StatsViewController implements Initializable {
     @FXML
@@ -66,7 +71,6 @@ public class StatsViewController implements Initializable {
     }
 
     private Map<String, Long> getTopClasses() {
-
         return getGameList().stream()
                 .flatMap(game -> game.getChampion().getClasses().stream())
                 .collect(Collectors.groupingBy(className -> className, Collectors.counting()))
@@ -112,6 +116,22 @@ public class StatsViewController implements Initializable {
         Label winRate = (Label) lookup("winRateLabel");
         ProgressBar bar = (ProgressBar) lookup("winRateBar");
         winRate.setText(String.format("%d%%", Math.round(wins / size * 100)));
+        double progress = wins / size;
+        if(progress < 0.5) {
+            winRate.setTextFill(Color.valueOf("#a3201a"));
+            winRate.setStyle("-fx-font-weight: bold");
+            bar.setStyle("-fx-accent: #bc3220");
+        }
+        else if(progress < 0.6){
+            winRate.setTextFill(null);
+            winRate.setStyle(null);
+            bar.setStyle(null);
+        }
+        else{
+            winRate.setTextFill(Color.valueOf("#a3201a"));
+            winRate.setStyle("-fx-font-weight: bold");
+            bar.setStyle("-fx-accent: #30bf60");
+        }
         bar.setProgress(wins / size);
     }
 

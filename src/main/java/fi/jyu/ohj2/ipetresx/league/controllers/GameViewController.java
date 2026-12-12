@@ -26,6 +26,9 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.paint.Paint;
+import javafx.scene.text.Text;
+import javafx.scene.text.TextAlignment;
+import javafx.scene.text.TextFlow;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 
@@ -186,16 +189,24 @@ public class GameViewController implements Initializable {
         itemColumn.setPrefWidth(260);
         itemColumn.setCellFactory(_ -> new TableCell<>() {
                 private final VBox vbox = new VBox();
-                private final Label kda = new Label();
-                private final ListView<Item> items = Item.displayItemList();
+                private final Text k = new Text();
+                private final Text d = new Text();
+                private final Text a = new Text();
+            private final ListView<Item> items = Item.displayItemList();
                 {
                     items.setStyle("-fx-background-color: transparent; -fx-control-inner-background: transparent;");
                     setAlignment(Pos.CENTER);
                     vbox.setAlignment(Pos.CENTER);
+                    k.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
+                    k.setFont(new Font(20));
+                    d.setFill(Color.valueOf("#a3201a"));
+                    d.setStyle("-fx-font-weight: bold; -fx-font-size: 20px;");
+                    d.setFont(new Font(20));
+                    a.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
+                    a.setFont(new Font(20));
+                    TextFlow kda = new TextFlow(k, d, a);
+                    kda.setTextAlignment(TextAlignment.CENTER);
                     vbox.getChildren().addAll(List.of(kda, items));
-                    kda.setAlignment(Pos.CENTER);
-                    kda.setStyle("-fx-font-weight: bold; -fx-font-size: 20px");
-                    kda.setFont(new Font(20));
                     items.setMouseTransparent(true);
                 }
                 @Override
@@ -203,13 +214,21 @@ public class GameViewController implements Initializable {
                     super.updateItem(stats, empty);
                     if(empty || stats == null){
                         items.setItems(null);
-                        kda.textProperty().unbind();
-                        kda.setText(null);
+                        k.textProperty().unbind();
+                        d.textProperty().unbind();
+                        a.textProperty().unbind();
+                        k.setText(null);
+                        d.setText(null);
+                        a.setText(null);
                         setGraphic(null);
                     }
                     else {
-                        kda.textProperty().bind(Bindings
-                                .format("%d/%d/%d", stats.kills, stats.deaths, stats.assists));
+                        k.textProperty().bind(Bindings
+                                .format("%d/", stats.kills));
+                        d.textProperty().bind(Bindings
+                                .format("%d", stats.deaths));
+                        a.textProperty().bind(Bindings
+                                .format("/%d", stats.assists));
                         items.setItems(stats.items);
                         setGraphic(vbox);
                     }
@@ -267,8 +286,8 @@ public class GameViewController implements Initializable {
                     }
                     else {
                         backgroundProperty().bind(game.wonProperty().map(_ -> game.getWon() ?
-                                new Background(new BackgroundFill(Color.valueOf("#3aafc5"), CornerRadii.EMPTY, Insets.EMPTY)) :
-                                new Background(new BackgroundFill(Color.valueOf("#c54f3a"), CornerRadii.EMPTY, Insets.EMPTY))));
+                                new Background(new BackgroundFill(Color.valueOf("#5469ab"), CornerRadii.EMPTY, Insets.EMPTY)) :
+                                new Background(new BackgroundFill(Color.valueOf("#b84a47"), CornerRadii.EMPTY, Insets.EMPTY))));
                     }
                 }
             };
