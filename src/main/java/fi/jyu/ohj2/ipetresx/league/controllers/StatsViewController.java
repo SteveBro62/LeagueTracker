@@ -1,25 +1,23 @@
-
 package fi.jyu.ohj2.ipetresx.league.controllers;
 
-import fi.jyu.ohj2.ipetresx.league.Models.*;
+import fi.jyu.ohj2.ipetresx.league.Models.Game;
+import fi.jyu.ohj2.ipetresx.league.Models.GameCollection;
+import fi.jyu.ohj2.ipetresx.league.Models.Role;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.chart.PieChart;
 import javafx.scene.control.Label;
-
-import java.awt.*;
-import java.net.URL;
-import java.util.*;
-import java.util.List;
-import java.util.stream.Collectors;
 import javafx.scene.control.ProgressBar;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
-import javafx.scene.text.Font;
+
+import java.net.URL;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class StatsViewController implements Initializable {
     @FXML
@@ -55,19 +53,12 @@ public class StatsViewController implements Initializable {
     // get three most played champs
     private Map<String, Long> getTopChampions() {
         return getGameList().stream()
-                .collect(Collectors.groupingBy(
-                        game -> game.getChampion().getName(),
-                        Collectors.counting() ))   // counts how many games in each group
+                .collect(Collectors.groupingBy(game -> game.getChampion().getName(), Collectors.counting() ))   // counts how many games in each group
                 .entrySet()
                 .stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(3)
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue,
-                        (a, _) -> a,
-                        LinkedHashMap::new
-                ));
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, _) -> a, LinkedHashMap::new));
     }
 
     private Map<String, Long> getTopClasses() {
@@ -78,12 +69,7 @@ public class StatsViewController implements Initializable {
                 .stream()
                 .sorted(Map.Entry.<String, Long>comparingByValue().reversed())
                 .limit(3)
-                .collect(Collectors.toMap(
-                        Map.Entry::getKey,
-                        Map.Entry::getValue,
-                        (a, _) -> a,
-                        LinkedHashMap::new
-                ));
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, _) -> a, LinkedHashMap::new));
     }
 
     private void displayPerformance() {
